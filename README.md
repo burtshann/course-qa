@@ -1,11 +1,28 @@
 # CourseQA
 
-CourseQA is a portfolio project for answering questions about original Python course notes. The first release will implement the retrieval-augmented generation (RAG) pipeline directly in Python 3.11 with FastAPI and Pydantic.
+CourseQA is a portfolio project for answering questions about original Python course notes. The project uses Python 3.11, FastAPI and Pydantic to implement retrieval-augmented generation (RAG) directly.
 
-The planned pipeline loads and chunks the notes, retrieves passages using keyword and embedding search, and calls an LLM API. It will return JSON answers with citations and decline to answer when the course notes provide insufficient evidence.
+The retrieval baseline searches four lessons with BM25 and returns matching excerpts with their Markdown filenames and line ranges. It runs locally without model credentials.
 
-The release will include pytest coverage, a 30-question comparison of RAG and non-RAG answers, and a three-minute demonstration script.
+## Run the search API
 
-## Project status
+```bash
+python -m pip install -r requirements-dev.txt
+python -m uvicorn courseqa.api:app
+```
 
-Repository setup is in preparation. Implementation starts once AI-A provides the architecture specification and assigns the first task. See [Collaboration and setup](docs/collaboration.md) for the handoff and review process.
+Open the [interactive API docs](http://127.0.0.1:8000/docs) and try `POST /search` with this JSON body.
+
+```json
+{"query": "mutable default arguments", "limit": 1}
+```
+
+The `hits` array contains each excerpt's identifier, source path relative to `course_notes/`, heading, inclusive line numbers, text and score. Queries with no matching terms return an empty array. Use `GET /health` to check startup and run `python -m pytest` to verify the baseline.
+
+## Roadmap
+
+1. Index the same chunks with embeddings and evaluate keyword, vector and combined retrieval.
+2. Add LLM answer generation with validated citations and refusal when the notes provide insufficient evidence.
+3. Run the 30-question RAG and non-RAG comparison with recorded model responses, then write the three-minute demo.
+
+See [Collaboration and setup](docs/collaboration.md) for the review process and development record.
