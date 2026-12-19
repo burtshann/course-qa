@@ -9,6 +9,9 @@ from fastapi import FastAPI, Request
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from courseqa.corpus import load_chunks
+from courseqa.grounding import (
+    Excerpt, Proposer, Verifier, grounded_answer, no_proposal, no_verification,
+)
 from courseqa.retrieval import KeywordIndex
 
 COURSE_NOTES = Path(__file__).resolve().parents[1] / "course_notes"
@@ -36,7 +39,29 @@ class SearchResponse(BaseModel):
     hits: list[SearchHit]
 
 
-def create_app(notes: Path = COURSE_NOTES) -> FastAPI:
+class AnswerRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    questions: list[Query] = Field(min_length=1, max_length=4)
+    limit: int = Field(default=5, ge=1, le=20, strict=True)
+
+
+class AnswerPart(BaseModel):
+    question: str
+    answer: str | None
+    citations: list[str]
+    refused: bool
+
+
+class AnswerResponse(BaseModel):
+    parts: list[AnswerPart]
+
+
+def create_app(
+    notes: Path = COURSE_NOTES, *,
+    propose: Proposer = no_proposal,
+    verify: Verifier = no_verification,
+) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         chunks = load_chunks(notes)
@@ -68,6 +93,21 @@ def create_app(notes: Path = COURSE_NOTES) -> FastAPI:
                 for hit in index.search(search_request.query, limit=search_request.limit)
             ]
         )
+
+    @app.post("/answer", response_model=AnswerResponse)
+    def answer(payload: AnswerRequest, request: Request) -> AnswerResponse:
+        parts = []
+        for question in payload.questions:
+            hits = search(SearchRequest(query=question, limit=payload.limit), request).hits
+            excerpts = tuple(Excerpt(hit.chunk_id, hit.text) for hit in hits)
+            result = grounded_answer(question, excerpts, propose, verify)
+            parts.append(AnswerPart(
+                question=question,
+                answer=result.answer if result else None,
+                citations=[result.chunk_id] if result else [],
+                refused=result is None,
+            ))
+        return AnswerResponse(parts=parts)
 
     return app
 

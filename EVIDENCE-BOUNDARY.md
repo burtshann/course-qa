@@ -1,0 +1,5 @@
+# Evidence boundary rehearsal
+Apply these files on top of CourseQA-7053e6c-Runnable-Demo-and-Eval.zip (source PR #2, 7053e6c0156d0b81aed2328f632e2ce809a2c533), without overwriting the prior evaluation. Run from that demo root:
+    python -m evaluation.evidence_boundary_replay
+The six hand-labelled prompts comprise one known regression and five additional probes absent from the original 30. An "answer if any hit" rule would wrongly greenlight three of four unsupported prompts. Both supported prompts retrieve the expected passage at rank 1. This checks retrieval and a hypothetical binary rule, not a new refusal algorithm or semantic model. No answer was generated. 24 returned passages matched exact source text.
+Local TestClient: Python 3.12, FastAPI 0.141.1, Pydantic 2.13.4, httpx 0.28.1 (not the repository pins); no pytest or hosted CI in this run. The original 30-case retrieval metrics were also reproduced under this environment. Next: use the fixed fixtures as acceptance cases for a future evidence-sufficiency check, plus a separate untouched evaluation.
