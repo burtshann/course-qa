@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import unittest
 
+import pytest
+
 from fastapi.testclient import TestClient
 
 from courseqa.api import create_app
@@ -119,6 +121,37 @@ class BoundaryTests(unittest.TestCase):
         with TestClient(create_app()) as client:
             self.assertEqual(client.post("/answer", json={"questions":[]}).status_code, 422)
             self.assertEqual(client.post("/answer", json={"questions":["a"]*5}).status_code, 422)
+
+
+@pytest.mark.parametrize("error_type", [TypeError, KeyError])
+@pytest.mark.parametrize("stage", ["propose", "verify"])
+def test_bad_provider_schema_is_isolated_to_one_question(error_type, stage, caplog):
+    failing, supported = (case["question"] for case in FIXTURES[-2:])
+
+    def unstable_propose(question, excerpts):
+        if stage == "propose" and question == failing:
+            raise error_type("private provider payload")
+        return proposal(question, excerpts)
+
+    def unstable_verify(question, quote, cited):
+        if stage == "verify" and question == failing:
+            raise error_type("private provider payload")
+        return verifier(question, quote, cited)
+
+    with TestClient(create_app(propose=unstable_propose, verify=unstable_verify),
+                    raise_server_exceptions=False) as client:
+        with caplog.at_level("WARNING", logger="courseqa.grounding"):
+            response = client.post("/answer", json={"questions": [failing, supported]})
+
+    assert response.status_code == 200
+    refused, answered = response.json()["parts"]
+    assert refused == {"question": failing, "answer": None, "citations": [], "refused": True}
+    assert answered["question"] == supported
+    assert answered["answer"] == QUOTES[9]
+    assert len(answered["citations"]) == 1
+    assert answered["refused"] is False
+    assert caplog.messages.count(f"Answer provider unavailable: {error_type.__name__}") == 1
+    assert "private provider payload" not in caplog.text
 
 
 if __name__ == "__main__":
