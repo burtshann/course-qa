@@ -37,7 +37,8 @@ def grounded_answer(question: str, excerpts: tuple[Excerpt, ...],
             return None
         if verify(question, quote, cited) is True:
             return Proposal(quote, cited.chunk_id)
-    except (ValueError, OSError, RuntimeError, TypeError, KeyError) as exc:
+    except Exception as exc:
+        # Adapter-specific SDK exceptions must not cancel the other questions.
         # Avoid logging the question, generated text or provider error message.
         _LOG.warning("Answer provider unavailable: %s", type(exc).__name__)
         return None

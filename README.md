@@ -1,28 +1,107 @@
-# CourseQA
+# CourseQA · v0.1.0
 
-CourseQA is a portfolio project for answering questions about original Python course notes. The project uses Python 3.11, FastAPI and Pydantic to implement retrieval-augmented generation (RAG) directly.
+用中文提问，在英文 Python 讲义中查找依据。CourseQA 在本机完成检索、生成和复核，回答时附上可核对的原文、文件名和行号。讲义无法支持完整回答时，系统会尝试拒答。
 
-The retrieval baseline searches four lessons with BM25 and returns matching excerpts with their Markdown filenames and line ranges. It runs locally without model credentials.
+[启动真实模型](#本机运行) · [轻量模拟演示](#轻量模拟演示) · [评估与复现](docs/evaluation-v0.1.0.md) · [40 道中文题](evaluation/zh40.json)
 
-## Run the search API
+## 先看一次问答
 
-```bash
-python -m pip install -r requirements-dev.txt
-python -m uvicorn courseqa.api:app
+选择“混合”，点击“讲义边界”再点击“查找答案”。这两题可以同时展示引文定位和拒答。
+
+| 中文提问 | 本机实测结果 | 如何核对 |
+| --- | --- | --- |
+| 如何创建空集合？ | 使用 `set()` 函数创建空集合。 | [02-collections.md 第 26 行](course_notes/02-collections.md#L26) 写有 “Use `set()` for an empty set.” |
+| 浅拷贝和深拷贝的区别是什么？ | 讲义依据不足，无法确认完整答案。 | [列表与拷贝小节](course_notes/02-collections.md#L3-L15) 只介绍了浅拷贝，无法完成对比。 |
+
+每行一个问题，一次最多四问。点击“三路对照”可依次查看 BM25、向量和 RRF 的回答、耗时及候选片段。候选分数仅用于排序，正式引用单独显示。
+
+## 本机运行
+
+真实模型入口已在 **Windows x64、Python 3.12、i7-12700F、16 GB 内存** 上验证。使用 llama.cpp 的 CPU 版本，单路推理，无需 GPU 或付费 API 密钥。
+
+### 1. 创建隔离环境
+
+在 PowerShell 中执行。已有仓库副本时，切换到本版本分支并在仓库根目录创建虚拟环境即可。
+
+```powershell
+git clone --branch codex/courseqa-v0.1.0 https://github.com/burtshann/course-qa.git
+Set-Location course-qa
+py -3.12 -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r requirements-dev.txt
 ```
 
-Open the [interactive API docs](http://127.0.0.1:8000/docs) and try `POST /search` with this JSON body.
+### 2. 准备模型并启动
+
+```powershell
+& $py -m courseqa.prepare_cpu --home .\models
+& $py -m courseqa.cpu_demo --home .\models --open
+```
+
+首次准备需要联网，从 GitHub 和 Hugging Face 下载便携引擎及约 3.14 GB 的 GGUF 权重，并校验 SHA-256。后续可离线启动。重新打开 PowerShell 后只需在仓库根目录执行以下命令。
+
+```powershell
+.\.venv\Scripts\python.exe -m courseqa.cpu_demo --home .\models --open
+```
+
+- 页面右上角应显示 **本机 CPU · Qwen3-4B**。若未自动打开，请访问终端打印的 `127.0.0.1` 地址。按 Ctrl+C 停止服务并释放模型。
+- 首次向量查询会构建索引。修改 [讲义](course_notes/) 后重启服务，程序会根据讲义内容、行号、嵌入模型和配置决定是否重建。
+- 如果下载或文件校验失败，请检查网络及磁盘空间，使用空目录重新准备模型，再以相同目录启动。模型服务失败时不会自动转到云端。
+
+## 轻量模拟演示
+
+只想检查交互、引用和拒答流程时，安装 Python 依赖后执行以下命令，无需下载模型。Windows 也可双击 `start-demo.cmd`。
+
+```powershell
+.\.venv\Scripts\python.exe -m courseqa.demo --port 0 --open
+```
+
+此入口使用规则和模拟向量，中文词汇覆盖有限。[模拟演示脚本](docs/mvp.md) 列有可复现示例。下方实测数据均来自真实模型。
+
+## 从问题到原文
+
+1. **切分讲义**　将 4 份 Markdown 讲义分成 17 个片段，保留标题、相对路径和行范围。
+2. **检索候选**　中文 BM25 使用领域词典、二元切分和中英术语扩展。向量检索使用 Qwen3-Embedding-0.6B Q8_0。混合模式先按各自阈值过滤，再用等权倒数排名融合（RRF）选取前五段。
+3. **生成与核验**　Qwen3-4B Q4_K_M 选择一行原文并生成解释。程序校验引文确实来自当前候选，再单独请求同一模型复核支持情况。演示版还检查比较对象和复合问题的完整性，必要时翻译并重新核验。
+4. **逐问返回**　每问独立处理。超时、无效输出、引用不匹配或依据不足会触发拒答。某一问失败时仍可继续处理下一问。
+
+FastAPI 提供 `GET /health`、`POST /search` 和 `POST /answer`。在运行中的演示地址后追加 `/docs` 可查看接口定义。以下请求体可直接用于 `POST /answer`。
 
 ```json
-{"query": "mutable default arguments", "limit": 1}
+{
+  "questions": ["如何创建空集合？", "浅拷贝和深拷贝的区别是什么？"],
+  "mode": "hybrid",
+  "limit": 5
+}
 ```
 
-The `hits` array contains each excerpt's identifier, source path relative to `course_notes/`, heading, inclusive line numbers, text and score. Queries with no matching terms return an empty array. Use `GET /health` to check startup and run `python -m pytest` to verify the baseline.
+`mode` 可选 `keyword`、`vector`、`hybrid`。返回的 `parts` 按输入顺序排列，`explanation` 为解释，`answer` 保留英文原文，`evidence` 包含来源及行号。拒答时 `refused` 为真，且无正式引用。
 
-## Roadmap
+## 评估结果与局限
 
-1. Index the same chunks with embeddings and evaluate keyword, vector and combined retrieval.
-2. Add LLM answer generation with validated citations and refusal when the notes provide insufficient evidence.
-3. Run the 30-question RAG and non-RAG comparison with recorded model responses, then write the three-minute demo.
+首轮使用 22 道有依据题、8 道无依据题、10 道近似干扰题，共 120 组真实推理。下表保留加固完整性检查之前的结果。
 
-See [Collaboration and setup](docs/collaboration.md) for the review process and development record.
+| 首轮指标 | BM25 | 向量 | RRF 混合 |
+| --- | ---: | ---: | ---: |
+| Recall@5 | 22/22 | 22/22 | 22/22 |
+| 有依据题得到回答 | 18/22 | 19/22 | 20/22 |
+| 引用可逐字定位 | 20/20 | 21/21 | 22/22 |
+| 回答完整受原文支持 | 18/20 | 18/21 | 19/22 |
+| 应拒题错误放行 | 2/18 | 2/18 | 2/18 |
+| 单题耗时中位数 | 4.34 秒 | 4.24 秒 | 4.55 秒 |
+
+首轮 63 条回答都能找到原文，但只有 55 条完整受支持。三个模式都曾放行只回答一半的问题。修复后，同一批输出回放的错误放行均为 0/18。**这项回放只验证已知问题，新题表现仍待独立评估。** 当前语料有限，生成和复核共享权重，仍可能出现误拒、数值错误和语义方向错误。
+
+[评估方法与复现命令](docs/evaluation-v0.1.0.md) · [逐题结果](evaluation/results/v0.1.0/audit.csv) · [本机 HTTP 实测](evaluation/results/v0.1.0/demo-http.json)
+
+## 开发检查
+
+在虚拟环境中运行以下命令。回归测试及模拟 HTTP 检查无需模型或外部 API。
+
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m evaluation.smoke
+```
+
+核心代码见 [检索与融合](courseqa/pipeline.py)、[向量索引](courseqa/local_vectors.py)、[引文校验](courseqa/grounding.py)、[完整性检查](courseqa/coverage.py) 和 [本地推理服务](courseqa/runtime.py)。

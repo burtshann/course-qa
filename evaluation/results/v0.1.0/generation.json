@@ -1,0 +1,41 @@
+{
+  "retrieval_sha256": "b1be21ff8d57b62565c0c779eef3250aa89e783c97fb84fdee87e5511c3abf6a",
+  "reader_sha256": "cd5ba35fff849be1049cf760a2a2ccd467f3fcf2ef8959eda92c454d0a7732cc",
+  "chat": {
+    "file": "Qwen3-4B-Q4_K_M.gguf",
+    "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "build": "b13368 / 7b923e60a",
+    "flags": [
+      "--offline",
+      "--no-webui",
+      "-ngl",
+      "0",
+      "-np",
+      "1",
+      "-t",
+      "8",
+      "-tb",
+      "8",
+      "--threads-http",
+      "2",
+      "-c",
+      "1536",
+      "-b",
+      "512",
+      "-ub",
+      "512",
+      "--no-context-shift",
+      "--alias",
+      "chat-7485fe6f11af2943",
+      "--reasoning",
+      "off",
+      "--jinja",
+      "--cache-ram",
+      "0"
+    ],
+    "startup_s": 2.155,
+    "peak_working_set_MiB": 4464.51,
+    "working_set_MiB": 4443.8
+  }
+}

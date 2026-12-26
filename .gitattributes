@@ -1,0 +1,8 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.cmd text eol=crlf
+# Preserve byte-for-byte checksums of the original evaluation data.
+evaluation/results/** -text whitespace=cr-at-eol

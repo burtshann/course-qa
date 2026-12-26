@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>CourseQA · 本机课程问答</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#19333e;--green:#087557;--muted:#536b70;--pale:#eff8f2;--line:#d5dfda}
+body{margin:0;background:#f6f7f3;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main,header{max-width:1080px;margin:auto;padding:0 28px}
+header,.row,nav,.actions,.examples{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.actions{justify-content:space-between}
+header{padding-block:22px;border-bottom:1px solid var(--line)}
+strong{font-size:22px;letter-spacing:-.6px}
+em{font-style:normal;color:var(--green)}
+aside{font-size:13px;color:#066b4c;background:#def1e7;padding:5px 12px;border-radius:20px}
+h1{margin:32px 0 5px;font-size:clamp(26px,4vw,38px);line-height:1.3;letter-spacing:-1px}
+p{margin:5px 0}small,.hint,footer{color:var(--muted);font-size:14px}
+form,article{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0}
+label,h2{font-size:17px;font-weight:650;margin:0;overflow-wrap:anywhere}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 13px;font-size:14px}
+button:hover{border-color:var(--green)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button[type=submit]{color:white;background:var(--green);padding:11px 22px;border:none;font-weight:600;font-size:16px}
+button:disabled{opacity:.6;cursor:wait}
+textarea{resize:vertical;width:100%;min-height:90px;background:#fafbf9;border:1px solid #ccd9d3;border-radius:10px;padding:12px 15px;margin:14px 0}
+.examples button{padding:3px 5px;color:var(--green);border:0;text-decoration:underline;text-underline-offset:4px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:20px;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+section{min-width:0;overflow-wrap:anywhere}
+h3{font-size:14px;color:var(--green);margin:0 0 10px}
+blockquote{margin:10px 0;border-left:3px solid var(--green);background:var(--pale);padding:12px 16px;white-space:pre-wrap;font-size:15px}
+code{font:14px/1.65 Consolas,monospace;color:#425e70}
+details{margin-top:13px}summary{cursor:pointer;color:#425e70;font-size:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace}
+.note{color:#8f4c16}.reply{font-size:18px;font-weight:550}
+footer{padding:10px 0 30px}nav{gap:5px}#status{min-height:25px}
+@media(max-width:580px){main,header{padding-inline:14px}form,article{padding:15px}button{padding:7px 9px}}
+</style>
+<header><strong>Course<em>QA</em></strong><aside>● 本机 CPU · Qwen3-4B</aside></header>
+<main>
+<h1>从 Python 讲义中找答案</h1>
+<p class="hint">可以用中文提问。回答下方附英文讲义原文，每行一问，最多四问。</p>
+<form>
+<div class="row"><label for="qs">课程问题</label>
+<nav aria-label="检索方式">
+<button type="button" data-mode="keyword">关键词</button>
+<button type="button" data-mode="vector">向量</button>
+<button type="button" data-mode="hybrid" aria-pressed="true">混合</button>
+<button type="button" data-mode="all">三路对照</button>
+</nav></div>
+<textarea id="qs" rows="2" required>如何创建空集合？</textarea>
+<div class="actions"><div class="examples"><small>试一试</small>
+<button type="button">集合</button><button type="button">列表拷贝</button><button type="button">讲义边界</button></div>
+<button type="submit">查找答案 →</button></div>
+</form>
+<p id="status" role="status" aria-live="polite"></p><div id="answers"></div>
+<footer>4 份讲义 · Qwen3-Embedding 0.6B · 单路依次处理。模型可能误判，请核对原文。</footer>
+</main>
+<script>
+const el=s=>document.querySelector(s);
+const labels={keyword:"关键词 · BM25",vector:"向量 · 余弦",hybrid:"混合 · RRF"};
+const examples=[el("#qs").value,"列表做浅拷贝后，嵌套对象还共享吗？","如何创建空集合？\n浅拷贝和深拷贝的区别是什么？"];
+let mode="hybrid";
+function choose(m){mode=m;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)))}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>choose(b.dataset.mode));
+document.querySelectorAll(".examples button").forEach((b,i)=>b.onclick=()=>{el("#qs").value=examples[i];el("#qs").focus()});
+function add(parent,tag,text,cls){const n=document.createElement(tag);n.textContent=text||"";if(cls)n.className=cls;parent.append(n);return n}
+function render(col,p){
+ const reasons={model_error:"模型未能完成校验，已拒答。",retrieval_error:"本地检索服务不可用，已拒答。",no_hits:"没有找到相关片段，已拒答。",insufficient:"讲义依据不足，无法确认完整答案。"};
+ if(p.refused)add(col,"p",reasons[p.reason]||reasons.insufficient,"note");
+ else{
+   add(col,"p",p.explanation,"reply");
+   const e=p.evidence;
+   add(col,"blockquote",e.quote);
+   add(col,"code",e.source+" · L"+e.start_line+(e.end_line===e.start_line?"":"–"+e.end_line));
+   add(col,"p",e.heading,"hint")
+ }
+ const hits=p.candidates||[];
+ if(hits.length){
+   const d=add(col,"details");add(d,"summary","查看 "+hits.length+" 条检索候选");
+   for(const h of hits){add(d,"code",(p.citations.includes(h.chunk_id)?"✓ ":"")+h.chunk_id+" · "+h.score.toFixed(4));add(d,"pre",h.text)}
+ }
+}
+el("form").onsubmit=async ev=>{
+ ev.preventDefault();
+ const qs=el("#qs").value.split("\n").map(x=>x.trim()).filter(Boolean),status=el("#status"),out=el("#answers");
+ out.replaceChildren();
+ if(!qs.length||qs.length>4||qs.some(q=>q.length>1000)){status.textContent="请输入 1–4 个问题，每问不超过 1000 字。";return}
+ const modes=mode==="all"?Object.keys(labels):[mode], n=qs.length*modes.length;
+ const t0=performance.now();let count=0;
+ const controls=document.querySelectorAll("button,textarea");controls.forEach(b=>b.disabled=true);
+ try{
+  for(const [i,q] of qs.entries()){
+   const a=add(out,"article");add(a,"h2",(i+1)+". "+q);const cols=add(a,"div","","results");
+   for(const m of modes){
+    const col=add(cols,"section"),h=add(col,"h3",labels[m]);
+    status.textContent="正在检索并核对证据 · "+(++count)+" / "+n;
+    const t=performance.now();
+    try{
+     const r=await fetch("/answer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({questions:[q],mode:m})});
+     if(!r.ok)throw Error();
+     const p=(await r.json()).parts[0];render(col,p);
+     h.textContent+=" · "+((performance.now()-t)/1000).toFixed(2)+" 秒"
+    }catch{add(col,"p","本机请求失败，请检查服务。","note")}
+   }
+  }
+  status.textContent="已处理 "+qs.length+" 个问题 · 总耗时 "+((performance.now()-t0)/1000).toFixed(1)+" 秒"
+ }finally{controls.forEach(b=>b.disabled=false)}
+};
+</script>
+</html>

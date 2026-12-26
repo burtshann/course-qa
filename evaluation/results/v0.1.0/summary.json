@@ -1,0 +1,116 @@
+{
+  "keyword": {
+    "top1": 22,
+    "recall5_n": 22,
+    "supported_answered": 18,
+    "accepted": 20,
+    "authentic": 20,
+    "full_support": 18,
+    "false_allows": [
+      "N10",
+      "N01"
+    ],
+    "false_refusals": [
+      "A04",
+      "A18",
+      "A17",
+      "A15"
+    ],
+    "post_review_false_allows": [],
+    "post_review_supported_answered": 18,
+    "errors": 0,
+    "retrieval_ms": {
+      "n": 40,
+      "p50": 0.037,
+      "p95": 0.081,
+      "max": 1.365
+    },
+    "total_ms": {
+      "n": 40,
+      "p50": 4338.769,
+      "p95": 8582.719,
+      "max": 9485.26
+    },
+    "when_answered_ms": {
+      "n": 20,
+      "p50": 5090.512,
+      "p95": 8306.223,
+      "max": 9485.26
+    }
+  },
+  "vector": {
+    "top1": 19,
+    "recall5_n": 22,
+    "supported_answered": 19,
+    "accepted": 21,
+    "authentic": 21,
+    "full_support": 18,
+    "false_allows": [
+      "N10",
+      "N01"
+    ],
+    "false_refusals": [
+      "A04",
+      "A16",
+      "A15"
+    ],
+    "post_review_false_allows": [],
+    "post_review_supported_answered": 19,
+    "errors": 0,
+    "retrieval_ms": {
+      "n": 40,
+      "p50": 103.517,
+      "p95": 135.945,
+      "max": 144.459
+    },
+    "total_ms": {
+      "n": 40,
+      "p50": 4244.275,
+      "p95": 8409.062,
+      "max": 12636.22
+    },
+    "when_answered_ms": {
+      "n": 21,
+      "p50": 5276.024,
+      "p95": 7127.439,
+      "max": 8409.062
+    }
+  },
+  "hybrid": {
+    "top1": 21,
+    "recall5_n": 22,
+    "supported_answered": 20,
+    "accepted": 22,
+    "authentic": 22,
+    "full_support": 19,
+    "false_allows": [
+      "N10",
+      "N01"
+    ],
+    "false_refusals": [
+      "A04",
+      "A16"
+    ],
+    "post_review_false_allows": [],
+    "post_review_supported_answered": 20,
+    "errors": 0,
+    "retrieval_ms": {
+      "n": 40,
+      "p50": 107.101,
+      "p95": 133.162,
+      "max": 156.846
+    },
+    "total_ms": {
+      "n": 40,
+      "p50": 4550.69,
+      "p95": 8024.215,
+      "max": 8791.694
+    },
+    "when_answered_ms": {
+      "n": 22,
+      "p50": 5815.708,
+      "p95": 8024.215,
+      "max": 8791.694
+    }
+  }
+}

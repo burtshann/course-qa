@@ -7,3 +7,11 @@ htmlcov/
 .env
 .env.*
 !.env.example
+*.gguf
+*.partial
+models/
+*.log
+*.gguf.*
+cpu.zip
+run-*/
+demo-*/

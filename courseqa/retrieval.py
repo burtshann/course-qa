@@ -25,9 +25,10 @@ class Hit:
 
 
 class KeywordIndex:
-    def __init__(self, chunks: tuple[Chunk, ...]) -> None:
+    def __init__(self, chunks: tuple[Chunk, ...], tokenizer=tokenize) -> None:
+        self.tokenizer = tokenizer
         self._chunks = chunks
-        self._terms = tuple(Counter(tokenize(chunk.text)) for chunk in chunks)
+        self._terms = tuple(Counter(tokenizer(chunk.text)) for chunk in chunks)
         lengths = tuple(terms.total() for terms in self._terms)
         average = (sum(lengths) / len(lengths) if lengths else 0) or 1
         frequencies = Counter(term for terms in self._terms for term in terms)
@@ -38,7 +39,7 @@ class KeywordIndex:
         self._normalizers = tuple(1.2 * (0.25 + 0.75 * length / average) for length in lengths)
 
     def search(self, query: str, *, limit: int = 5) -> list[Hit]:
-        query_terms = sorted(set(tokenize(query)) & self._idf.keys())
+        query_terms = sorted(set(self.tokenizer(query)) & self._idf.keys())
         if not query_terms or limit <= 0:
             return []
 

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CourseQA · Python 讲义问答</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172c38;background:#f5f5ef;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main,header{max-width:1060px;margin:auto;padding:0 26px}
+header,.row,nav,aside,summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding-block:22px;justify-content:space-between}strong{font-size:21px;letter-spacing:-.6px}
+em{color:#087758;font-style:normal}aside,.tag{color:#136952;background:#ddefe6;border-radius:6px;padding:4px 10px;font-size:13px}
+h1{margin:20px 0 4px;font-size:clamp(27px,4vw,40px);letter-spacing:-1px;line-height:1.3}
+p{margin:4px 0}small,.hint{color:#556774;font-size:14px}
+form,article{background:white;border:1px solid #d6dcd7;border-radius:14px;padding:22px;margin:18px 0}
+nav{gap:6px}button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #d6dcd7;border-radius:8px;padding:7px 14px;font-size:14px}
+button:hover{border-color:#087758}button[aria-pressed=true]{background:#193845;color:white;border-color:#193845}
+button[type=submit]{color:white;background:#087758;padding:11px 22px;border:none;font-weight:600;font-size:16px}
+button:disabled{opacity:.55}textarea{resize:vertical;width:100%;min-height:105px;background:#fafbf8;border:1px solid #cbd4d0;border-radius:9px;padding:13px;margin:14px 0}
+.row{justify-content:space-between}.samples button{padding:3px 7px;background:#fff;border:none;color:#126b54;text-decoration:underline;text-underline-offset:4px}
+h2{font-size:17px;margin:0;overflow-wrap:anywhere}h3{font-size:15px;margin:0;color:#136952}
+blockquote{margin:14px 0 8px;border-left:3px solid #138367;background:#f3f9f5;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-size:14px;color:#3d5967}summary{cursor:pointer;display:list-item;color:#475867;font-size:14px}details{margin-top:11px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 monospace}
+.warn{color:#955011;background:#fff3df}.note{margin:12px 0;color:#70471b}.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,246px),1fr));gap:18px}section{min-width:0}
+footer{padding:0 0 30px}a{color:#126b54}label{font-weight:600}#status{margin-top:20px}
+@media(max-width:560px){main,header{padding-inline:14px}form,article{padding:15px}button{padding:7px 9px}nav{gap:5px}}
+</style>
+<header><strong>Course<em>QA</em></strong><aside>● 本地演示 · 模拟模型</aside></header>
+<main>
+<h1>从 Python 讲义中找答案</h1>
+<p class="hint">答案摘自英文讲义，可展开核对原文。支持英文和部分中文术语，每行一问，最多四问。</p>
+<form>
+<div class="row"><label for="qs">课程问题</label><nav aria-label="检索方式">
+<button type="button" data-mode="keyword">关键词</button><button type="button" data-mode="vector">向量</button><button type="button" data-mode="hybrid" aria-pressed="true">混合</button><button type="button" data-mode="all">三路对照</button></nav></div>
+<textarea id="qs" rows="3" required>读取失败时，上下文管理器还会关闭文件吗？
+In Python, can await appear outside an async function?</textarea>
+<div class="row"><div class="samples"><small>试一试</small>
+<button type="button">中英对照</button><button type="button">默认参数</button><button type="button">超出讲义</button></div><button type="submit">查找答案 →</button></div>
+</form>
+<p id="status" role="status"></p><div id="results"></div>
+<footer class="hint">模拟向量与规则校验，仅用于演示流程。候选条数和分数不代表答案可信度。 · <a href="/docs">API 文档</a></footer>
+</main>
+<script>
+const el=s=>document.querySelector(s), modes={keyword:"关键词 · BM25",vector:"向量 · 余弦",hybrid:"混合 · RRF"};
+const samples=[el("#qs").value,"Why can a default list preserve mutations across function calls?\nHow do I allocate a fresh list each call?","Does a set maintain insertion order in Python?"];
+let mode="hybrid";
+function choose(m){mode=m;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode?"true":"false"))}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>choose(b.dataset.mode));
+document.querySelectorAll(".samples button").forEach((b,i)=>b.onclick=()=>{el("#qs").value=samples[i];choose(i?"hybrid":"all");el("#qs").focus()});
+function add(parent,tag,text,cls){let n=document.createElement(tag);n.textContent=text||"";if(cls)n.className=cls;parent.append(n);return n}
+async function post(path,data){let r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});if(!r.ok)throw Error("请求失败 · HTTP "+r.status);return r.json()}
+async function run(m,questions){
+ const {parts}=await post("/answer",{mode:m,questions});
+ const lists=await Promise.all(questions.map(query=>post("/search",{mode:m,query})));
+ return {m,parts,lists}
+}
+function render(parent,{m,parts,lists},i){
+ const col=add(parent,"section"), p=parts[i], hits=lists[i].hits;
+ add(col,"h3",modes[m]);
+ if(p.refused){add(col,"p",hits.length?"有候选，但证据不足，拒答。":"未找到足够相关的段落，拒答。","note")}
+ else{const e=p.evidence;add(col,"blockquote",p.answer);add(col,"code",e.source+" · L"+e.start_line+(e.end_line===e.start_line?"":"–"+e.end_line));add(col,"p",e.heading,"hint")}
+ if(hits.length){let d=add(col,"details");add(d,"summary","查看 "+hits.length+" 条检索候选");for(const h of hits){add(d,"code",(p.citations.includes(h.chunk_id)?"✓ ":"")+h.chunk_id+" · "+h.score.toFixed(4));add(d,"pre",h.text)}}
+}
+el("form").onsubmit=async ev=>{
+ ev.preventDefault();const qs=el("#qs").value.split("\n").map(x=>x.trim()).filter(Boolean), status=el("#status"),out=el("#results");
+ out.replaceChildren();if(!qs.length||qs.length>4||qs.some(q=>q.length>1000)){status.textContent="请输入 1–4 个问题，每问不超过 1000 字。";return}
+ const selected=mode==="all"?Object.keys(modes):[mode];status.textContent="正在核对讲义…";el("button[type=submit]").disabled=true;
+ try{const sets=await Promise.all(selected.map(m=>run(m,qs)));
+ status.textContent=qs.length+" 个问题 · "+(sets.length===1?modes[sets[0].m]:"三路对照");
+ qs.forEach((q,i)=>{let a=add(out,"article");add(a,"h2",(i+1)+". "+q);add(a,"hr").style.cssText="border:0;border-top:1px solid #e3e9e5;margin:14px 0";let cols=add(a,"div","","modes");sets.forEach(s=>render(cols,s,i))})
+ }catch(e){status.textContent="无法完成查询，请检查本机服务后重试。"+e.message}
+ finally{el("button[type=submit]").disabled=false}
+};
+</script>
+</html>
