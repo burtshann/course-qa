@@ -1,0 +1,262 @@
+{
+  "home_status": 200,
+  "health": "ok",
+  "workers": {
+    "embed": {
+      "file": "Qwen3-Embedding-0.6B-Q8_0.gguf",
+      "sha256": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+      "revision": "370f27d7550e0def9b39c1f16d3fbaa13aa67728",
+      "build": "b13368 / 7b923e60a",
+      "flags": [
+        "--offline",
+        "--no-webui",
+        "-ngl",
+        "0",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-tb",
+        "8",
+        "--threads-http",
+        "2",
+        "-c",
+        "512",
+        "-b",
+        "512",
+        "-ub",
+        "512",
+        "--no-context-shift",
+        "--alias",
+        "embed-06507c7b42688469",
+        "--embedding",
+        "--pooling",
+        "last",
+        "--embd-normalize",
+        "2"
+      ],
+      "startup_s": 0.529,
+      "peak_working_set_MiB": 586.7,
+      "working_set_MiB": 586.7
+    },
+    "chat": {
+      "file": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "build": "b13368 / 7b923e60a",
+      "flags": [
+        "--offline",
+        "--no-webui",
+        "-ngl",
+        "0",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-tb",
+        "8",
+        "--threads-http",
+        "2",
+        "-c",
+        "1536",
+        "-b",
+        "512",
+        "-ub",
+        "512",
+        "--no-context-shift",
+        "--alias",
+        "chat-7485fe6f11af2943",
+        "--reasoning",
+        "off",
+        "--jinja",
+        "--cache-ram",
+        "0"
+      ],
+      "startup_s": 2.103,
+      "peak_working_set_MiB": 4462.29,
+      "working_set_MiB": 4441.59
+    }
+  },
+  "calls": [
+    {
+      "wall_ms": 5081.842,
+      "part": {
+        "question": "如何创建空集合？",
+        "answer": "A set stores distinct hashable elements. `set([2, 1, 2])` contains `1` and `2`. Use `set()` for an empty set. The empty literal `{}` creates a dictionary. With sets `a` and `b`, `a & b` computes their intersection and `a | b` computes their union.",
+        "citations": [
+          "02-collections.md:24-26"
+        ],
+        "refused": false,
+        "evidence": {
+          "source": "02-collections.md",
+          "heading": "Sets and membership",
+          "start_line": 26,
+          "end_line": 26,
+          "quote": "A set stores distinct hashable elements. `set([2, 1, 2])` contains `1` and `2`. Use `set()` for an empty set. The empty literal `{}` creates a dictionary. With sets `a` and `b`, `a & b` computes their intersection and `a | b` computes their union."
+        },
+        "explanation": "使用set()函数创建空集合。",
+        "candidates": [
+          {
+            "chunk_id": "02-collections.md:24-26",
+            "source": "02-collections.md",
+            "heading": "Sets and membership",
+            "start_line": 24,
+            "end_line": 26,
+            "text": "## Sets and membership\n\nA set stores distinct hashable elements. `set([2, 1, 2])` contains `1` and `2`. Use `set()` for an empty set. The empty literal `{}` creates a dictionary. With sets `a` and `b`, `a & b` computes their intersection and `a | b` computes their union.",
+            "score": 0.01639344262295082
+          },
+          {
+            "chunk_id": "02-collections.md:1-2",
+            "source": "02-collections.md",
+            "heading": "Lists, tuples, dictionaries, and sets",
+            "start_line": 1,
+            "end_line": 2,
+            "text": "# Lists, tuples, dictionaries, and sets\n",
+            "score": 0.016129032258064516
+          },
+          {
+            "chunk_id": "03-control-flow.md:3-6",
+            "source": "03-control-flow.md",
+            "heading": "Conditions and short-circuit evaluation",
+            "start_line": 3,
+            "end_line": 6,
+            "text": "## Conditions and short-circuit evaluation\n\nUse `if`, `elif`, and `else` to choose one branch. Empty sequences and mappings, `None`, `False`, and a numeric zero are false in a Boolean context. The expression `value and value[0]` evaluates the indexing operation only if `value` is truthy. The expression `a or b` evaluates `b` only if `a` is falsey.\n",
+            "score": 0.01562881562881563
+          },
+          {
+            "chunk_id": "02-collections.md:20-23",
+            "source": "02-collections.md",
+            "heading": "Dictionaries and missing keys",
+            "start_line": 20,
+            "end_line": 23,
+            "text": "## Dictionaries and missing keys\n\nA dictionary maps hashable keys to values. Indexing with `grades[\"Ada\"]` raises `KeyError` if `\"Ada\"` is absent. `grades.get(\"Ada\", 0)` returns the default `0` if the key is absent and leaves the dictionary untouched. Use `for name, score in grades.items():` to iterate over key-value pairs.\n",
+            "score": 0.007936507936507936
+          },
+          {
+            "chunk_id": "03-control-flow.md:11-23",
+            "source": "03-control-flow.md",
+            "heading": "Break and continue",
+            "start_line": 11,
+            "end_line": 23,
+            "text": "## Break and continue\n\n`break` exits the innermost enclosing loop. `continue` skips the rest of the current iteration. A loop's `else` block runs when the loop finishes without a `break`, including when there are zero iterations.\n\n```python\nfor name in [\"Ada\", \"Grace\"]:\n    if name.startswith(\"G\"):\n        break\nelse:\n    name = None\n```\n\nHere the match leaves `name` set to `\"Grace\"` and skips the `else` block.",
+            "score": 0.0078125
+          }
+        ]
+      }
+    },
+    {
+      "wall_ms": 7008.095,
+      "part": {
+        "question": "浅拷贝和深拷贝的区别是什么？",
+        "answer": null,
+        "citations": [],
+        "refused": true,
+        "candidates": [
+          {
+            "chunk_id": "02-collections.md:3-15",
+            "source": "02-collections.md",
+            "heading": "Lists, aliasing, and copies",
+            "start_line": 3,
+            "end_line": 15,
+            "text": "## Lists, aliasing, and copies\n\nLists are mutable, ordered collections. `append(value)` adds a single item and returns `None`. `extend(values)` iterates over its argument and adds each item separately.\n\nWhen `second = first` and `first` is a list, both names refer to the same list. A write through either name is visible through the other. Use `first.copy()` to copy the outer list. This is a shallow copy, so nested mutable objects are still shared.\n\n```python\nfirst = [[1], [2]]\nsecond = first.copy()\nsecond[0].append(3)\nassert first == [[1, 3], [2]]\n```\n",
+            "score": 0.01639344262295082
+          },
+          {
+            "chunk_id": "04-functions.md:7-18",
+            "source": "04-functions.md",
+            "heading": "Default arguments and mutable values",
+            "start_line": 7,
+            "end_line": 18,
+            "text": "## Default arguments and mutable values\n\nPython evaluates default argument expressions when the function is defined. A default list can therefore preserve mutations across calls. Use `None` as a default and allocate a new list inside the function when a fresh list is required.\n\n```python\ndef add_note(note, notes=None):\n    if notes is None:\n        notes = []\n    notes.append(note)\n    return notes\n```\n",
+            "score": 0.008064516129032258
+          },
+          {
+            "chunk_id": "02-collections.md:1-2",
+            "source": "02-collections.md",
+            "heading": "Lists, tuples, dictionaries, and sets",
+            "start_line": 1,
+            "end_line": 2,
+            "text": "# Lists, tuples, dictionaries, and sets\n",
+            "score": 0.007936507936507936
+          },
+          {
+            "chunk_id": "01-values.md:3-8",
+            "source": "01-values.md",
+            "heading": "Assignment and types",
+            "start_line": 3,
+            "end_line": 8,
+            "text": "## Assignment and types\n\nAssignment binds a name to an object. The statement `count = 12` gives the name `count` an integer value. A later assignment can bind the same name to a string. `type(value)` tells you the type of the current object, and `isinstance(value, int)` tests whether it is an instance of `int` or one of its subclasses.\n\nPython uses `/` for true division and `//` for floor division. For example, `7 / 2` gives `3.5`, `7 // 2` gives `3`, and `-7 // 2` gives `-4`. Floor division rounds toward negative infinity. The remainder in `7 % 2` is `1`.\n",
+            "score": 0.0078125
+          },
+          {
+            "chunk_id": "01-values.md:9-14",
+            "source": "01-values.md",
+            "heading": "Strings and slicing",
+            "start_line": 9,
+            "end_line": 14,
+            "text": "## Strings and slicing\n\nStrings are immutable sequences of Unicode characters. Indexing starts at zero, so `\"python\"[0]` gives `\"p\"`. Negative indexing counts from the end, so `\"python\"[-1]` gives `\"n\"`. A slice like `\"python\"[1:4]` includes index `1` and excludes index `4`, producing `\"yth\"`.\n\nMethods such as `strip()`, `replace()`, and `lower()` return strings. They leave the original string intact. If a transformation should be used later, save its result.\n",
+            "score": 0.007692307692307693
+          }
+        ],
+        "reason": "insufficient"
+      }
+    },
+    {
+      "wall_ms": 5285.307,
+      "part": {
+        "question": "普通除法 7 / 2 结果是多少，除数为零又该捕获什么异常？",
+        "answer": null,
+        "citations": [],
+        "refused": true,
+        "candidates": [
+          {
+            "chunk_id": "01-values.md:3-8",
+            "source": "01-values.md",
+            "heading": "Assignment and types",
+            "start_line": 3,
+            "end_line": 8,
+            "text": "## Assignment and types\n\nAssignment binds a name to an object. The statement `count = 12` gives the name `count` an integer value. A later assignment can bind the same name to a string. `type(value)` tells you the type of the current object, and `isinstance(value, int)` tests whether it is an instance of `int` or one of its subclasses.\n\nPython uses `/` for true division and `//` for floor division. For example, `7 / 2` gives `3.5`, `7 // 2` gives `3`, and `-7 // 2` gives `-4`. Floor division rounds toward negative infinity. The remainder in `7 % 2` is `1`.\n",
+            "score": 0.01626123744050767
+          },
+          {
+            "chunk_id": "04-functions.md:1-2",
+            "source": "04-functions.md",
+            "heading": "Functions and exceptions",
+            "start_line": 1,
+            "end_line": 2,
+            "text": "# Functions and exceptions\n",
+            "score": 0.016009221311475412
+          },
+          {
+            "chunk_id": "04-functions.md:19-28",
+            "source": "04-functions.md",
+            "heading": "Catching exceptions and cleanup",
+            "start_line": 19,
+            "end_line": 28,
+            "text": "## Catching exceptions and cleanup\n\nCatch the narrow exception you can handle. For example, wrap `int(user_input)` in `try` and catch `ValueError` when the input cannot be parsed. An `else` block runs if the `try` block completes without raising an exception. A `finally` block runs when normal control or an exception leaves the `try` statement, so it can perform cleanup.\n\nUse a context manager to close a file when the suite exits, even if reading fails.\n\n```python\nwith open(\"notes.txt\", encoding=\"utf-8\") as stream:\n    text = stream.read()\n```",
+            "score": 0.016001024065540194
+          },
+          {
+            "chunk_id": "01-values.md:15-17",
+            "source": "01-values.md",
+            "heading": "Conversion and formatting",
+            "start_line": 15,
+            "end_line": 17,
+            "text": "## Conversion and formatting\n\n`int(\"42\")` converts a numeric string to an integer. `int(\"42.5\")` raises `ValueError` because the text is outside the accepted integer format. An f-string interpolates expressions, as in `f\"{7 / 2:.1f}\"`, which produces `\"3.5\"`.",
+            "score": 0.01562881562881563
+          },
+          {
+            "chunk_id": "03-control-flow.md:7-10",
+            "source": "03-control-flow.md",
+            "heading": "Iteration and range",
+            "start_line": 7,
+            "end_line": 10,
+            "text": "## Iteration and range\n\n`for` iterates over an iterable. `range(start, stop, step)` supplies integers and excludes `stop`. For example, `list(range(2, 8, 2))` is `[2, 4, 6]`. `enumerate(values, start=1)` supplies a counter alongside each value, beginning at `1`.\n",
+            "score": 0.014718614718614718
+          }
+        ],
+        "reason": "insufficient"
+      }
+    }
+  ]
+}

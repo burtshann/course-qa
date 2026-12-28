@@ -1,0 +1,41 @@
+{
+  "keyword": {
+    "records": 40,
+    "supported_answered": 18,
+    "false_allows": [],
+    "translated": 4,
+    "extra_call_ms": {
+      "n": 4,
+      "p50": 3306.196,
+      "p95": 4293.482,
+      "max": 4293.482
+    },
+    "errors": 0
+  },
+  "vector": {
+    "records": 40,
+    "supported_answered": 19,
+    "false_allows": [],
+    "translated": 5,
+    "extra_call_ms": {
+      "n": 5,
+      "p50": 3695.839,
+      "p95": 5109.483,
+      "max": 5109.483
+    },
+    "errors": 0
+  },
+  "hybrid": {
+    "records": 40,
+    "supported_answered": 20,
+    "false_allows": [],
+    "translated": 7,
+    "extra_call_ms": {
+      "n": 7,
+      "p50": 3598.885,
+      "p95": 6067.025,
+      "max": 6067.025
+    },
+    "errors": 0
+  }
+}

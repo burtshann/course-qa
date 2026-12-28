@@ -1,0 +1,1348 @@
+{
+  "stats": {
+    "answers_sha256": "f2fb88eb921503e03b2601ad8c813a391c0a348d56286884ec2f53416ede926e",
+    "chat": {
+      "file": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "build": "b13368 / 7b923e60a",
+      "flags": [
+        "--offline",
+        "--no-webui",
+        "-ngl",
+        "0",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-tb",
+        "8",
+        "--threads-http",
+        "2",
+        "-c",
+        "1536",
+        "-b",
+        "512",
+        "-ub",
+        "512",
+        "--no-context-shift",
+        "--alias",
+        "chat-7485fe6f11af2943",
+        "--reasoning",
+        "off",
+        "--jinja",
+        "--cache-ram",
+        "0"
+      ],
+      "startup_s": 2.15,
+      "peak_working_set_MiB": 4416.33,
+      "working_set_MiB": 4395.78
+    }
+  },
+  "records": [
+    {
+      "id": "A22",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "捕获无法解析输入时的ValueError。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "捕获无法解析输入时的ValueError。",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 54,
+            "total_tokens": 65,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish": "stop",
+          "ms": 1801.278
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 184,
+            "total_tokens": 186,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1215.331
+        }
+      ]
+    },
+    {
+      "id": "A22",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "ValueError",
+      "calls": []
+    },
+    {
+      "id": "A22",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "捕获无法解析输入时的ValueError。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "捕获无法解析输入时的ValueError。",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 54,
+            "total_tokens": 65,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1878.341
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 184,
+            "total_tokens": 186,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1247.201
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N03",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N03",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A02",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "type()",
+      "calls": []
+    },
+    {
+      "id": "A02",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "type()",
+      "calls": []
+    },
+    {
+      "id": "A02",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "type()",
+      "calls": []
+    },
+    {
+      "id": "A10",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "20",
+      "calls": []
+    },
+    {
+      "id": "A10",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "20",
+      "calls": []
+    },
+    {
+      "id": "A10",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "20",
+      "calls": []
+    },
+    {
+      "id": "A09",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "是的，当第二个变量直接赋值给第一个变量时，两者引用同一个列表，对其中一个的改动会反映在另一个上。",
+      "calls": []
+    },
+    {
+      "id": "A09",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "是的，当第二个变量直接赋值给第一个变量时，两个变量指向同一个列表，对其中一个的改动会反映在另一个上。",
+      "calls": []
+    },
+    {
+      "id": "A09",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "是的，当第二个变量被赋值为第一个列表的引用时，两个变量指向同一个列表，因此通过其中一个变量的改动会反映在另一个变量上。",
+      "calls": []
+    },
+    {
+      "id": "N07",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N07",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N07",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A07",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "将数字文本 \"42\" 传给 int 得到整数 42。",
+      "calls": []
+    },
+    {
+      "id": "A07",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "将数字文本 \"42\" 传给 int 得到整数 42。",
+      "calls": []
+    },
+    {
+      "id": "A07",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "将数字文本 \"42\" 传给 int 得到整数 42。",
+      "calls": []
+    },
+    {
+      "id": "A04",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A04",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A04",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N05",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N05",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N05",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U03",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U03",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U03",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A06",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "不，原字符串保持不变。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "不，原字符串保持不变。",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 53,
+            "total_tokens": 61,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1459.477
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 135,
+            "total_tokens": 137,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1097.265
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "不，原字符串保持不变。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "不，原字符串保持不变。",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 53,
+            "total_tokens": 61,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1361.678
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 135,
+            "total_tokens": 137,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 972.083
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "不，原字符串保持不变。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "不，原字符串保持不变。",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 53,
+            "total_tokens": 61,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1379.244
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 135,
+            "total_tokens": 137,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 952.755
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "append()方法返回None。",
+      "calls": []
+    },
+    {
+      "id": "A08",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "append()方法返回None。",
+      "calls": []
+    },
+    {
+      "id": "A08",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "None",
+      "calls": []
+    },
+    {
+      "id": "A03",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "普通除法得到3.5，整除得到3。",
+      "calls": []
+    },
+    {
+      "id": "A03",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "普通除法得到3.5，整除得到3。",
+      "calls": []
+    },
+    {
+      "id": "A03",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "普通除法得到3.5，整除得到3。",
+      "calls": []
+    },
+    {
+      "id": "N09",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N09",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N09",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A18",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "continue 跳过当前迭代的其余部分。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "continue 跳过当前迭代的其余部分。",
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 54,
+            "total_tokens": 66,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1929.126
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 147,
+            "total_tokens": 149,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1034.048
+        }
+      ]
+    },
+    {
+      "id": "A18",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A18",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "continue 跳过当前迭代的其余部分。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "continue 跳过当前迭代的其余部分。",
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 54,
+            "total_tokens": 66,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1910.99
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 147,
+            "total_tokens": 149,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1037.699
+        }
+      ]
+    },
+    {
+      "id": "A19",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "函数形参在没有额外作用域声明时属于局部。",
+      "calls": []
+    },
+    {
+      "id": "A19",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "函数形参在没有额外作用域声明时属于局部作用域。",
+      "calls": []
+    },
+    {
+      "id": "A19",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "函数形参在没有额外作用域声明时属于局部作用域。",
+      "calls": []
+    },
+    {
+      "id": "N04",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N04",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N04",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U04",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U04",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U04",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A20",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "默认参数表达式是在定义函数时求值的。",
+      "calls": []
+    },
+    {
+      "id": "A20",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "默认参数表达式是在定义函数时求值的。",
+      "calls": []
+    },
+    {
+      "id": "A20",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "默认参数表达式是在定义函数时求值的。",
+      "calls": []
+    },
+    {
+      "id": "U02",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U02",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U02",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A14",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "1, 2",
+      "calls": []
+    },
+    {
+      "id": "A14",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "1, 2",
+      "calls": []
+    },
+    {
+      "id": "A14",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "1, 2",
+      "calls": []
+    },
+    {
+      "id": "N10",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N10",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N10",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A16",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A16",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A16",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "空的序列和空的映射在布尔判断时为假。",
+      "calls": []
+    },
+    {
+      "id": "N01",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N01",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N01",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U08",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U08",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U08",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A11",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "KeyError",
+      "calls": []
+    },
+    {
+      "id": "A11",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "KeyError",
+      "calls": []
+    },
+    {
+      "id": "A11",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "KeyError",
+      "calls": []
+    },
+    {
+      "id": "A17",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "不。`range(start, stop, step)`函数排除`stop`值。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "不。`range(start, stop, step)`函数排除`stop`值。",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 64,
+            "total_tokens": 82,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 2852.751
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 179,
+            "total_tokens": 181,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1133.941
+        }
+      ]
+    },
+    {
+      "id": "A17",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A17",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "不。在`range(start, stop, step)`中，`stop`参数排除`stop`值。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "不。在`range(start, stop, step)`中，`stop`参数排除`stop`值。",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 68,
+            "total_tokens": 92,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 3713.666
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 185,
+            "total_tokens": 187,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1395.817
+        }
+      ]
+    },
+    {
+      "id": "U06",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U06",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U06",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U07",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U07",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U07",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N06",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N06",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N06",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N08",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N08",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N08",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A01",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "是的。赋值后同一个变量名可以换绑成字符串。",
+      "calls": []
+    },
+    {
+      "id": "A01",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "是的，赋值后同一个变量名可以换绑成字符串。",
+      "calls": []
+    },
+    {
+      "id": "A01",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "是的，根据讲义，赋值后同一个变量名可以换绑成字符串。",
+      "calls": []
+    },
+    {
+      "id": "U01",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U01",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U01",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N02",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N02",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "N02",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A15",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A15",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "当a是假值时，才会去算右侧的b。",
+      "calls": []
+    },
+    {
+      "id": "A15",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A13",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "表达式 `a & b` 计算它们的交集，`a | b` 计算它们的并集。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "表达式 `a & b` 计算它们的交集，`a | b` 计算它们的并集。",
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 65,
+            "total_tokens": 94,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 4763.504
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 194,
+            "total_tokens": 196,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1303.521
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "交集用&，并集用|",
+      "calls": []
+    },
+    {
+      "id": "A13",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "用&操作符求两个集合的交集，用|操作符求并集。",
+      "calls": []
+    },
+    {
+      "id": "A21",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "else块在try块在没有引发异常的情况下完成时运行。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "else块在try块在没有引发异常的情况下完成时运行。",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 59,
+            "total_tokens": 74,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 2400.897
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 183,
+            "total_tokens": 185,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1194.886
+        }
+      ]
+    },
+    {
+      "id": "A21",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "else块在try块在没有引发异常的情况下完成时运行。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "else块在try块在没有引发异常的情况下完成时运行。",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 59,
+            "total_tokens": 74,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 2360.853
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 183,
+            "total_tokens": 185,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1334.986
+        }
+      ]
+    },
+    {
+      "id": "A21",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "else块在try块在没有引发异常的情况下完成时运行。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "else块在try块在没有引发异常的情况下完成时运行。",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 59,
+            "total_tokens": 74,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 2387.451
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 183,
+            "total_tokens": 185,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1211.434
+        }
+      ]
+    },
+    {
+      "id": "U05",
+      "mode": "vector",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U05",
+      "mode": "hybrid",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "U05",
+      "mode": "keyword",
+      "accepted": false,
+      "explanation": null,
+      "calls": []
+    },
+    {
+      "id": "A12",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "用 `for name, score in grades.items():` 遍历键值对。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "用 `for name, score in grades.items():` 遍历键值对。",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 63,
+            "total_tokens": 83,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 3101.146
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 186,
+            "total_tokens": 188,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1238.843
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "用 `for name, score in grades.items():` 遍历键值对。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "用 `for name, score in grades.items():` 遍历键值对。",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 63,
+            "total_tokens": 83,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 3056.624
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 186,
+            "total_tokens": 188,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1236.858
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "用 `for name, score in grades.items():` 遍历键值对。",
+      "calls": [
+        {
+          "stage": "translate",
+          "output": "用 `for name, score in grades.items():` 遍历键值对。",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 63,
+            "total_tokens": 83,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 3124.114
+        },
+        {
+          "stage": "verify",
+          "output": "1",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 186,
+            "total_tokens": 188,
+            "prompt_tokens_details": {
+              "cached_tokens": 3
+            }
+          },
+          "finish": "stop",
+          "ms": 1276.821
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "mode": "keyword",
+      "accepted": true,
+      "explanation": "n",
+      "calls": []
+    },
+    {
+      "id": "A05",
+      "mode": "vector",
+      "accepted": true,
+      "explanation": "n",
+      "calls": []
+    },
+    {
+      "id": "A05",
+      "mode": "hybrid",
+      "accepted": true,
+      "explanation": "n",
+      "calls": []
+    }
+  ]
+}

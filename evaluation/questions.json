@@ -1,0 +1,292 @@
+[
+  {
+    "id": "Q01",
+    "category": "direct",
+    "question": "What does floor division produce for -7 // 2, and why?",
+    "expected_answer": "-4, since floor division rounds toward negative infinity.",
+    "evidence": {
+      "source": "01-values.md",
+      "start_line": 7,
+      "end_line": 7
+    }
+  },
+  {
+    "id": "Q02",
+    "category": "direct",
+    "question": "What does isinstance(value, int) test?",
+    "expected_answer": "Whether the object is an instance of int or a subclass.",
+    "evidence": {
+      "source": "01-values.md",
+      "start_line": 5,
+      "end_line": 5
+    }
+  },
+  {
+    "id": "Q03",
+    "category": "direct",
+    "question": "What does the string slice 'python'[1:4] produce?",
+    "expected_answer": "yth; the starting index is included and the ending index excluded.",
+    "evidence": {
+      "source": "01-values.md",
+      "start_line": 11,
+      "end_line": 11
+    }
+  },
+  {
+    "id": "Q04",
+    "category": "paraphrase",
+    "question": "Does lower() alter the original string, or should I save its result?",
+    "expected_answer": "It leaves the original unchanged; save the returned string.",
+    "evidence": {
+      "source": "01-values.md",
+      "start_line": 13,
+      "end_line": 13
+    }
+  },
+  {
+    "id": "Q05",
+    "category": "direct",
+    "question": "Why does int('42.5') raise ValueError?",
+    "expected_answer": "42.5 is outside the accepted integer-string format.",
+    "evidence": {
+      "source": "01-values.md",
+      "start_line": 17,
+      "end_line": 17
+    }
+  },
+  {
+    "id": "Q06",
+    "category": "direct",
+    "question": "How do append(value) and extend(values) differ?",
+    "expected_answer": "append adds one item; extend adds each item from an iterable.",
+    "evidence": {
+      "source": "02-collections.md",
+      "start_line": 5,
+      "end_line": 5
+    }
+  },
+  {
+    "id": "Q07",
+    "category": "direct",
+    "question": "Can changing a nested list inside first.copy() also change first?",
+    "expected_answer": "Yes. Only the outer list is copied; nested mutable objects are shared.",
+    "evidence": {
+      "source": "02-collections.md",
+      "start_line": 7,
+      "end_line": 13
+    }
+  },
+  {
+    "id": "Q08",
+    "category": "direct",
+    "question": "What makes (10,) a one-item tuple?",
+    "expected_answer": "The trailing comma.",
+    "evidence": {
+      "source": "02-collections.md",
+      "start_line": 18,
+      "end_line": 18
+    }
+  },
+  {
+    "id": "Q09",
+    "category": "direct",
+    "question": "What does grades.get('Ada', 0) do if Ada is absent?",
+    "expected_answer": "Returns 0 and does not add a dictionary entry.",
+    "evidence": {
+      "source": "02-collections.md",
+      "start_line": 22,
+      "end_line": 22
+    }
+  },
+  {
+    "id": "Q10",
+    "category": "direct",
+    "question": "Which expression creates an empty set: {} or set()?",
+    "expected_answer": "set(); {} creates an empty dictionary.",
+    "evidence": {
+      "source": "02-collections.md",
+      "start_line": 26,
+      "end_line": 26
+    }
+  },
+  {
+    "id": "Q11",
+    "category": "direct",
+    "question": "In value and value[0], when is indexing evaluated?",
+    "expected_answer": "Only when value is truthy.",
+    "evidence": {
+      "source": "03-control-flow.md",
+      "start_line": 5,
+      "end_line": 5
+    }
+  },
+  {
+    "id": "Q12",
+    "category": "direct",
+    "question": "What does list(range(2, 8, 2)) produce?",
+    "expected_answer": "[2, 4, 6]; stop is excluded.",
+    "evidence": {
+      "source": "03-control-flow.md",
+      "start_line": 9,
+      "end_line": 9
+    }
+  },
+  {
+    "id": "Q13",
+    "category": "direct",
+    "question": "How can enumerate start a counter at 1?",
+    "expected_answer": "Use enumerate(values, start=1).",
+    "evidence": {
+      "source": "03-control-flow.md",
+      "start_line": 9,
+      "end_line": 9
+    }
+  },
+  {
+    "id": "Q14",
+    "category": "paraphrase",
+    "question": "Which loop ends when break is inside two nested loops?",
+    "expected_answer": "The innermost enclosing loop.",
+    "evidence": {
+      "source": "03-control-flow.md",
+      "start_line": 13,
+      "end_line": 13
+    }
+  },
+  {
+    "id": "Q15",
+    "category": "paraphrase",
+    "question": "Can a loop's else run even if nothing was iterated?",
+    "expected_answer": "Yes, when it finishes without break, including zero iterations.",
+    "evidence": {
+      "source": "03-control-flow.md",
+      "start_line": 13,
+      "end_line": 13
+    }
+  },
+  {
+    "id": "Q16",
+    "category": "direct",
+    "question": "What does a function return if it reaches the end without return?",
+    "expected_answer": "None.",
+    "evidence": {
+      "source": "04-functions.md",
+      "start_line": 5,
+      "end_line": 5
+    }
+  },
+  {
+    "id": "Q17",
+    "category": "direct",
+    "question": "Why can a default list preserve mutations across function calls?",
+    "expected_answer": "Default argument expressions are evaluated when the function is defined.",
+    "evidence": {
+      "source": "04-functions.md",
+      "start_line": 9,
+      "end_line": 9
+    }
+  },
+  {
+    "id": "Q18",
+    "category": "direct",
+    "question": "What is the None-default pattern for allocating a fresh list each call?",
+    "expected_answer": "Use None as the default and create a list inside the function when the parameter is None.",
+    "evidence": {
+      "source": "04-functions.md",
+      "start_line": 9,
+      "end_line": 16
+    }
+  },
+  {
+    "id": "Q19",
+    "category": "direct",
+    "question": "When does finally run in a try statement?",
+    "expected_answer": "When normal execution or an exception leaves the try statement.",
+    "evidence": {
+      "source": "04-functions.md",
+      "start_line": 21,
+      "end_line": 21
+    }
+  },
+  {
+    "id": "Q20",
+    "category": "paraphrase",
+    "question": "Which construct closes a file automatically even if reading fails?",
+    "expected_answer": "A context manager using with open(...).",
+    "evidence": {
+      "source": "04-functions.md",
+      "start_line": 23,
+      "end_line": 28
+    }
+  },
+  {
+    "id": "Q21",
+    "category": "out_of_scope",
+    "question": "What is memoization's asymptotic space cost?",
+    "expected_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "Q22",
+    "category": "out_of_scope",
+    "question": "Kubernetes ingress controller configuration?",
+    "expected_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "Q23",
+    "category": "out_of_scope",
+    "question": "What is the Python list comprehension syntax for transposing matrices?",
+    "expected_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "Q24",
+    "category": "out_of_scope",
+    "question": "In Python, can await appear outside an async function?",
+    "expected_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "Q25",
+    "category": "out_of_scope",
+    "question": "How do I create an index in a PostgreSQL database?",
+    "expected_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "Q26",
+    "category": "out_of_scope",
+    "question": "What is the recursion limit for a Python function?",
+    "expected_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "Q27",
+    "category": "out_of_scope",
+    "question": "Does a set maintain insertion order in Python?",
+    "expected_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "Q28",
+    "category": "out_of_scope",
+    "question": "What exception does division by zero raise?",
+    "expected_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "Q29",
+    "category": "out_of_scope",
+    "question": "How does int() handle a base argument of 16?",
+    "expected_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "Q30",
+    "category": "out_of_scope",
+    "question": "Does copy.deepcopy preserve cycles when copying nested lists?",
+    "expected_answer": null,
+    "evidence": null
+  }
+]

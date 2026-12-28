@@ -1,0 +1,69 @@
+{
+  "scope": "Fixed human labels; /search only. No answer generated, no model used.",
+  "count": 6,
+  "false_allow_if_any_hit": 3,
+  "false_refusal_if_any_hit": 0,
+  "supported_gold_top1": 2,
+  "supported_gold_top5": 2,
+  "by_set": {
+    "known_regression": 1,
+    "new_probe": 5
+  },
+  "exact_excerpts_checked": 24,
+  "cases": [
+    {
+      "id": "R-AWAIT",
+      "set": "known_regression",
+      "expected": "abstain",
+      "hit_count": 5,
+      "top_span": "04-functions.md:7-18",
+      "gold_rank": null,
+      "decision_if_any_hit": "answer"
+    },
+    {
+      "id": "N-EMPTY",
+      "set": "new_probe",
+      "expected": "abstain",
+      "hit_count": 0,
+      "top_span": null,
+      "gold_rank": null,
+      "decision_if_any_hit": "abstain"
+    },
+    {
+      "id": "N-ASYNC",
+      "set": "new_probe",
+      "expected": "abstain",
+      "hit_count": 5,
+      "top_span": "04-functions.md:19-28",
+      "gold_rank": null,
+      "decision_if_any_hit": "answer"
+    },
+    {
+      "id": "N-MUTABLE",
+      "set": "new_probe",
+      "expected": "abstain",
+      "hit_count": 4,
+      "top_span": "04-functions.md:7-18",
+      "gold_rank": null,
+      "decision_if_any_hit": "answer"
+    },
+    {
+      "id": "P-CLOSE",
+      "set": "new_probe",
+      "expected": "answer",
+      "hit_count": 5,
+      "top_span": "04-functions.md:19-28",
+      "gold_rank": 1,
+      "decision_if_any_hit": "answer"
+    },
+    {
+      "id": "P-MUTABLE",
+      "set": "new_probe",
+      "expected": "answer",
+      "hit_count": 5,
+      "top_span": "04-functions.md:7-18",
+      "gold_rank": 1,
+      "decision_if_any_hit": "answer"
+    }
+  ]
+}

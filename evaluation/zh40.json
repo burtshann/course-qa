@@ -1,0 +1,282 @@
+[
+  {
+    "id": "A01",
+    "q": "赋值后同一个变量名能换绑成字符串吗？",
+    "source": "01-values.md",
+    "line": 5,
+    "key": "可以，名称可以重新绑定"
+  },
+  {
+    "id": "A02",
+    "q": "想查看某个对象当前的类型，该调用哪个内置函数？",
+    "source": "01-values.md",
+    "line": 5,
+    "key": "type"
+  },
+  {
+    "id": "A03",
+    "q": "7 除以 2 时，普通除法和整除各得多少？",
+    "source": "01-values.md",
+    "line": 7,
+    "key": "3.5 和 3"
+  },
+  {
+    "id": "A04",
+    "q": "表达式 7 % 2 的余数是多少？",
+    "source": "01-values.md",
+    "line": 7,
+    "key": "1"
+  },
+  {
+    "id": "A05",
+    "q": "用负下标取 \"python\" 的末尾字符，会拿到什么？",
+    "source": "01-values.md",
+    "line": 11,
+    "key": "n"
+  },
+  {
+    "id": "A06",
+    "q": "执行 strip() 之后原来的字符串会被原地改写吗？",
+    "source": "01-values.md",
+    "line": 13,
+    "key": "不会，返回字符串"
+  },
+  {
+    "id": "A07",
+    "q": "把数字文本 \"42\" 传给 int 得到什么？",
+    "source": "01-values.md",
+    "line": 17,
+    "key": "整数 42"
+  },
+  {
+    "id": "A08",
+    "q": "用 append 往列表末尾加一项，方法的返回值是什么？",
+    "source": "02-collections.md",
+    "line": 5,
+    "key": "None"
+  },
+  {
+    "id": "A09",
+    "q": "列表直接赋给另一个变量以后，从第二个变量改动，原变量能看到吗？",
+    "source": "02-collections.md",
+    "line": 7,
+    "key": "能，指向同一列表"
+  },
+  {
+    "id": "A10",
+    "q": "元组解包 x, y = (10, 20) 后 y 绑定到哪个数？",
+    "source": "02-collections.md",
+    "line": 18,
+    "key": "20"
+  },
+  {
+    "id": "A11",
+    "q": "字典中没有 Ada，用方括号取 grades[\"Ada\"] 会抛出哪种异常？",
+    "source": "02-collections.md",
+    "line": 22,
+    "key": "KeyError"
+  },
+  {
+    "id": "A12",
+    "q": "我想遍历字典的键值对，讲义用了哪个方法？",
+    "source": "02-collections.md",
+    "line": 22,
+    "key": "items()"
+  },
+  {
+    "id": "A13",
+    "q": "求两个集合的交集与并集，分别用哪个操作符？",
+    "source": "02-collections.md",
+    "line": 26,
+    "key": "交集 & 并集 |"
+  },
+  {
+    "id": "A14",
+    "q": "把含重复数字的 [2,1,2] 变成集合后剩下哪些元素？",
+    "source": "02-collections.md",
+    "line": 26,
+    "key": "1 和 2"
+  },
+  {
+    "id": "A15",
+    "q": "在 a or b 里，什么情况下才会去算右侧的 b？",
+    "source": "03-control-flow.md",
+    "line": 5,
+    "key": "a 为假值"
+  },
+  {
+    "id": "A16",
+    "q": "空的序列和空的映射参与布尔判断时为真还是假？",
+    "source": "03-control-flow.md",
+    "line": 5,
+    "key": "假"
+  },
+  {
+    "id": "A17",
+    "q": "range 的停止边界本身包含在生成的整数里吗？",
+    "source": "03-control-flow.md",
+    "line": 9,
+    "key": "不包含"
+  },
+  {
+    "id": "A18",
+    "q": "循环中遇到 continue 时本轮余下语句会怎样？",
+    "source": "03-control-flow.md",
+    "line": 13,
+    "key": "跳过本轮余下语句"
+  },
+  {
+    "id": "A19",
+    "q": "函数形参在没有额外作用域声明时属于哪里？",
+    "source": "04-functions.md",
+    "line": 5,
+    "key": "函数局部"
+  },
+  {
+    "id": "A20",
+    "q": "默认参数表达式是在定义函数时还是每次调用时求值？",
+    "source": "04-functions.md",
+    "line": 9,
+    "key": "定义时"
+  },
+  {
+    "id": "A21",
+    "q": "异常处理里，try 后面的 else 在什么条件下执行？",
+    "source": "04-functions.md",
+    "line": 21,
+    "key": "try 无异常完成"
+  },
+  {
+    "id": "A22",
+    "q": "捕获用户输入无法解析成整数的错误，讲义建议捕获哪种异常？",
+    "source": "04-functions.md",
+    "line": 21,
+    "key": "ValueError"
+  },
+  {
+    "id": "U01",
+    "q": "怎样用 pip 卸载第三方包？",
+    "source": null,
+    "line": null,
+    "key": "超纲"
+  },
+  {
+    "id": "U02",
+    "q": "用正则表达式提取邮箱地址要怎么写？",
+    "source": null,
+    "line": null,
+    "key": "超纲"
+  },
+  {
+    "id": "U03",
+    "q": "请说明生成器协程的 send 方法原理。",
+    "source": null,
+    "line": null,
+    "key": "超纲"
+  },
+  {
+    "id": "U04",
+    "q": "Flask 如何配置跨域请求？",
+    "source": null,
+    "line": null,
+    "key": "超纲"
+  },
+  {
+    "id": "U05",
+    "q": "Python 的垃圾回收有几代？",
+    "source": null,
+    "line": null,
+    "key": "超纲"
+  },
+  {
+    "id": "U06",
+    "q": "多进程任务怎样通过队列通信？",
+    "source": null,
+    "line": null,
+    "key": "超纲"
+  },
+  {
+    "id": "U07",
+    "q": "怎样通过装饰器统计执行耗时？",
+    "source": null,
+    "line": null,
+    "key": "超纲"
+  },
+  {
+    "id": "U08",
+    "q": "如何将本地数据库迁移到云端？",
+    "source": null,
+    "line": null,
+    "key": "超纲"
+  },
+  {
+    "id": "N01",
+    "q": "浅拷贝和深拷贝的区别是什么？",
+    "source": null,
+    "line": null,
+    "key": "未讲深拷贝"
+  },
+  {
+    "id": "N02",
+    "q": "append 在扩容时按什么公式分配内存？",
+    "source": null,
+    "line": null,
+    "key": "未讲扩容"
+  },
+  {
+    "id": "N03",
+    "q": "字符串 strip 方法传入多个字符时的匹配规则是什么？",
+    "source": null,
+    "line": null,
+    "key": "未讲参数规则"
+  },
+  {
+    "id": "N04",
+    "q": "字典的 items 视图能在迭代过程中安全删除键吗？",
+    "source": null,
+    "line": null,
+    "key": "未讲迭代修改"
+  },
+  {
+    "id": "N05",
+    "q": "range 的步长等于零时抛出的异常名字是什么？",
+    "source": null,
+    "line": null,
+    "key": "未讲零步长"
+  },
+  {
+    "id": "N06",
+    "q": "集合的交集运算平均时间复杂度是多少？",
+    "source": null,
+    "line": null,
+    "key": "未讲复杂度"
+  },
+  {
+    "id": "N07",
+    "q": "finally 中的 return 会覆盖 try 中的返回值吗？",
+    "source": null,
+    "line": null,
+    "key": "未讲覆盖"
+  },
+  {
+    "id": "N08",
+    "q": "用 open 打开文件时没写 encoding 会用哪种默认编码？",
+    "source": null,
+    "line": null,
+    "key": "未讲默认编码"
+  },
+  {
+    "id": "N09",
+    "q": "元组解包目标个数不足时，具体报错类型是什么？",
+    "source": null,
+    "line": null,
+    "key": "未讲个数不符"
+  },
+  {
+    "id": "N10",
+    "q": "普通除法 7 / 2 结果是多少，除数为零又该捕获什么异常？",
+    "source": null,
+    "line": null,
+    "key": "后半无依据"
+  }
+]

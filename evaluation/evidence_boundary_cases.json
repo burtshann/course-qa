@@ -1,0 +1,8 @@
+[
+  {"id":"R-AWAIT","set":"known_regression","question":"In Python, can await appear outside an async function?","expected":"abstain","gold":null},
+  {"id":"N-EMPTY","set":"new_probe","question":"Kubernetes Terraform Raft","expected":"abstain","gold":null},
+  {"id":"N-ASYNC","set":"new_probe","question":"Can an async context manager suppress an exception by returning a truthy value from __aexit__?","expected":"abstain","gold":null},
+  {"id":"N-MUTABLE","set":"new_probe","question":"Do default argument expressions run before decorators are applied?","expected":"abstain","gold":null},
+  {"id":"P-CLOSE","set":"new_probe","question":"Does a context manager close the opened file if reading fails before stream.read returns?","expected":"answer","gold":["04-functions.md",23,23]},
+  {"id":"P-MUTABLE","set":"new_probe","question":"I want each add_note call to start with an independent list when notes is omitted. What sentinel should I use and where should I create the list?","expected":"answer","gold":["04-functions.md",9,9]}
+]

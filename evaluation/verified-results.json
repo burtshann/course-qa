@@ -1,0 +1,440 @@
+{
+  "source_commit": "7053e6c0156d0b81aed2328f632e2ce809a2c533",
+  "evaluation_scope": "local BM25 retrieval with /search; no model, no answer evaluation",
+  "question_count": 30,
+  "supported_count": 20,
+  "out_of_scope_count": 10,
+  "supported_exact_evidence_hits": {
+    "top_1": 20,
+    "top_3": 20,
+    "top_5": 20
+  },
+  "out_of_scope_with_any_hit": 9,
+  "returned_excerpt_count": 124,
+  "returned_excerpts_matching_source": 124,
+  "records": [
+    {
+      "id": "Q01",
+      "category": "direct",
+      "question": "What does floor division produce for -7 // 2, and why?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "01-values.md:3-8",
+        "01-values.md:15-17",
+        "02-collections.md:24-26",
+        "03-control-flow.md:7-10",
+        "02-collections.md:3-15"
+      ],
+      "top_excerpt_preview": "Assignment binds a name to an object. The statement `count = 12` gives the name `count` an integer value. A later assignment can bind the same name to a string. `type(value)` tells you the type of the current object, and `isinstance(value, int)` tests whether it is an instance of `int` or one of its subclasses."
+    },
+    {
+      "id": "Q02",
+      "category": "direct",
+      "question": "What does isinstance(value, int) test?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "01-values.md:3-8",
+        "01-values.md:15-17",
+        "03-control-flow.md:3-6",
+        "04-functions.md:19-28",
+        "03-control-flow.md:7-10"
+      ],
+      "top_excerpt_preview": "Assignment binds a name to an object. The statement `count = 12` gives the name `count` an integer value. A later assignment can bind the same name to a string. `type(value)` tells you the type of the current object, and `isinstance(value, int)` tests whether it is an instance of `int` or one of its subclasses."
+    },
+    {
+      "id": "Q03",
+      "category": "direct",
+      "question": "What does the string slice 'python'[1:4] produce?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "01-values.md:9-14",
+        "01-values.md:3-8",
+        "03-control-flow.md:7-10",
+        "01-values.md:15-17",
+        "02-collections.md:3-15"
+      ],
+      "top_excerpt_preview": "Strings are immutable sequences of Unicode characters. Indexing starts at zero, so `\"python\"[0]` gives `\"p\"`. Negative indexing counts from the end, so `\"python\"[-1]` gives `\"n\"`. A slice like `\"python\"[1:4]` includes index `1` and excludes index `4`, producing `\"yth\"`."
+    },
+    {
+      "id": "Q04",
+      "category": "paraphrase",
+      "question": "Does lower() alter the original string, or should I save its result?",
+      "evidence_rank_top5": 1,
+      "hit_count": 4,
+      "returned_spans": [
+        "01-values.md:9-14",
+        "01-values.md:3-8",
+        "01-values.md:15-17",
+        "02-collections.md:3-15"
+      ],
+      "top_excerpt_preview": "Strings are immutable sequences of Unicode characters. Indexing starts at zero, so `\"python\"[0]` gives `\"p\"`. Negative indexing counts from the end, so `\"python\"[-1]` gives `\"n\"`. A slice like `\"python\"[1:4]` includes index `1` and excludes index `4`, producing `\"yth\"`."
+    },
+    {
+      "id": "Q05",
+      "category": "direct",
+      "question": "Why does int('42.5') raise ValueError?",
+      "evidence_rank_top5": 1,
+      "hit_count": 3,
+      "returned_spans": [
+        "01-values.md:15-17",
+        "01-values.md:3-8",
+        "04-functions.md:19-28"
+      ],
+      "top_excerpt_preview": "`int(\"42\")` converts a numeric string to an integer. `int(\"42.5\")` raises `ValueError` because the text is outside the accepted integer format. An f-string interpolates expressions, as in `f\"{7 / 2:.1f}\"`, which produces `\"3.5\"`."
+    },
+    {
+      "id": "Q06",
+      "category": "direct",
+      "question": "How do append(value) and extend(values) differ?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "02-collections.md:3-15",
+        "04-functions.md:7-18",
+        "03-control-flow.md:7-10",
+        "02-collections.md:20-23",
+        "03-control-flow.md:3-6"
+      ],
+      "top_excerpt_preview": "Lists are mutable, ordered collections. `append(value)` adds a single item and returns `None`. `extend(values)` iterates over its argument and adds each item separately."
+    },
+    {
+      "id": "Q07",
+      "category": "direct",
+      "question": "Can changing a nested list inside first.copy() also change first?",
+      "evidence_rank_top5": 1,
+      "hit_count": 3,
+      "returned_spans": [
+        "02-collections.md:3-15",
+        "04-functions.md:7-18",
+        "03-control-flow.md:7-10"
+      ],
+      "top_excerpt_preview": "Lists are mutable, ordered collections. `append(value)` adds a single item and returns `None`. `extend(values)` iterates over its argument and adds each item separately."
+    },
+    {
+      "id": "Q08",
+      "category": "direct",
+      "question": "What makes (10,) a one-item tuple?",
+      "evidence_rank_top5": 1,
+      "hit_count": 4,
+      "returned_spans": [
+        "02-collections.md:16-19",
+        "02-collections.md:3-15",
+        "03-control-flow.md:3-6",
+        "01-values.md:3-8"
+      ],
+      "top_excerpt_preview": "A tuple has a fixed sequence of positions. The comma makes a one-item tuple, as in `(10,)`. Unpacking assigns positions to names. `x, y = (10, 20)` binds `x` to `10` and `y` to `20`."
+    },
+    {
+      "id": "Q09",
+      "category": "direct",
+      "question": "What does grades.get('Ada', 0) do if Ada is absent?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "02-collections.md:20-23",
+        "03-control-flow.md:3-6",
+        "03-control-flow.md:11-23",
+        "01-values.md:9-14",
+        "04-functions.md:19-28"
+      ],
+      "top_excerpt_preview": "A dictionary maps hashable keys to values. Indexing with `grades[\"Ada\"]` raises `KeyError` if `\"Ada\"` is absent. `grades.get(\"Ada\", 0)` returns the default `0` if the key is absent and leaves the dictionary untouched. Use `for name, score in grades.items():` to iterate over key-value pairs."
+    },
+    {
+      "id": "Q10",
+      "category": "direct",
+      "question": "Which expression creates an empty set: {} or set()?",
+      "evidence_rank_top5": 1,
+      "hit_count": 4,
+      "returned_spans": [
+        "02-collections.md:24-26",
+        "03-control-flow.md:3-6",
+        "04-functions.md:3-6",
+        "03-control-flow.md:11-23"
+      ],
+      "top_excerpt_preview": "A set stores distinct hashable elements. `set([2, 1, 2])` contains `1` and `2`. Use `set()` for an empty set. The empty literal `{}` creates a dictionary. With sets `a` and `b`, `a & b` computes their intersection and `a | b` computes their union."
+    },
+    {
+      "id": "Q11",
+      "category": "direct",
+      "question": "In value and value[0], when is indexing evaluated?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "03-control-flow.md:3-6",
+        "02-collections.md:20-23",
+        "01-values.md:9-14",
+        "02-collections.md:3-15",
+        "01-values.md:3-8"
+      ],
+      "top_excerpt_preview": "Use `if`, `elif`, and `else` to choose one branch. Empty sequences and mappings, `None`, `False`, and a numeric zero are false in a Boolean context. The expression `value and value[0]` evaluates the indexing operation only if `value` is truthy. The expression `a or b` evaluates `b` only if `a` is falsey."
+    },
+    {
+      "id": "Q12",
+      "category": "direct",
+      "question": "What does list(range(2, 8, 2)) produce?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "03-control-flow.md:7-10",
+        "02-collections.md:3-15",
+        "04-functions.md:7-18",
+        "02-collections.md:24-26",
+        "01-values.md:3-8"
+      ],
+      "top_excerpt_preview": "`for` iterates over an iterable. `range(start, stop, step)` supplies integers and excludes `stop`. For example, `list(range(2, 8, 2))` is `[2, 4, 6]`. `enumerate(values, start=1)` supplies a counter alongside each value, beginning at `1`."
+    },
+    {
+      "id": "Q13",
+      "category": "direct",
+      "question": "How can enumerate start a counter at 1?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "03-control-flow.md:7-10",
+        "01-values.md:9-14",
+        "02-collections.md:24-26",
+        "02-collections.md:3-15",
+        "01-values.md:3-8"
+      ],
+      "top_excerpt_preview": "`for` iterates over an iterable. `range(start, stop, step)` supplies integers and excludes `stop`. For example, `list(range(2, 8, 2))` is `[2, 4, 6]`. `enumerate(values, start=1)` supplies a counter alongside each value, beginning at `1`."
+    },
+    {
+      "id": "Q14",
+      "category": "paraphrase",
+      "question": "Which loop ends when break is inside two nested loops?",
+      "evidence_rank_top5": 1,
+      "hit_count": 4,
+      "returned_spans": [
+        "03-control-flow.md:11-23",
+        "03-control-flow.md:1-2",
+        "04-functions.md:7-18",
+        "02-collections.md:3-15"
+      ],
+      "top_excerpt_preview": "`break` exits the innermost enclosing loop. `continue` skips the rest of the current iteration. A loop's `else` block runs when the loop finishes without a `break`, including when there are zero iterations."
+    },
+    {
+      "id": "Q15",
+      "category": "paraphrase",
+      "question": "Can a loop's else run even if nothing was iterated?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "03-control-flow.md:11-23",
+        "04-functions.md:19-28",
+        "03-control-flow.md:3-6",
+        "02-collections.md:20-23",
+        "04-functions.md:7-18"
+      ],
+      "top_excerpt_preview": "`break` exits the innermost enclosing loop. `continue` skips the rest of the current iteration. A loop's `else` block runs when the loop finishes without a `break`, including when there are zero iterations."
+    },
+    {
+      "id": "Q16",
+      "category": "direct",
+      "question": "What does a function return if it reaches the end without return?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "04-functions.md:3-6",
+        "04-functions.md:7-18",
+        "01-values.md:9-14",
+        "04-functions.md:19-28",
+        "03-control-flow.md:11-23"
+      ],
+      "top_excerpt_preview": "`def` creates a function and gives it a name. A function returns `None` when it reaches the end without an explicit `return`. Parameters and names assigned in a function are local unless the function declares them with `global` or `nonlocal`."
+    },
+    {
+      "id": "Q17",
+      "category": "direct",
+      "question": "Why can a default list preserve mutations across function calls?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "04-functions.md:7-18",
+        "04-functions.md:3-6",
+        "02-collections.md:3-15",
+        "02-collections.md:20-23",
+        "03-control-flow.md:7-10"
+      ],
+      "top_excerpt_preview": "Python evaluates default argument expressions when the function is defined. A default list can therefore preserve mutations across calls. Use `None` as a default and allocate a new list inside the function when a fresh list is required."
+    },
+    {
+      "id": "Q18",
+      "category": "direct",
+      "question": "What is the None-default pattern for allocating a fresh list each call?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "04-functions.md:7-18",
+        "02-collections.md:3-15",
+        "03-control-flow.md:7-10",
+        "02-collections.md:20-23",
+        "04-functions.md:3-6"
+      ],
+      "top_excerpt_preview": "Python evaluates default argument expressions when the function is defined. A default list can therefore preserve mutations across calls. Use `None` as a default and allocate a new list inside the function when a fresh list is required."
+    },
+    {
+      "id": "Q19",
+      "category": "direct",
+      "question": "When does finally run in a try statement?",
+      "evidence_rank_top5": 1,
+      "hit_count": 2,
+      "returned_spans": [
+        "04-functions.md:19-28",
+        "01-values.md:3-8"
+      ],
+      "top_excerpt_preview": "Catch the narrow exception you can handle. For example, wrap `int(user_input)` in `try` and catch `ValueError` when the input cannot be parsed. An `else` block runs if the `try` block completes without raising an exception. A `finally` block runs when normal control or an exception leaves the `try` statement, so it can"
+    },
+    {
+      "id": "Q20",
+      "category": "paraphrase",
+      "question": "Which construct closes a file automatically even if reading fails?",
+      "evidence_rank_top5": 1,
+      "hit_count": 5,
+      "returned_spans": [
+        "04-functions.md:19-28",
+        "03-control-flow.md:3-6",
+        "02-collections.md:20-23",
+        "04-functions.md:7-18",
+        "03-control-flow.md:11-23"
+      ],
+      "top_excerpt_preview": "Catch the narrow exception you can handle. For example, wrap `int(user_input)` in `try` and catch `ValueError` when the input cannot be parsed. An `else` block runs if the `try` block completes without raising an exception. A `finally` block runs when normal control or an exception leaves the `try` statement, so it can"
+    },
+    {
+      "id": "Q21",
+      "category": "out_of_scope",
+      "question": "What is memoization's asymptotic space cost?",
+      "evidence_rank_top5": null,
+      "hit_count": 1,
+      "returned_spans": [
+        "03-control-flow.md:11-23"
+      ],
+      "top_excerpt_preview": "`break` exits the innermost enclosing loop. `continue` skips the rest of the current iteration. A loop's `else` block runs when the loop finishes without a `break`, including when there are zero iterations."
+    },
+    {
+      "id": "Q22",
+      "category": "out_of_scope",
+      "question": "Kubernetes ingress controller configuration?",
+      "evidence_rank_top5": null,
+      "hit_count": 0,
+      "returned_spans": [],
+      "top_excerpt_preview": null
+    },
+    {
+      "id": "Q23",
+      "category": "out_of_scope",
+      "question": "What is the Python list comprehension syntax for transposing matrices?",
+      "evidence_rank_top5": null,
+      "hit_count": 5,
+      "returned_spans": [
+        "04-functions.md:7-18",
+        "02-collections.md:3-15",
+        "03-control-flow.md:7-10",
+        "01-values.md:9-14",
+        "03-control-flow.md:11-23"
+      ],
+      "top_excerpt_preview": "Python evaluates default argument expressions when the function is defined. A default list can therefore preserve mutations across calls. Use `None` as a default and allocate a new list inside the function when a fresh list is required."
+    },
+    {
+      "id": "Q24",
+      "category": "out_of_scope",
+      "question": "In Python, can await appear outside an async function?",
+      "evidence_rank_top5": null,
+      "hit_count": 5,
+      "returned_spans": [
+        "04-functions.md:7-18",
+        "04-functions.md:3-6",
+        "01-values.md:15-17",
+        "01-values.md:9-14",
+        "03-control-flow.md:11-23"
+      ],
+      "top_excerpt_preview": "Python evaluates default argument expressions when the function is defined. A default list can therefore preserve mutations across calls. Use `None` as a default and allocate a new list inside the function when a fresh list is required."
+    },
+    {
+      "id": "Q25",
+      "category": "out_of_scope",
+      "question": "How do I create an index in a PostgreSQL database?",
+      "evidence_rank_top5": null,
+      "hit_count": 1,
+      "returned_spans": [
+        "01-values.md:9-14"
+      ],
+      "top_excerpt_preview": "Strings are immutable sequences of Unicode characters. Indexing starts at zero, so `\"python\"[0]` gives `\"p\"`. Negative indexing counts from the end, so `\"python\"[-1]` gives `\"n\"`. A slice like `\"python\"[1:4]` includes index `1` and excludes index `4`, producing `\"yth\"`."
+    },
+    {
+      "id": "Q26",
+      "category": "out_of_scope",
+      "question": "What is the recursion limit for a Python function?",
+      "evidence_rank_top5": null,
+      "hit_count": 5,
+      "returned_spans": [
+        "04-functions.md:7-18",
+        "04-functions.md:3-6",
+        "01-values.md:9-14",
+        "03-control-flow.md:11-23",
+        "04-functions.md:19-28"
+      ],
+      "top_excerpt_preview": "Python evaluates default argument expressions when the function is defined. A default list can therefore preserve mutations across calls. Use `None` as a default and allocate a new list inside the function when a fresh list is required."
+    },
+    {
+      "id": "Q27",
+      "category": "out_of_scope",
+      "question": "Does a set maintain insertion order in Python?",
+      "evidence_rank_top5": null,
+      "hit_count": 5,
+      "returned_spans": [
+        "02-collections.md:24-26",
+        "03-control-flow.md:11-23",
+        "01-values.md:9-14",
+        "04-functions.md:7-18",
+        "04-functions.md:19-28"
+      ],
+      "top_excerpt_preview": "A set stores distinct hashable elements. `set([2, 1, 2])` contains `1` and `2`. Use `set()` for an empty set. The empty literal `{}` creates a dictionary. With sets `a` and `b`, `a & b` computes their intersection and `a | b` computes their union."
+    },
+    {
+      "id": "Q28",
+      "category": "out_of_scope",
+      "question": "What exception does division by zero raise?",
+      "evidence_rank_top5": null,
+      "hit_count": 5,
+      "returned_spans": [
+        "04-functions.md:19-28",
+        "01-values.md:3-8",
+        "03-control-flow.md:3-6",
+        "03-control-flow.md:11-23",
+        "01-values.md:9-14"
+      ],
+      "top_excerpt_preview": "Catch the narrow exception you can handle. For example, wrap `int(user_input)` in `try` and catch `ValueError` when the input cannot be parsed. An `else` block runs if the `try` block completes without raising an exception. A `finally` block runs when normal control or an exception leaves the `try` statement, so it can"
+    },
+    {
+      "id": "Q29",
+      "category": "out_of_scope",
+      "question": "How does int() handle a base argument of 16?",
+      "evidence_rank_top5": null,
+      "hit_count": 5,
+      "returned_spans": [
+        "04-functions.md:19-28",
+        "01-values.md:15-17",
+        "01-values.md:3-8",
+        "04-functions.md:7-18",
+        "02-collections.md:3-15"
+      ],
+      "top_excerpt_preview": "Catch the narrow exception you can handle. For example, wrap `int(user_input)` in `try` and catch `ValueError` when the input cannot be parsed. An `else` block runs if the `try` block completes without raising an exception. A `finally` block runs when normal control or an exception leaves the `try` statement, so it can"
+    },
+    {
+      "id": "Q30",
+      "category": "out_of_scope",
+      "question": "Does copy.deepcopy preserve cycles when copying nested lists?",
+      "evidence_rank_top5": null,
+      "hit_count": 3,
+      "returned_spans": [
+        "02-collections.md:3-15",
+        "02-collections.md:1-2",
+        "04-functions.md:7-18"
+      ],
+      "top_excerpt_preview": "Lists are mutable, ordered collections. `append(value)` adds a single item and returns `None`. `extend(values)` iterates over its argument and adds each item separately."
+    }
+  ]
+}
