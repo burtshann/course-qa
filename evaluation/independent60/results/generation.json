@@ -1,0 +1,43 @@
+{
+  "start": "2026-12-28T13:46:25.033712+00:00",
+  "retrieval_sha256": "e0c8b8d86ae546f475ef91bdc26b897c0b548084fd6b0d4c71667d7ba5c846c5",
+  "script": "d7400eaadd8922bdc4f98adc905e12e7081d5e983210add04e40d3636a981048",
+  "chat": {
+    "file": "Qwen3-4B-Q4_K_M.gguf",
+    "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "build": "b13368 / 7b923e60a",
+    "linux_exe_sha256": "83e9fb9dc312deff07f9fc13b8d1d1bba6c0f4831e0120f48ce020832ab2b006",
+    "flags": [
+      "--offline",
+      "--no-webui",
+      "-ngl",
+      "0",
+      "-np",
+      "1",
+      "-t",
+      "8",
+      "-tb",
+      "8",
+      "--threads-http",
+      "2",
+      "-c",
+      "1536",
+      "-b",
+      "512",
+      "-ub",
+      "512",
+      "--no-context-shift",
+      "--alias",
+      "chat-7485fe6f11af2943",
+      "--reasoning",
+      "off",
+      "--jinja",
+      "--cache-ram",
+      "0"
+    ],
+    "startup_s": 9.998862669000005
+  },
+  "end": "2026-12-28T16:25:53.846776+00:00",
+  "answers_sha256": "10a96742a8f5c9b58afd51c112842057901d447ba55b4a900b7ee19ba05f1a03"
+}

@@ -1,0 +1,34 @@
+{
+  "frozen_utc": "2026-12-28T13:41:15.864421+00:00",
+  "commit": "b97a51f0db3385fc77339eda88bc7485d9e8ca31",
+  "tree": "f2196a2cccda4913f34364c397078825f0aa9594",
+  "tag": "6d725eda4d1edc73a64015e14ab5496f1d88db75",
+  "inputs": {
+    "gold.json": "7d30f4673367d281fdb237ed248cbedfa1799c7ae4702e03e25135eb0659c592",
+    "novelty.json": "2a64639cfa4d91a2446bcd5ef4e51bc56421609ed70ea705bc3f0f28dcd331f1",
+    "queries.json": "14b6688cf48573d67bb92c99c5b18f5997bc2c55827db1a4049b9af19a5d9d6c",
+    "rubric.json": "af2e19c46b984537eaeb96e5c88a1af3fdede17d893da3927dad7ccc2e9cdaaf"
+  },
+  "source": {
+    "course_notes/01-values.md": "af6d301c3028bc0ed0680a2bd9d8de36adaf81fd5e07565e51441edfc3282a7b",
+    "course_notes/02-collections.md": "d756319531c05302a6793cfe04e5a7a2e18785f46814da3dcf2759d9d0488193",
+    "course_notes/03-control-flow.md": "a8ceef27b9409cfb1083d32132a8163fe983b9a5c14e62e32b455da8808f6aad",
+    "course_notes/04-functions.md": "2a5c9ef3d0448257779d0c64df3aea08ace0e21c2076a14da9762ed7f64a6cf9",
+    "courseqa/__init__.py": "d2da89870749c47098241086f528ed4399fde27862c54d843666d83ebf5cfc66",
+    "courseqa/api.py": "3abffd464d26279aca253ee4353b06dc54c78fb5f536a89ecaf3893b98b95792",
+    "courseqa/corpus.py": "e17dcc632c099f3b85d1f8cb5e796ad7f6b8748501a21cb72fa58d815a4f6bf3",
+    "courseqa/coverage.py": "225ade16fb76ca2f4c034940e08ec517f3610e80ba695e587ca06f89c3f0caae",
+    "courseqa/cpu_demo.py": "68d8c9ba3a6c4e81b3ad2fd89a57519eb635ea34209935fe53ebbdcf119fffc0",
+    "courseqa/demo.py": "7f441e1b4d20c9e5aa9e198af056ec36c709b1957f639fd0f67ced08ca8e3740",
+    "courseqa/grounding.py": "c9bb8d247e56ae7803fb1e8fe10c611e1e9cd916ff4fef4d3fe725bfcc321ca9",
+    "courseqa/local_reader.py": "cd5ba35fff849be1049cf760a2a2ccd467f3fcf2ef8959eda92c454d0a7732cc",
+    "courseqa/local_vectors.py": "b75e5bfbbceca567295394384aac7e6729d9379245ea9cc151520850925863bc",
+    "courseqa/mock.py": "8189c9a6783a5a21438f867f512f91ffc51cb351569942c2f823ebc421920b71",
+    "courseqa/pipeline.py": "a7bd5a00a44887d3197ec030115e0a46f0aee751f0466e1a9f8d6290613f40e7",
+    "courseqa/prepare_cpu.py": "da1d33d1d880d5326076e8397da193dcebd102cf749e36395afae8562b46bacc",
+    "courseqa/retrieval.py": "59f3f009b74c19d88845a8e8d83ce1e900d4a3fa360fd24188aa2d9a3d6d318f",
+    "courseqa/runtime.py": "d2e40b99e6bf22b0a3ce6b679cfae78acba73a6c2347098c9d861bbb1368bdfb",
+    "courseqa/vector.py": "6cbd44e84d0b2742656b6cb39189065cc66ada42b8b7b327ca4cb2b6e4148f2c",
+    "courseqa/zh.py": "62ed21eb7f11c8d327eb30523f8bc6f308224aea4e370b7c958939bad5df31a1"
+  }
+}

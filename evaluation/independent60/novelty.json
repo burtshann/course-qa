@@ -1,0 +1,362 @@
+[
+  {
+    "id": "Z01",
+    "nearest_id": "A14",
+    "similarity": 0.2326,
+    "prior": "把含重复数字的 [2,1,2] 变成集合后剩下哪些元素？"
+  },
+  {
+    "id": "Z02",
+    "nearest_id": "A22",
+    "similarity": 0.1667,
+    "prior": "捕获用户输入无法解析成整数的错误，讲义建议捕获哪种异常？"
+  },
+  {
+    "id": "Z03",
+    "nearest_id": "A01",
+    "similarity": 0.1667,
+    "prior": "赋值后同一个变量名能换绑成字符串吗？"
+  },
+  {
+    "id": "Z04",
+    "nearest_id": "A12",
+    "similarity": 0.2083,
+    "prior": "我想遍历字典的键值对，讲义用了哪个方法？"
+  },
+  {
+    "id": "Z05",
+    "nearest_id": "A07",
+    "similarity": 0.2381,
+    "prior": "把数字文本 \"42\" 传给 int 得到什么？"
+  },
+  {
+    "id": "Z06",
+    "nearest_id": "A01",
+    "similarity": 0.0909,
+    "prior": "赋值后同一个变量名能换绑成字符串吗？"
+  },
+  {
+    "id": "Z07",
+    "nearest_id": "A16",
+    "similarity": 0.1538,
+    "prior": "空的序列和空的映射参与布尔判断时为真还是假？"
+  },
+  {
+    "id": "Z08",
+    "nearest_id": "N09",
+    "similarity": 0.2222,
+    "prior": "元组解包目标个数不足时，具体报错类型是什么？"
+  },
+  {
+    "id": "Z09",
+    "nearest_id": "A12",
+    "similarity": 0.2703,
+    "prior": "我想遍历字典的键值对，讲义用了哪个方法？"
+  },
+  {
+    "id": "Z10",
+    "nearest_id": "N09",
+    "similarity": 0.1509,
+    "prior": "元组解包目标个数不足时，具体报错类型是什么？"
+  },
+  {
+    "id": "X01",
+    "nearest_id": "Q28",
+    "similarity": 0.3333,
+    "prior": "What exception does division by zero raise?"
+  },
+  {
+    "id": "X02",
+    "nearest_id": "N03",
+    "similarity": 0.3111,
+    "prior": "字符串 strip 方法传入多个字符时的匹配规则是什么？"
+  },
+  {
+    "id": "X03",
+    "nearest_id": "A04",
+    "similarity": 0.2667,
+    "prior": "表达式 7 % 2 的余数是多少？"
+  },
+  {
+    "id": "X04",
+    "nearest_id": "N02",
+    "similarity": 0.2128,
+    "prior": "append 在扩容时按什么公式分配内存？"
+  },
+  {
+    "id": "X05",
+    "nearest_id": "Q02",
+    "similarity": 0.4,
+    "prior": "What does isinstance(value, int) test?"
+  },
+  {
+    "id": "X06",
+    "nearest_id": "N06",
+    "similarity": 0.1951,
+    "prior": "集合的交集运算平均时间复杂度是多少？"
+  },
+  {
+    "id": "X07",
+    "nearest_id": "Q13",
+    "similarity": 0.3871,
+    "prior": "How can enumerate start a counter at 1?"
+  },
+  {
+    "id": "X08",
+    "nearest_id": "A14",
+    "similarity": 0.2264,
+    "prior": "把含重复数字的 [2,1,2] 变成集合后剩下哪些元素？"
+  },
+  {
+    "id": "X09",
+    "nearest_id": "A08",
+    "similarity": 0.2745,
+    "prior": "用 append 往列表末尾加一项，方法的返回值是什么？"
+  },
+  {
+    "id": "X10",
+    "nearest_id": "Q14",
+    "similarity": 0.3014,
+    "prior": "Which loop ends when break is inside two nested loops?"
+  },
+  {
+    "id": "C01",
+    "nearest_id": "Q02",
+    "similarity": 0.4,
+    "prior": "What does isinstance(value, int) test?"
+  },
+  {
+    "id": "C02",
+    "nearest_id": "U05",
+    "similarity": 0.359,
+    "prior": "Python 的垃圾回收有几代？"
+  },
+  {
+    "id": "C03",
+    "nearest_id": "Q07",
+    "similarity": 0.2069,
+    "prior": "Can changing a nested list inside first.copy() also change first?"
+  },
+  {
+    "id": "C04",
+    "nearest_id": "N05",
+    "similarity": 0.2623,
+    "prior": "range 的步长等于零时抛出的异常名字是什么？"
+  },
+  {
+    "id": "C05",
+    "nearest_id": "A16",
+    "similarity": 0.2553,
+    "prior": "空的序列和空的映射参与布尔判断时为真还是假？"
+  },
+  {
+    "id": "C06",
+    "nearest_id": "A15",
+    "similarity": 0.2667,
+    "prior": "在 a or b 里，什么情况下才会去算右侧的 b？"
+  },
+  {
+    "id": "C07",
+    "nearest_id": "A18",
+    "similarity": 0.2128,
+    "prior": "循环中遇到 continue 时本轮余下语句会怎样？"
+  },
+  {
+    "id": "C08",
+    "nearest_id": "Q14",
+    "similarity": 0.2105,
+    "prior": "Which loop ends when break is inside two nested loops?"
+  },
+  {
+    "id": "C09",
+    "nearest_id": "A22",
+    "similarity": 0.2222,
+    "prior": "捕获用户输入无法解析成整数的错误，讲义建议捕获哪种异常？"
+  },
+  {
+    "id": "C10",
+    "nearest_id": "A21",
+    "similarity": 0.4528,
+    "prior": "异常处理里，try 后面的 else 在什么条件下执行？"
+  },
+  {
+    "id": "M01",
+    "nearest_id": "A05",
+    "similarity": 0.4878,
+    "prior": "用负下标取 \"python\" 的末尾字符，会拿到什么？"
+  },
+  {
+    "id": "M02",
+    "nearest_id": "A08",
+    "similarity": 0.2222,
+    "prior": "用 append 往列表末尾加一项，方法的返回值是什么？"
+  },
+  {
+    "id": "M03",
+    "nearest_id": "A12",
+    "similarity": 0.2791,
+    "prior": "我想遍历字典的键值对，讲义用了哪个方法？"
+  },
+  {
+    "id": "M04",
+    "nearest_id": "A17",
+    "similarity": 0.254,
+    "prior": "range 的停止边界本身包含在生成的整数里吗？"
+  },
+  {
+    "id": "M05",
+    "nearest_id": "A19",
+    "similarity": 0.3509,
+    "prior": "函数形参在没有额外作用域声明时属于哪里？"
+  },
+  {
+    "id": "M06",
+    "nearest_id": "A04",
+    "similarity": 0.2381,
+    "prior": "表达式 7 % 2 的余数是多少？"
+  },
+  {
+    "id": "M07",
+    "nearest_id": "A06",
+    "similarity": 0.3182,
+    "prior": "执行 strip() 之后原来的字符串会被原地改写吗？"
+  },
+  {
+    "id": "M08",
+    "nearest_id": "A16",
+    "similarity": 0.2909,
+    "prior": "空的序列和空的映射参与布尔判断时为真还是假？"
+  },
+  {
+    "id": "M09",
+    "nearest_id": "A21",
+    "similarity": 0.4082,
+    "prior": "异常处理里，try 后面的 else 在什么条件下执行？"
+  },
+  {
+    "id": "M10",
+    "nearest_id": "N01",
+    "similarity": 0.2083,
+    "prior": "浅拷贝和深拷贝的区别是什么？"
+  },
+  {
+    "id": "O01",
+    "nearest_id": "U01",
+    "similarity": 0.2353,
+    "prior": "怎样用 pip 卸载第三方包？"
+  },
+  {
+    "id": "O02",
+    "nearest_id": "U01",
+    "similarity": 0.2,
+    "prior": "怎样用 pip 卸载第三方包？"
+  },
+  {
+    "id": "O03",
+    "nearest_id": "U08",
+    "similarity": 0.1667,
+    "prior": "如何将本地数据库迁移到云端？"
+  },
+  {
+    "id": "O04",
+    "nearest_id": "A18",
+    "similarity": 0.1818,
+    "prior": "循环中遇到 continue 时本轮余下语句会怎样？"
+  },
+  {
+    "id": "O05",
+    "nearest_id": "U01",
+    "similarity": 0.1714,
+    "prior": "怎样用 pip 卸载第三方包？"
+  },
+  {
+    "id": "O06",
+    "nearest_id": "Q08",
+    "similarity": 0.2174,
+    "prior": "What makes (10,) a one-item tuple?"
+  },
+  {
+    "id": "O07",
+    "nearest_id": "N06",
+    "similarity": 0.1714,
+    "prior": "集合的交集运算平均时间复杂度是多少？"
+  },
+  {
+    "id": "O08",
+    "nearest_id": "A12",
+    "similarity": 0.1111,
+    "prior": "我想遍历字典的键值对，讲义用了哪个方法？"
+  },
+  {
+    "id": "O09",
+    "nearest_id": "U01",
+    "similarity": 0.125,
+    "prior": "怎样用 pip 卸载第三方包？"
+  },
+  {
+    "id": "O10",
+    "nearest_id": "Q12",
+    "similarity": 0.25,
+    "prior": "What does list(range(2, 8, 2)) produce?"
+  },
+  {
+    "id": "R01",
+    "nearest_id": "N03",
+    "similarity": 0.3214,
+    "prior": "字符串 strip 方法传入多个字符时的匹配规则是什么？"
+  },
+  {
+    "id": "R02",
+    "nearest_id": "A08",
+    "similarity": 0.2041,
+    "prior": "用 append 往列表末尾加一项，方法的返回值是什么？"
+  },
+  {
+    "id": "R03",
+    "nearest_id": "Q09",
+    "similarity": 0.274,
+    "prior": "What does grades.get('Ada', 0) do if Ada is absent?"
+  },
+  {
+    "id": "R04",
+    "nearest_id": "A13",
+    "similarity": 0.2703,
+    "prior": "求两个集合的交集与并集，分别用哪个操作符？"
+  },
+  {
+    "id": "R05",
+    "nearest_id": "Q13",
+    "similarity": 0.459,
+    "prior": "How can enumerate start a counter at 1?"
+  },
+  {
+    "id": "R06",
+    "nearest_id": "Q28",
+    "similarity": 0.2817,
+    "prior": "What exception does division by zero raise?"
+  },
+  {
+    "id": "R07",
+    "nearest_id": "A12",
+    "similarity": 0.3265,
+    "prior": "我想遍历字典的键值对，讲义用了哪个方法？"
+  },
+  {
+    "id": "R08",
+    "nearest_id": "N05",
+    "similarity": 0.1923,
+    "prior": "range 的步长等于零时抛出的异常名字是什么？"
+  },
+  {
+    "id": "R09",
+    "nearest_id": "A07",
+    "similarity": 0.1333,
+    "prior": "把数字文本 \"42\" 传给 int 得到什么？"
+  },
+  {
+    "id": "R10",
+    "nearest_id": "N09",
+    "similarity": 0.2449,
+    "prior": "元组解包目标个数不足时，具体报错类型是什么？"
+  }
+]
