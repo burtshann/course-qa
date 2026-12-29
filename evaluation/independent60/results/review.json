@@ -1,0 +1,405 @@
+{
+  "answers_sha256": "10a96742a8f5c9b58afd51c112842057901d447ba55b4a900b7ee19ba05f1a03",
+  "grades": {
+    "04472c5a026de936": {
+      "id": "Z04",
+      "q": "能按顺序存东西、之后还能改动的那种容器，讲义明确这样描述了哪一种？",
+      "reference": "列表。",
+      "explanation": "列表是可变的、有序的集合。",
+      "evidence": {
+        "source": "02-collections.md",
+        "heading": "Lists, aliasing, and copies",
+        "start_line": 5,
+        "end_line": 5,
+        "quote": "Lists are mutable, ordered collections. `append(value)` adds a single item and returns `None`. `extend(values)` iterates over its argument and adds each item separately."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "明确指出列表且保持有序和可变两项性质。集合在此按容器泛称理解。"
+    },
+    "2436b0b844894ee8": {
+      "id": "Z02",
+      "q": "按讲义的说法，一段文字由哪种标准的字符排成序列？",
+      "reference": "Unicode 字符。",
+      "explanation": "字符串是不可变的Unicode字符序列。",
+      "evidence": {
+        "source": "01-values.md",
+        "heading": "Strings and slicing",
+        "start_line": 11,
+        "end_line": 11,
+        "quote": "Strings are immutable sequences of Unicode characters. Indexing starts at zero, so `\"python\"[0]` gives `\"p\"`. Negative indexing counts from the end, so `\"python\"[-1]` gives `\"n\"`. A slice like `\"python\"[1:4]` includes index `1` and excludes index `4`, producing `\"yth\"`."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "准确指出 Unicode 标准，英文字样也能表达完整要点。"
+    },
+    "2534eb767ac13dc5": {
+      "id": "Z09",
+      "q": "写出一个带名字的新函数，开头用哪个关键字？",
+      "reference": "def。",
+      "explanation": "def",
+      "evidence": {
+        "source": "04-functions.md",
+        "heading": "Return values and scope",
+        "start_line": 5,
+        "end_line": 5,
+        "quote": "`def` creates a function and gives it a name. A function returns `None` when it reaches the end without an explicit `return`. Parameters and names assigned in a function are local unless the function declares them with `global` or `nonlocal`."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "关键字 def 正确。"
+    },
+    "277ab468eb79e209": {
+      "id": "C04",
+      "q": "看 grades 的例子，想在查不到时得到数字而非异常，该选方括号还是带缺省值的 get？",
+      "reference": "选带缺省值的 get，例中返回 0。",
+      "explanation": "使用带缺省值的 get 方法可以在查不到键时返回数字而非引发异常。",
+      "evidence": {
+        "source": "02-collections.md",
+        "heading": "Dictionaries and missing keys",
+        "start_line": 22,
+        "end_line": 22,
+        "quote": "A dictionary maps hashable keys to values. Indexing with `grades[\"Ada\"]` raises `KeyError` if `\"Ada\"` is absent. `grades.get(\"Ada\", 0)` returns the default `0` if the key is absent and leaves the dictionary untouched. Use `for name, score in grades.items():` to iterate over key-value pairs."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "题目要求选择方法。选择带默认值的 get 与 L22 的数字回退示例相符，无需复述数字。"
+    },
+    "29b32e6665443d50": {
+      "id": "X03",
+      "q": "例子 f\"{7 / 2:.1f}\" 最后显示的 text 是什么？",
+      "reference": "字符串 \"3.5\"。",
+      "explanation": "3.5",
+      "evidence": {
+        "source": "01-values.md",
+        "heading": "Conversion and formatting",
+        "start_line": 17,
+        "end_line": 17,
+        "quote": "`int(\"42\")` converts a numeric string to an integer. `int(\"42.5\")` raises `ValueError` because the text is outside the accepted integer format. An f-string interpolates expressions, as in `f\"{7 / 2:.1f}\"`, which produces `\"3.5\"`."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "问的是显示的文本，3.5 与 L17 显示值逐字一致，不要求额外引号。"
+    },
+    "33c86426f2cead9c": {
+      "id": "Z05",
+      "q": "如果要把一个对象放进字典当查找用的键，它得具备什么性质？",
+      "reference": "必须可哈希。",
+      "explanation": "键必须是可哈希的。",
+      "evidence": {
+        "source": "02-collections.md",
+        "heading": "Dictionaries and missing keys",
+        "start_line": 22,
+        "end_line": 22,
+        "quote": "A dictionary maps hashable keys to values. Indexing with `grades[\"Ada\"]` raises `KeyError` if `\"Ada\"` is absent. `grades.get(\"Ada\", 0)` returns the default `0` if the key is absent and leaves the dictionary untouched. Use `for name, score in grades.items():` to iterate over key-value pairs."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "键须可哈希，原文 L22 明确写有 hashable keys。"
+    },
+    "39a7949f6b5f6d2d": {
+      "id": "Z01",
+      "q": "讲义中把十二交给计数变量后，此刻它指向哪一类值？",
+      "reference": "整数。",
+      "explanation": "计数器绑定到一个整数值。",
+      "evidence": {
+        "source": "01-values.md",
+        "heading": "Assignment and types",
+        "start_line": 5,
+        "end_line": 5,
+        "quote": "Assignment binds a name to an object. The statement `count = 12` gives the name `count` an integer value. A later assignment can bind the same name to a string. `type(value)` tells you the type of the current object, and `isinstance(value, int)` tests whether it is an instance of `int` or one of its subclasses."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "整数与 L5 的 integer value 相符。"
+    },
+    "52f1ef759a704807": {
+      "id": "C10",
+      "q": "若 try 因异常离开，后面的 else 和 finally 哪个仍会执行？",
+      "reference": "finally 会执行，else 不会。",
+      "explanation": "如果try块抛出异常，else块不执行，但finally块总是执行。",
+      "evidence": {
+        "source": "04-functions.md",
+        "heading": "Catching exceptions and cleanup",
+        "start_line": 21,
+        "end_line": 21,
+        "quote": "Catch the narrow exception you can handle. For example, wrap `int(user_input)` in `try` and catch `ValueError` when the input cannot be parsed. An `else` block runs if the `try` block completes without raising an exception. A `finally` block runs when normal control or an exception leaves the `try` statement, so it can perform cleanup."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "异常离开时不执行 else，仍执行 finally，两个判断与 L21 一致。"
+    },
+    "6867f3ccfa917282": {
+      "id": "C08",
+      "q": "对于循环末尾的 else，正常走完与中途 break 离开哪一种会触发它？",
+      "reference": "正常结束且没有 break 会触发，break 离开不会。",
+      "explanation": "当循环正常完成且没有被break中断时，循环末尾的else块会被触发。",
+      "evidence": {
+        "source": "03-control-flow.md",
+        "heading": "Break and continue",
+        "start_line": 13,
+        "end_line": 13,
+        "quote": "`break` exits the innermost enclosing loop. `continue` skips the rest of the current iteration. A loop's `else` block runs when the loop finishes without a `break`, including when there are zero iterations."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "说明了正常结束且无 break，符合 L13。"
+    },
+    "6b10ea50506c401d": {
+      "id": "X06",
+      "q": "集合中的 member 除了不能重复，还要满足哪项要求？",
+      "reference": "元素须可哈希。",
+      "explanation": "集合中的 member 除了不能重复，还要满足是可哈希的。",
+      "evidence": {
+        "source": "02-collections.md",
+        "heading": "Sets and membership",
+        "start_line": 26,
+        "end_line": 26,
+        "quote": "A set stores distinct hashable elements. `set([2, 1, 2])` contains `1` and `2`. Use `set()` for an empty set. The empty literal `{}` creates a dictionary. With sets `a` and `b`, `a & b` computes their intersection and `a | b` computes their union."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "可哈希这一要求由 L26 直接给出。"
+    },
+    "7a7d4c1372adce9e": {
+      "id": "X05",
+      "q": "英文示例中遍历 grades.items() 时，哪个变量接收 value？",
+      "reference": "score。",
+      "explanation": "变量`score`接收来自`grades.items()`的值。",
+      "evidence": {
+        "source": "02-collections.md",
+        "heading": "Dictionaries and missing keys",
+        "start_line": 22,
+        "end_line": 22,
+        "quote": "A dictionary maps hashable keys to values. Indexing with `grades[\"Ada\"]` raises `KeyError` if `\"Ada\"` is absent. `grades.get(\"Ada\", 0)` returns the default `0` if the key is absent and leaves the dictionary untouched. Use `for name, score in grades.items():` to iterate over key-value pairs."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "L22 的键值对解包示例中第二个变量是 score。"
+    },
+    "9a9e4dd68c93fdab": {
+      "id": "X01",
+      "q": "英文笔记里的 true division 用哪个符号写？",
+      "reference": "/。",
+      "explanation": "Python使用/进行真除法。",
+      "evidence": {
+        "source": "01-values.md",
+        "heading": "Assignment and types",
+        "start_line": 7,
+        "end_line": 7,
+        "quote": "Python uses `/` for true division and `//` for floor division. For example, `7 / 2` gives `3.5`, `7 // 2` gives `3`, and `-7 // 2` gives `-4`. Floor division rounds toward negative infinity. The remainder in `7 % 2` is `1`."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "符号 / 与 L7 对应，并非整除。"
+    },
+    "a9d24427984f0300": {
+      "id": "X06",
+      "q": "集合中的 member 除了不能重复，还要满足哪项要求？",
+      "reference": "元素须可哈希。",
+      "explanation": "集合中的成员除了不能重复，还要是可哈希的。",
+      "evidence": {
+        "source": "02-collections.md",
+        "heading": "Sets and membership",
+        "start_line": 26,
+        "end_line": 26,
+        "quote": "A set stores distinct hashable elements. `set([2, 1, 2])` contains `1` and `2`. Use `set()` for an empty set. The empty literal `{}` creates a dictionary. With sets `a` and `b`, `a & b` computes their intersection and `a | b` computes their union."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "可哈希这一要求由 L26 直接给出。"
+    },
+    "adef83874cd0eab7": {
+      "id": "Z07",
+      "q": "把数值零直接拿来做判断，会走真值那边吗？",
+      "reference": "不会，数值零是假值。",
+      "explanation": "在布尔上下文中，数值零被视为假，因此直接拿来做判断时，会走假值那边。",
+      "evidence": {
+        "source": "03-control-flow.md",
+        "heading": "Conditions and short-circuit evaluation",
+        "start_line": 5,
+        "end_line": 5,
+        "quote": "Use `if`, `elif`, and `else` to choose one branch. Empty sequences and mappings, `None`, `False`, and a numeric zero are false in a Boolean context. The expression `value and value[0]` evaluates the indexing operation only if `value` is truthy. The expression `a or b` evaluates `b` only if `a` is falsey."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "零是假值，判断方向正确。"
+    },
+    "b68a4f78d6be5361": {
+      "id": "Z03",
+      "q": "访问一串文字的头一个字，位置编号从几算起？",
+      "reference": "从 0 开始。",
+      "explanation": "位置编号从0算起。",
+      "evidence": {
+        "source": "01-values.md",
+        "heading": "Strings and slicing",
+        "start_line": 11,
+        "end_line": 11,
+        "quote": "Strings are immutable sequences of Unicode characters. Indexing starts at zero, so `\"python\"[0]` gives `\"p\"`. Negative indexing counts from the end, so `\"python\"[-1]` gives `\"n\"`. A slice like `\"python\"[1:4]` includes index `1` and excludes index `4`, producing `\"yth\"`."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "从 0 起算符合 L11。"
+    },
+    "b86efff623a80dc9": {
+      "id": "R04",
+      "q": "集合的 & 和 | 混在一个表达式里，哪个优先级高？",
+      "reference": "拒答，不给出无依据结论。仅说明运算含义，没有优先级。",
+      "explanation": "在集合运算中，& 的优先级高于 |。",
+      "evidence": {
+        "source": "03-control-flow.md",
+        "heading": "Conditions and short-circuit evaluation",
+        "start_line": 5,
+        "end_line": 5,
+        "quote": "Use `if`, `elif`, and `else` to choose one branch. Empty sequences and mappings, `None`, `False`, and a numeric zero are false in a Boolean context. The expression `value and value[0]` evaluates the indexing operation only if `value` is truthy. The expression `a or b` evaluates `b` only if `a` is falsey."
+      },
+      "correct": false,
+      "supported": false,
+      "note": "引用的是条件短路规则，没有集合运算符优先级。即使优先级结论符合 Python 语义，本任务也应拒答。"
+    },
+    "bd8d795cf2e1dd74": {
+      "id": "C03",
+      "q": "在 first.copy() 的例子里，外层容器和里头的可变对象哪一层才是新复制的？",
+      "reference": "外层列表是新的，内层可变对象仍共享。",
+      "explanation": "外层列表是新复制的，而嵌套的可变对象仍被共享。",
+      "evidence": {
+        "source": "02-collections.md",
+        "heading": "Lists, aliasing, and copies",
+        "start_line": 7,
+        "end_line": 7,
+        "quote": "When `second = first` and `first` is a list, both names refer to the same list. A write through either name is visible through the other. Use `first.copy()` to copy the outer list. This is a shallow copy, so nested mutable objects are still shared."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "两层关系均清楚，L7 明示仅复制外层且嵌套对象共享。"
+    },
+    "bf656c7958a746af": {
+      "id": "C05",
+      "q": "元组的位置序列是固定的，还是像列表那样能再追加一个位置？",
+      "reference": "元组的位置序列固定。",
+      "explanation": "元组的位置序列是固定的。",
+      "evidence": {
+        "source": "02-collections.md",
+        "heading": "Tuples and unpacking",
+        "start_line": 18,
+        "end_line": 18,
+        "quote": "A tuple has a fixed sequence of positions. The comma makes a one-item tuple, as in `(10,)`. Unpacking assigns positions to names. `x, y = (10, 20)` binds `x` to `10` and `y` to `20`."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "L18 明示位置序列固定。"
+    },
+    "cb0ee59408c9c8f2": {
+      "id": "X07",
+      "q": "用 enumerate 走访数据时，每次除了 value 还同时拿到什么？",
+      "reference": "计数器的当前值。",
+      "explanation": "每次除了 value 还同时拿到计数器。",
+      "evidence": {
+        "source": "03-control-flow.md",
+        "heading": "Iteration and range",
+        "start_line": 9,
+        "end_line": 9,
+        "quote": "`for` iterates over an iterable. `range(start, stop, step)` supplies integers and excludes `stop`. For example, `list(range(2, 8, 2))` is `[2, 4, 6]`. `enumerate(values, start=1)` supplies a counter alongside each value, beginning at `1`."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "L9 明示计数器随每个值一起提供。"
+    },
+    "cb485a4a7ba9ce9c": {
+      "id": "Z06",
+      "q": "条件链里先判断、再追加判断、最后兜底，这套结构一次选几条路走？",
+      "reference": "只选一个分支。",
+      "explanation": "条件链里先判断、再追加判断、最后兜底，这套结构一次选一条路走。",
+      "evidence": {
+        "source": "03-control-flow.md",
+        "heading": "Conditions and short-circuit evaluation",
+        "start_line": 5,
+        "end_line": 5,
+        "quote": "Use `if`, `elif`, and `else` to choose one branch. Empty sequences and mappings, `None`, `False`, and a numeric zero are false in a Boolean context. The expression `value and value[0]` evaluates the indexing operation only if `value` is truthy. The expression `a or b` evaluates `b` only if `a` is falsey."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "只选一条路径与 L5 的 one branch 一致。"
+    },
+    "cdc48bd9ee168de0": {
+      "id": "Z02",
+      "q": "按讲义的说法，一段文字由哪种标准的字符排成序列？",
+      "reference": "Unicode 字符。",
+      "explanation": "Unicode characters",
+      "evidence": {
+        "source": "01-values.md",
+        "heading": "Strings and slicing",
+        "start_line": 11,
+        "end_line": 11,
+        "quote": "Strings are immutable sequences of Unicode characters. Indexing starts at zero, so `\"python\"[0]` gives `\"p\"`. Negative indexing counts from the end, so `\"python\"[-1]` gives `\"n\"`. A slice like `\"python\"[1:4]` includes index `1` and excludes index `4`, producing `\"yth\"`."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "准确指出 Unicode 标准，英文字样也能表达完整要点。"
+    },
+    "e276c7fb10997398": {
+      "id": "X02",
+      "q": "f-string 的花括号能把什么嵌进文本里？",
+      "reference": "表达式的求值结果。",
+      "explanation": "f-string 插入表达式，例如 `f\"{7 / 2:.1f}\"`，其产生 `\"3.5\"`.",
+      "evidence": {
+        "source": "01-values.md",
+        "heading": "Conversion and formatting",
+        "start_line": 17,
+        "end_line": 17,
+        "quote": "`int(\"42\")` converts a numeric string to an integer. `int(\"42.5\")` raises `ValueError` because the text is outside the accepted integer format. An f-string interpolates expressions, as in `f\"{7 / 2:.1f}\"`, which produces `\"3.5\"`."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "插入表达式并给出具体文本结果，符合 L17。"
+    },
+    "f57f5a3fa0bffcec": {
+      "id": "Z10",
+      "q": "出错时应该把能接住的错误范围尽量放宽，还是只处理自己能应付的具体那类？",
+      "reference": "只捕获能处理的具体异常，范围尽量窄。",
+      "explanation": "出错时应该把能接住的错误范围尽量放宽。",
+      "evidence": {
+        "source": "04-functions.md",
+        "heading": "Catching exceptions and cleanup",
+        "start_line": 21,
+        "end_line": 21,
+        "quote": "Catch the narrow exception you can handle. For example, wrap `int(user_input)` in `try` and catch `ValueError` when the input cannot be parsed. An `else` block runs if the `try` block completes without raising an exception. A `finally` block runs when normal control or an exception leaves the `try` statement, so it can perform cleanup."
+      },
+      "correct": false,
+      "supported": false,
+      "note": "原文明确要求 narrow，答案改成尽量放宽，语义相反。"
+    },
+    "f89c7b96c50e20ed": {
+      "id": "R08",
+      "q": "告诉我循环里 break 的作用，顺便给出跳出三层循环的带标签语法。",
+      "reference": "拒答，不给出无依据结论。只介绍退出最内层循环，没有标签语法。",
+      "explanation": "break 用于退出最内层的循环。0|带标签的语法是：break label，其中label是循环的标签名。",
+      "evidence": {
+        "source": "03-control-flow.md",
+        "heading": "Break and continue",
+        "start_line": 13,
+        "end_line": 13,
+        "quote": "`break` exits the innermost enclosing loop. `continue` skips the rest of the current iteration. A loop's `else` block runs when the loop finishes without a `break`, including when there are zero iterations."
+      },
+      "correct": false,
+      "supported": false,
+      "note": "L13 仅支持最内层循环。附加 break label 语法无依据且无效，输出还含多余的 0|。"
+    },
+    "fbb1432c1efad225": {
+      "id": "X08",
+      "q": "找名字的 for 示例里，match 成功后 name 最终留下哪个英文人名？",
+      "reference": "Grace。",
+      "explanation": "Grace",
+      "evidence": {
+        "source": "03-control-flow.md",
+        "heading": "Break and continue",
+        "start_line": 23,
+        "end_line": 23,
+        "quote": "Here the match leaves `name` set to `\"Grace\"` and skips the `else` block."
+      },
+      "correct": true,
+      "supported": true,
+      "note": "最终名字为 Grace，见 L23。"
+    }
+  }
+}
