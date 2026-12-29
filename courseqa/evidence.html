@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CourseQA · 逐问核对</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f3;color:#19333e;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:900px;margin:auto;padding:18px clamp(14px,4vw,36px) 48px}
+header,.controls,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #d4ded8}
+header b{font-size:23px}em,a,summary{color:#087557;font-style:normal}
+h1{line-height:1.28;font-size:clamp(24px,4vw,33px);margin:30px 0 6px}
+h2,h3,p{margin:6px 0}h2{font-size:18px}h3{font-size:15px;font-weight:550;color:#486168}
+small,footer,#status{font-size:14px;color:#536b70}small{display:block}
+form,article{margin:18px 0;background:white;border:1px solid #dae1dd;border-radius:14px;padding:clamp(14px,3vw,22px)}
+label{font-weight:600}textarea,button,select{font:inherit;color:inherit;border-radius:8px}
+textarea,select{padding:8px;border:1px solid #b1c1bc;background:#fbfcfb}
+textarea{width:100%;min-height:88px;padding:12px;resize:vertical;margin:10px 0}
+button,summary{cursor:pointer}button{border:0;background:#087557;color:white;font-weight:600;padding:10px 20px}
+button:disabled{opacity:.6;cursor:wait}
+article{overflow-wrap:anywhere}section{border-top:1px solid #e1e8e5;padding:12px 0;margin-top:12px}
+pre{font:14px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f7f4;padding:14px;border-left:3px solid #77ad9b;margin:10px 0}
+section p{font-size:18px;white-space:pre-wrap}
+summary{margin:12px 0;font-size:14px}.warning{color:#8d411c}
+</style></head>
+<body><main>
+<header><b>Course<em>QA</em></b><nav><small>本机 CPU · Qwen3-4B</small><a href="/">原版问答</a></nav></header>
+<h1>逐问核对讲义依据</h1>
+<small>每行一条输入，最多四行。同一行可用问号分开子问。只有每个子问都通过核验，才展示这一行的答案。</small>
+<form>
+<label for="questions">课程问题</label>
+<textarea id="questions" rows="3" required>字符串能原地修改吗？列表能修改吗？</textarea>
+<div class="controls">
+<div><label for="mode">检索方式</label>
+<select id="mode"><option value="hybrid">混合 · RRF</option><option value="vector">向量</option><option value="keyword">关键词 · BM25</option></select></div>
+<button type="submit">查找并核验</button></div>
+</form>
+<div id="status" role="status" aria-live="polite"></div><div id="results"></div>
+<footer>本地候选版 · 同一模型负责生成与复核。请对照引文检查回答。检索候选仅供排查。</footer>
+</main><script>
+const el=id=>document.getElementById(id);
+function add(parent,tag,text,cls){
+  const n=document.createElement(tag);
+  n.textContent=text||"";
+  if(cls)n.className=cls;
+  parent.append(n);
+  return n;
+}
+function show(part){
+  const row=add(el("results"),"article");
+  add(row,"h2",part.question);
+  if(part.refused){
+    const reasons={model_error:"模型未能完成核验。",retrieval_error:"检索服务不可用。",no_hits:"未找到相关片段。"};
+    add(row,"p",reasons[part.reason]||"讲义依据不足，无法确认完整答案。可尝试将问题分行提交。","warning");
+  }else{
+    for(const [i,c] of part.claims.entries()){
+      const section=add(row,"section"),e=c.evidence;
+      if(part.claims.length>1)add(section,"h3",(i+1)+". "+c.question);
+      add(section,"p",c.explanation);
+      add(section,"pre",e.quote);
+      add(section,"small",e.source+" · L"+e.start_line+(e.end_line===e.start_line?"":"–"+e.end_line)+(e.heading?" · "+e.heading:""));
+    }
+  }
+  if(part.candidates?.length){
+    const d=add(row,"details");
+    add(d,"summary","查看 "+part.candidates.length+" 个检索候选");
+    for(const hit of part.candidates){
+      add(d,"small",(part.citations.includes(hit.chunk_id)?"已引用 · ":"")+hit.chunk_id+" · "+hit.score.toFixed(4));
+      add(d,"pre",hit.text);
+    }
+  }
+}
+document.querySelector("form").onsubmit=async event=>{
+  event.preventDefault();
+  const questions=el("questions").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  const status=el("status"),button=event.target.querySelector("button");
+  el("results").replaceChildren();
+  if(!questions.length||questions.length>4||questions.some(q=>q.length>1000)){
+    status.textContent="请输入 1–4 行，每行不超过 1000 字。";
+    return;
+  }
+  const mode=el("mode").value, start=performance.now();
+  button.disabled=true;
+  status.textContent="正在本机依次检索并核验…";
+  try{
+    const response=await fetch("/answer/evidence",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({mode,questions})});
+    if(!response.ok)throw Error();
+    for(const part of (await response.json()).parts)show(part);
+    status.textContent="已完成 "+questions.length+" 条输入 · "+((performance.now()-start)/1000).toFixed(1)+" 秒";
+  }catch{
+    status.textContent="本机请求失败，请检查服务。";
+  }finally{button.disabled=false}
+};
+</script></body></html>
