@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          # Offline replay needs the historical v0.1.0 tree and fixtures.
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -26,3 +28,11 @@ jobs:
           python -m pip check
       - name: Run tests
         run: python -m pytest -q -o faulthandler_timeout=15
+      - name: Replay frozen Linux and Windows evaluation archives
+        shell: bash
+        run: |
+          frozen="$(mktemp -d "$RUNNER_TEMP/courseqa-baseline.XXXXXXXX")"
+          git clone --quiet --shared --no-checkout "$GITHUB_WORKSPACE" "$frozen"
+          git -C "$frozen" checkout --quiet --detach b97a51f0db3385fc77339eda88bc7485d9e8ca31
+          cd "$frozen"
+          python -B "$GITHUB_WORKSPACE/evaluation/independent60/validate.py"
