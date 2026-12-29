@@ -2,6 +2,7 @@
 import difflib
 import io
 import json
+import math
 import subprocess
 import tarfile
 import tempfile
@@ -21,16 +22,19 @@ def norm(q):
     return re.sub(r'[\W_]+','',unicodedata.normalize('NFKC',q).casefold())
 
 
-def verify_archive():
-    source = HERE / 'results'
-    batch = read(HERE / 'batch' / 'batch.json')
-    require(batch['stats']['lock'] == LOCK and batch['stats']['script'] == digest(HERE / 'batch.py'),
-            'batch provenance')
-    require({r['request']['mode'] for r in batch['results']} == {'keyword', 'vector', 'hybrid'}
-            and len(batch['results']) == 3, 'batch coverage')
-    for row in batch['results']:
-        require(row['status'] == 200 and [p['question'] for p in row['parts']] == row['request']['questions'],
-                'batch order')
+def same_hits(actual, recorded):
+    """Allow up to two adjacent binary64 steps, never a rank or ID change."""
+    if len(actual) != len(recorded):
+        return False
+    for (key, x), (ref, y) in zip(actual, recorded, strict=True):
+        if key != ref or not (math.isfinite(x) and math.isfinite(y)):
+            return False
+        if math.nextafter(math.nextafter(x, y), y) != y:
+            return False
+    return True
+
+
+def replay(source):
     retrieval = read(source / 'retrieval.json')['stats']
     generation = read(source / 'generation.json')
     require(retrieval['script'] == generation['script'] == digest(HERE / 'bench.py'), 'runner drift')
@@ -43,6 +47,19 @@ def verify_archive():
         diagnostics(out)
         for name in ('audit.csv', 'summary.json', 'paired.json'):
             require(digest(source / name) == digest(out / name), 'replay differs: ' + name)
+
+
+def verify_archive():
+    batch = read(HERE / 'batch' / 'batch.json')
+    require(batch['stats']['lock'] == LOCK and batch['stats']['script'] == digest(HERE / 'batch.py'),
+            'batch provenance')
+    require({r['request']['mode'] for r in batch['results']} == {'keyword', 'vector', 'hybrid'}
+            and len(batch['results']) == 3, 'batch coverage')
+    for row in batch['results']:
+        require(row['status'] == 200 and [p['question'] for p in row['parts']] == row['request']['questions'],
+                'batch order')
+    for archive in ('results', 'windows'):
+        replay(HERE / archive)
 
 
 def main():
@@ -93,13 +110,27 @@ def main():
     s=summarize(group,True)['generation']
     require(s['proper_refusal']==rate(1,3) and s['false_refusal']==rate(1,2)
             and s['correct_or_proper_refusal']==rate(2,5) and s['wrong_given']==rate(1,2),'rates')
-    out=HERE/'results'/'retrieval.json'
-    if out.exists():
-        index=Retriever(tuple(chunks.values()),None,RetrievalConfig(),chinese_terms)
-        for r in read(out)['rows']:
+    x = 1.0
+    for direction in (0.0, 2.0):
+        y = math.nextafter(math.nextafter(x, direction), direction)
+        require(same_hits([('a', x)], [('a', y)]), 'roundoff')
+        require(not same_hits([('a', x)], [('a', math.nextafter(y, direction))]), 'excess drift')
+    a = [('a', x), ('b', x)]
+    for bad in (a[::-1], a[:1], [('c', x), a[1]], [('a', math.nan), a[1]], [('a', math.inf), a[1]]):
+        require(not same_hits(a, bad), 'bad candidates or scores')
+    index=Retriever(tuple(chunks.values()),None,RetrievalConfig(),chinese_terms)
+    for archive in ('results', 'windows'):
+        changes = []
+        rows = read(HERE / archive / 'retrieval.json')['rows']
+        for r, query in zip(rows, plan(), strict=True):
+            require(all(r[k] == v for k, v in query.items()), 'archive order')
             if r['mode']=='keyword':
                 hits=index.search(r['q'],mode='keyword',limit=5,for_answer=True)
-                require([[h.chunk.chunk_id,h.score] for h in hits]==r['hits'],r['id'])
+                actual = [[h.chunk.chunk_id, h.score] for h in hits]
+                require(same_hits(actual, r['hits']), r['id'])
+                if actual != r['hits']:
+                    changes.append(r['id'])
+        print(archive, 'BM25 rounding only:', len(changes), sorted(changes))
     verify_archive()
     print('OK: replay, lock, corpus, labels, novelty, pairing, citation, timing, denominators, available BM25 rows')
 

@@ -1,0 +1,2689 @@
+{
+  "keyword": {
+    "n": 60,
+    "pos": 40,
+    "neg": 20,
+    "recall5_macro": 0.875,
+    "recall5_all": {
+      "n": 35,
+      "d": 40,
+      "rate": 0.875
+    },
+    "recall5_micro": {
+      "n": 40,
+      "d": 45,
+      "rate": 0.8888888888888888
+    },
+    "first_any": {
+      "n": 29,
+      "d": 40,
+      "rate": 0.725
+    },
+    "missing_ids": [
+      "Z03",
+      "Z04",
+      "Z07",
+      "Z08",
+      "Z10"
+    ],
+    "neg_with_hits": {
+      "n": 11,
+      "d": 20,
+      "rate": 0.55
+    },
+    "retrieval_ms": {
+      "n": 60,
+      "p50": 0.07239999999999999,
+      "p95": 0.1331,
+      "mean": 0.078225,
+      "max": 0.1576
+    },
+    "generation": {
+      "errors": 0,
+      "correct_pos": {
+        "n": 20,
+        "d": 40,
+        "rate": 0.5
+      },
+      "correct_given": {
+        "n": 20,
+        "d": 20,
+        "rate": 1.0
+      },
+      "correct_or_proper_refusal": {
+        "n": 40,
+        "d": 60,
+        "rate": 0.6666666666666666
+      },
+      "authentic": {
+        "n": 20,
+        "d": 20,
+        "rate": 1.0
+      },
+      "full_support": {
+        "n": 19,
+        "d": 20,
+        "rate": 0.95
+      },
+      "wrong_all": {
+        "n": 0,
+        "d": 60,
+        "rate": 0.0
+      },
+      "wrong_given": {
+        "n": 0,
+        "d": 20,
+        "rate": 0.0
+      },
+      "wrong_pos": {
+        "n": 0,
+        "d": 40,
+        "rate": 0.0
+      },
+      "false_allow": {
+        "n": 0,
+        "d": 20,
+        "rate": 0.0
+      },
+      "proper_refusal": {
+        "n": 20,
+        "d": 20,
+        "rate": 1.0
+      },
+      "refused_flag": {
+        "n": 40,
+        "d": 60,
+        "rate": 0.6666666666666666
+      },
+      "refusal_no_error": {
+        "n": 40,
+        "d": 60,
+        "rate": 0.6666666666666666
+      },
+      "false_refusal": {
+        "n": 20,
+        "d": 40,
+        "rate": 0.5
+      },
+      "outcomes": {
+        "verify_veto": 17,
+        "correct": 20,
+        "coverage_veto": 4,
+        "no_hits": 14,
+        "draft_abstain_or_invalid": 5
+      },
+      "answer_ms": {
+        "n": 60,
+        "p50": 6159.8855,
+        "p95": 13710.6646,
+        "mean": 5614.39438,
+        "max": 16436.0499
+      },
+      "total_ms": {
+        "n": 60,
+        "p50": 6159.983450000001,
+        "p95": 13710.7117,
+        "mean": 5614.472605,
+        "max": 16436.1078
+      },
+      "answered_total_ms": {
+        "n": 20,
+        "p50": 7938.14025,
+        "p95": 13985.8525,
+        "mean": 8319.064045000001,
+        "max": 16436.1078
+      }
+    },
+    "categories": {
+      "Z": {
+        "n": 10,
+        "pos": 10,
+        "neg": 0,
+        "recall5_macro": 0.5,
+        "recall5_all": {
+          "n": 5,
+          "d": 10,
+          "rate": 0.5
+        },
+        "recall5_micro": {
+          "n": 5,
+          "d": 10,
+          "rate": 0.5
+        },
+        "first_any": {
+          "n": 3,
+          "d": 10,
+          "rate": 0.3
+        },
+        "missing_ids": [
+          "Z03",
+          "Z04",
+          "Z07",
+          "Z08",
+          "Z10"
+        ],
+        "neg_with_hits": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 0.0655,
+          "p95": 0.1035,
+          "mean": 0.06653,
+          "max": 0.1035
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 5,
+            "d": 10,
+            "rate": 0.5
+          },
+          "correct_given": {
+            "n": 5,
+            "d": 5,
+            "rate": 1.0
+          },
+          "correct_or_proper_refusal": {
+            "n": 5,
+            "d": 10,
+            "rate": 0.5
+          },
+          "authentic": {
+            "n": 5,
+            "d": 5,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 5,
+            "d": 5,
+            "rate": 1.0
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 5,
+            "rate": 0.0
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "proper_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "refused_flag": {
+            "n": 5,
+            "d": 10,
+            "rate": 0.5
+          },
+          "refusal_no_error": {
+            "n": 5,
+            "d": 10,
+            "rate": 0.5
+          },
+          "false_refusal": {
+            "n": 5,
+            "d": 10,
+            "rate": 0.5
+          },
+          "outcomes": {
+            "correct": 5,
+            "no_hits": 5
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 2241.9809499999997,
+            "p95": 8813.8798,
+            "mean": 3545.3482,
+            "max": 8813.8798
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 2242.0431999999996,
+            "p95": 8813.9519,
+            "mean": 3545.41473,
+            "max": 8813.9519
+          },
+          "answered_total_ms": {
+            "n": 5,
+            "p50": 7954.7384999999995,
+            "p95": 8813.9519,
+            "mean": 7090.758159999999,
+            "max": 8813.9519
+          }
+        }
+      },
+      "X": {
+        "n": 10,
+        "pos": 10,
+        "neg": 0,
+        "recall5_macro": 1.0,
+        "recall5_all": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "recall5_micro": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "first_any": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 0.0751,
+          "p95": 0.1105,
+          "mean": 0.07993,
+          "max": 0.1105
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 7,
+            "d": 10,
+            "rate": 0.7
+          },
+          "correct_given": {
+            "n": 7,
+            "d": 7,
+            "rate": 1.0
+          },
+          "correct_or_proper_refusal": {
+            "n": 7,
+            "d": 10,
+            "rate": 0.7
+          },
+          "authentic": {
+            "n": 7,
+            "d": 7,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 7,
+            "d": 7,
+            "rate": 1.0
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 7,
+            "rate": 0.0
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "proper_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "refused_flag": {
+            "n": 3,
+            "d": 10,
+            "rate": 0.3
+          },
+          "refusal_no_error": {
+            "n": 3,
+            "d": 10,
+            "rate": 0.3
+          },
+          "false_refusal": {
+            "n": 3,
+            "d": 10,
+            "rate": 0.3
+          },
+          "outcomes": {
+            "correct": 7,
+            "verify_veto": 2,
+            "draft_abstain_or_invalid": 1
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 5469.7126499999995,
+            "p95": 16436.0499,
+            "mean": 7511.943450000001,
+            "max": 16436.0499
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 5469.7773,
+            "p95": 16436.1078,
+            "mean": 7512.0233800000005,
+            "max": 16436.1078
+          },
+          "answered_total_ms": {
+            "n": 7,
+            "p50": 6495.718500000001,
+            "p95": 16436.1078,
+            "mean": 8747.767828571428,
+            "max": 16436.1078
+          }
+        }
+      },
+      "C": {
+        "n": 10,
+        "pos": 10,
+        "neg": 0,
+        "recall5_macro": 1.0,
+        "recall5_all": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "recall5_micro": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "first_any": {
+          "n": 8,
+          "d": 10,
+          "rate": 0.8
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 0.0863,
+          "p95": 0.1125,
+          "mean": 0.08344,
+          "max": 0.1125
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 6,
+            "d": 10,
+            "rate": 0.6
+          },
+          "correct_given": {
+            "n": 6,
+            "d": 6,
+            "rate": 1.0
+          },
+          "correct_or_proper_refusal": {
+            "n": 6,
+            "d": 10,
+            "rate": 0.6
+          },
+          "authentic": {
+            "n": 6,
+            "d": 6,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 6,
+            "d": 6,
+            "rate": 1.0
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 6,
+            "rate": 0.0
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "proper_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "refused_flag": {
+            "n": 4,
+            "d": 10,
+            "rate": 0.4
+          },
+          "refusal_no_error": {
+            "n": 4,
+            "d": 10,
+            "rate": 0.4
+          },
+          "false_refusal": {
+            "n": 4,
+            "d": 10,
+            "rate": 0.4
+          },
+          "outcomes": {
+            "verify_veto": 4,
+            "correct": 6
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 7433.1314,
+            "p95": 13985.7829,
+            "mean": 7999.55041,
+            "max": 13985.7829
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 7433.2003,
+            "p95": 13985.8525,
+            "mean": 7999.63385,
+            "max": 13985.8525
+          },
+          "answered_total_ms": {
+            "n": 6,
+            "p50": 7433.2003,
+            "p95": 13985.8525,
+            "mean": 8657.259966666667,
+            "max": 13985.8525
+          }
+        }
+      },
+      "M": {
+        "n": 10,
+        "pos": 10,
+        "neg": 0,
+        "recall5_macro": 1.0,
+        "recall5_all": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "recall5_micro": {
+          "n": 15,
+          "d": 15,
+          "rate": 1.0
+        },
+        "first_any": {
+          "n": 8,
+          "d": 10,
+          "rate": 0.8
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 0.09975,
+          "p95": 0.1576,
+          "mean": 0.10726,
+          "max": 0.1576
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 2,
+            "d": 10,
+            "rate": 0.2
+          },
+          "correct_given": {
+            "n": 2,
+            "d": 2,
+            "rate": 1.0
+          },
+          "correct_or_proper_refusal": {
+            "n": 2,
+            "d": 10,
+            "rate": 0.2
+          },
+          "authentic": {
+            "n": 2,
+            "d": 2,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 1,
+            "d": 2,
+            "rate": 0.5
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 2,
+            "rate": 0.0
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "proper_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "refused_flag": {
+            "n": 8,
+            "d": 10,
+            "rate": 0.8
+          },
+          "refusal_no_error": {
+            "n": 8,
+            "d": 10,
+            "rate": 0.8
+          },
+          "false_refusal": {
+            "n": 8,
+            "d": 10,
+            "rate": 0.8
+          },
+          "outcomes": {
+            "correct": 2,
+            "coverage_veto": 3,
+            "verify_veto": 5
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 8874.6324,
+            "p95": 13710.6646,
+            "mean": 9088.45339,
+            "max": 13710.6646
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 8874.777750000001,
+            "p95": 13710.7117,
+            "mean": 9088.56065,
+            "max": 13710.7117
+          },
+          "answered_total_ms": {
+            "n": 2,
+            "p50": 8874.777750000001,
+            "p95": 8888.5997,
+            "mean": 8874.777750000001,
+            "max": 8888.5997
+          }
+        }
+      },
+      "O": {
+        "n": 10,
+        "pos": 0,
+        "neg": 10,
+        "recall5_macro": null,
+        "recall5_all": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recall5_micro": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "first_any": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 1,
+          "d": 10,
+          "rate": 0.1
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 0.04185,
+          "p95": 0.0875,
+          "mean": 0.04538,
+          "max": 0.0875
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "correct_given": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "correct_or_proper_refusal": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "authentic": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "full_support": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "proper_refusal": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "refused_flag": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "refusal_no_error": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "false_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "outcomes": {
+            "no_hits": 9,
+            "draft_abstain_or_invalid": 1
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 0.011800000000000001,
+            "p95": 472.7152,
+            "mean": 47.28179,
+            "max": 472.7152
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 0.0536,
+            "p95": 472.76579999999996,
+            "mean": 47.327169999999995,
+            "max": 472.76579999999996
+          },
+          "answered_total_ms": null
+        }
+      },
+      "R": {
+        "n": 10,
+        "pos": 0,
+        "neg": 10,
+        "recall5_macro": null,
+        "recall5_all": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recall5_micro": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "first_any": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 0.0669,
+          "p95": 0.1419,
+          "mean": 0.08681,
+          "max": 0.1419
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "correct_given": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "correct_or_proper_refusal": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "authentic": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "full_support": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "proper_refusal": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "refused_flag": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "refusal_no_error": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "false_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "outcomes": {
+            "draft_abstain_or_invalid": 3,
+            "verify_veto": 6,
+            "coverage_veto": 1
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 5694.3519,
+            "p95": 12454.0745,
+            "mean": 5493.78904,
+            "max": 12454.0745
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 5694.452449999999,
+            "p95": 12454.1892,
+            "mean": 5493.875849999999,
+            "max": 12454.1892
+          },
+          "answered_total_ms": null
+        }
+      }
+    }
+  },
+  "vector": {
+    "n": 60,
+    "pos": 40,
+    "neg": 20,
+    "recall5_macro": 0.9875,
+    "recall5_all": {
+      "n": 39,
+      "d": 40,
+      "rate": 0.975
+    },
+    "recall5_micro": {
+      "n": 44,
+      "d": 45,
+      "rate": 0.9777777777777777
+    },
+    "first_any": {
+      "n": 34,
+      "d": 40,
+      "rate": 0.85
+    },
+    "missing_ids": [
+      "M10"
+    ],
+    "neg_with_hits": {
+      "n": 19,
+      "d": 20,
+      "rate": 0.95
+    },
+    "retrieval_ms": {
+      "n": 60,
+      "p50": 111.3135,
+      "p95": 131.6126,
+      "mean": 110.90466666666667,
+      "max": 140.09
+    },
+    "generation": {
+      "errors": 0,
+      "correct_pos": {
+        "n": 23,
+        "d": 40,
+        "rate": 0.575
+      },
+      "correct_given": {
+        "n": 23,
+        "d": 25,
+        "rate": 0.92
+      },
+      "correct_or_proper_refusal": {
+        "n": 42,
+        "d": 60,
+        "rate": 0.7
+      },
+      "authentic": {
+        "n": 25,
+        "d": 25,
+        "rate": 1.0
+      },
+      "full_support": {
+        "n": 23,
+        "d": 25,
+        "rate": 0.92
+      },
+      "wrong_all": {
+        "n": 2,
+        "d": 60,
+        "rate": 0.03333333333333333
+      },
+      "wrong_given": {
+        "n": 2,
+        "d": 25,
+        "rate": 0.08
+      },
+      "wrong_pos": {
+        "n": 1,
+        "d": 40,
+        "rate": 0.025
+      },
+      "false_allow": {
+        "n": 1,
+        "d": 20,
+        "rate": 0.05
+      },
+      "proper_refusal": {
+        "n": 19,
+        "d": 20,
+        "rate": 0.95
+      },
+      "refused_flag": {
+        "n": 35,
+        "d": 60,
+        "rate": 0.5833333333333334
+      },
+      "refusal_no_error": {
+        "n": 35,
+        "d": 60,
+        "rate": 0.5833333333333334
+      },
+      "false_refusal": {
+        "n": 16,
+        "d": 40,
+        "rate": 0.4
+      },
+      "outcomes": {
+        "verify_veto": 13,
+        "correct": 23,
+        "coverage_veto": 8,
+        "draft_abstain_or_invalid": 10,
+        "no_options": 3,
+        "no_hits": 1,
+        "false_allow": 1,
+        "wrong": 1
+      },
+      "answer_ms": {
+        "n": 60,
+        "p50": 6448.748299999999,
+        "p95": 12081.0763,
+        "mean": 6122.72267,
+        "max": 15039.2852
+      },
+      "total_ms": {
+        "n": 60,
+        "p50": 6556.7476,
+        "p95": 12206.665200000001,
+        "mean": 6233.627336666666,
+        "max": 15133.2755
+      },
+      "answered_total_ms": {
+        "n": 25,
+        "p50": 7534.6016,
+        "p95": 13606.5012,
+        "mean": 7724.67576,
+        "max": 15133.2755
+      }
+    },
+    "categories": {
+      "Z": {
+        "n": 10,
+        "pos": 10,
+        "neg": 0,
+        "recall5_macro": 1.0,
+        "recall5_all": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "recall5_micro": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "first_any": {
+          "n": 6,
+          "d": 10,
+          "rate": 0.6
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 109.00495000000001,
+          "p95": 121.0593,
+          "mean": 108.17883,
+          "max": 121.0593
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 7,
+            "d": 10,
+            "rate": 0.7
+          },
+          "correct_given": {
+            "n": 7,
+            "d": 8,
+            "rate": 0.875
+          },
+          "correct_or_proper_refusal": {
+            "n": 7,
+            "d": 10,
+            "rate": 0.7
+          },
+          "authentic": {
+            "n": 8,
+            "d": 8,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 7,
+            "d": 8,
+            "rate": 0.875
+          },
+          "wrong_all": {
+            "n": 1,
+            "d": 10,
+            "rate": 0.1
+          },
+          "wrong_given": {
+            "n": 1,
+            "d": 8,
+            "rate": 0.125
+          },
+          "wrong_pos": {
+            "n": 1,
+            "d": 10,
+            "rate": 0.1
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "proper_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "refused_flag": {
+            "n": 2,
+            "d": 10,
+            "rate": 0.2
+          },
+          "refusal_no_error": {
+            "n": 2,
+            "d": 10,
+            "rate": 0.2
+          },
+          "false_refusal": {
+            "n": 2,
+            "d": 10,
+            "rate": 0.2
+          },
+          "outcomes": {
+            "correct": 7,
+            "verify_veto": 2,
+            "wrong": 1
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 5934.559450000001,
+            "p95": 8169.9308,
+            "mean": 5976.31454,
+            "max": 8169.9308
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 6051.7438999999995,
+            "p95": 8269.0155,
+            "mean": 6084.49337,
+            "max": 8269.0155
+          },
+          "answered_total_ms": {
+            "n": 8,
+            "p50": 6634.9881000000005,
+            "p95": 8269.0155,
+            "mean": 6203.098325,
+            "max": 8269.0155
+          }
+        }
+      },
+      "X": {
+        "n": 10,
+        "pos": 10,
+        "neg": 0,
+        "recall5_macro": 1.0,
+        "recall5_all": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "recall5_micro": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "first_any": {
+          "n": 8,
+          "d": 10,
+          "rate": 0.8
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 108.27805000000001,
+          "p95": 117.9673,
+          "mean": 107.29633,
+          "max": 117.9673
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 8,
+            "d": 10,
+            "rate": 0.8
+          },
+          "correct_given": {
+            "n": 8,
+            "d": 8,
+            "rate": 1.0
+          },
+          "correct_or_proper_refusal": {
+            "n": 8,
+            "d": 10,
+            "rate": 0.8
+          },
+          "authentic": {
+            "n": 8,
+            "d": 8,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 8,
+            "d": 8,
+            "rate": 1.0
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 8,
+            "rate": 0.0
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "proper_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "refused_flag": {
+            "n": 2,
+            "d": 10,
+            "rate": 0.2
+          },
+          "refusal_no_error": {
+            "n": 2,
+            "d": 10,
+            "rate": 0.2
+          },
+          "false_refusal": {
+            "n": 2,
+            "d": 10,
+            "rate": 0.2
+          },
+          "outcomes": {
+            "correct": 8,
+            "verify_veto": 1,
+            "draft_abstain_or_invalid": 1
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 7801.5851999999995,
+            "p95": 15039.2852,
+            "mean": 7620.78333,
+            "max": 15039.2852
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 7904.624,
+            "p95": 15133.2755,
+            "mean": 7728.079659999999,
+            "max": 15133.2755
+          },
+          "answered_total_ms": {
+            "n": 8,
+            "p50": 7904.624,
+            "p95": 15133.2755,
+            "mean": 8326.7497375,
+            "max": 15133.2755
+          }
+        }
+      },
+      "C": {
+        "n": 10,
+        "pos": 10,
+        "neg": 0,
+        "recall5_macro": 1.0,
+        "recall5_all": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "recall5_micro": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "first_any": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 111.0764,
+          "p95": 132.0928,
+          "mean": 112.54298,
+          "max": 132.0928
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 7,
+            "d": 10,
+            "rate": 0.7
+          },
+          "correct_given": {
+            "n": 7,
+            "d": 7,
+            "rate": 1.0
+          },
+          "correct_or_proper_refusal": {
+            "n": 7,
+            "d": 10,
+            "rate": 0.7
+          },
+          "authentic": {
+            "n": 7,
+            "d": 7,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 7,
+            "d": 7,
+            "rate": 1.0
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 7,
+            "rate": 0.0
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "proper_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "refused_flag": {
+            "n": 3,
+            "d": 10,
+            "rate": 0.3
+          },
+          "refusal_no_error": {
+            "n": 3,
+            "d": 10,
+            "rate": 0.3
+          },
+          "false_refusal": {
+            "n": 3,
+            "d": 10,
+            "rate": 0.3
+          },
+          "outcomes": {
+            "verify_veto": 3,
+            "correct": 7
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 7278.133900000001,
+            "p95": 13474.8886,
+            "mean": 8173.49605,
+            "max": 13474.8886
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 7391.758400000001,
+            "p95": 13606.5012,
+            "mean": 8286.03903,
+            "max": 13606.5012
+          },
+          "answered_total_ms": {
+            "n": 7,
+            "p50": 7534.6016,
+            "p95": 13606.5012,
+            "mean": 8816.856414285714,
+            "max": 13606.5012
+          }
+        }
+      },
+      "M": {
+        "n": 10,
+        "pos": 10,
+        "neg": 0,
+        "recall5_macro": 0.95,
+        "recall5_all": {
+          "n": 9,
+          "d": 10,
+          "rate": 0.9
+        },
+        "recall5_micro": {
+          "n": 14,
+          "d": 15,
+          "rate": 0.9333333333333333
+        },
+        "first_any": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "missing_ids": [
+          "M10"
+        ],
+        "neg_with_hits": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 121.57339999999999,
+          "p95": 133.0936,
+          "mean": 120.18693,
+          "max": 133.0936
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 1,
+            "d": 10,
+            "rate": 0.1
+          },
+          "correct_given": {
+            "n": 1,
+            "d": 1,
+            "rate": 1.0
+          },
+          "correct_or_proper_refusal": {
+            "n": 1,
+            "d": 10,
+            "rate": 0.1
+          },
+          "authentic": {
+            "n": 1,
+            "d": 1,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 1,
+            "d": 1,
+            "rate": 1.0
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "proper_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "refused_flag": {
+            "n": 9,
+            "d": 10,
+            "rate": 0.9
+          },
+          "refusal_no_error": {
+            "n": 9,
+            "d": 10,
+            "rate": 0.9
+          },
+          "false_refusal": {
+            "n": 9,
+            "d": 10,
+            "rate": 0.9
+          },
+          "outcomes": {
+            "correct": 1,
+            "coverage_veto": 6,
+            "verify_veto": 3
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 8295.729,
+            "p95": 10178.8157,
+            "mean": 8412.63951,
+            "max": 10178.8157
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 8417.6365,
+            "p95": 10310.345599999999,
+            "mean": 8532.82644,
+            "max": 10310.345599999999
+          },
+          "answered_total_ms": {
+            "n": 1,
+            "p50": 8903.0468,
+            "p95": 8903.0468,
+            "mean": 8903.0468,
+            "max": 8903.0468
+          }
+        }
+      },
+      "O": {
+        "n": 10,
+        "pos": 0,
+        "neg": 10,
+        "recall5_macro": null,
+        "recall5_all": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recall5_micro": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "first_any": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 9,
+          "d": 10,
+          "rate": 0.9
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 95.7629,
+          "p95": 125.8788,
+          "mean": 100.63533,
+          "max": 125.8788
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "correct_given": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "correct_or_proper_refusal": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "authentic": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "full_support": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "proper_refusal": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "refused_flag": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "refusal_no_error": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "false_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "outcomes": {
+            "draft_abstain_or_invalid": 6,
+            "no_options": 3,
+            "no_hits": 1
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 350.16595,
+            "p95": 3355.3818,
+            "mean": 823.07926,
+            "max": 3355.3818
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 455.012,
+            "p95": 3452.5111,
+            "mean": 923.71459,
+            "max": 3452.5111
+          },
+          "answered_total_ms": null
+        }
+      },
+      "R": {
+        "n": 10,
+        "pos": 0,
+        "neg": 10,
+        "recall5_macro": null,
+        "recall5_all": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recall5_micro": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "first_any": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 116.89744999999999,
+          "p95": 140.09,
+          "mean": 116.5876,
+          "max": 140.09
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "correct_given": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "correct_or_proper_refusal": {
+            "n": 9,
+            "d": 10,
+            "rate": 0.9
+          },
+          "authentic": {
+            "n": 1,
+            "d": 1,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "wrong_all": {
+            "n": 1,
+            "d": 10,
+            "rate": 0.1
+          },
+          "wrong_given": {
+            "n": 1,
+            "d": 1,
+            "rate": 1.0
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "false_allow": {
+            "n": 1,
+            "d": 10,
+            "rate": 0.1
+          },
+          "proper_refusal": {
+            "n": 9,
+            "d": 10,
+            "rate": 0.9
+          },
+          "refused_flag": {
+            "n": 9,
+            "d": 10,
+            "rate": 0.9
+          },
+          "refusal_no_error": {
+            "n": 9,
+            "d": 10,
+            "rate": 0.9
+          },
+          "false_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "outcomes": {
+            "draft_abstain_or_invalid": 3,
+            "verify_veto": 4,
+            "false_allow": 1,
+            "coverage_veto": 2
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 5995.9694,
+            "p95": 12081.0763,
+            "mean": 5730.02333,
+            "max": 12081.0763
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 6111.92305,
+            "p95": 12206.665200000001,
+            "mean": 5846.610930000001,
+            "max": 12206.665200000001
+          },
+          "answered_total_ms": {
+            "n": 1,
+            "p50": 6257.067800000001,
+            "p95": 6257.067800000001,
+            "mean": 6257.067800000001,
+            "max": 6257.067800000001
+          }
+        }
+      }
+    }
+  },
+  "hybrid": {
+    "n": 60,
+    "pos": 40,
+    "neg": 20,
+    "recall5_macro": 1.0,
+    "recall5_all": {
+      "n": 40,
+      "d": 40,
+      "rate": 1.0
+    },
+    "recall5_micro": {
+      "n": 45,
+      "d": 45,
+      "rate": 1.0
+    },
+    "first_any": {
+      "n": 38,
+      "d": 40,
+      "rate": 0.95
+    },
+    "missing_ids": [],
+    "neg_with_hits": {
+      "n": 19,
+      "d": 20,
+      "rate": 0.95
+    },
+    "retrieval_ms": {
+      "n": 60,
+      "p50": 109.18719999999999,
+      "p95": 130.3799,
+      "mean": 109.18358166666667,
+      "max": 135.359
+    },
+    "generation": {
+      "errors": 0,
+      "correct_pos": {
+        "n": 22,
+        "d": 40,
+        "rate": 0.55
+      },
+      "correct_given": {
+        "n": 22,
+        "d": 23,
+        "rate": 0.9565217391304348
+      },
+      "correct_or_proper_refusal": {
+        "n": 42,
+        "d": 60,
+        "rate": 0.7
+      },
+      "authentic": {
+        "n": 23,
+        "d": 23,
+        "rate": 1.0
+      },
+      "full_support": {
+        "n": 22,
+        "d": 23,
+        "rate": 0.9565217391304348
+      },
+      "wrong_all": {
+        "n": 1,
+        "d": 60,
+        "rate": 0.016666666666666666
+      },
+      "wrong_given": {
+        "n": 1,
+        "d": 23,
+        "rate": 0.043478260869565216
+      },
+      "wrong_pos": {
+        "n": 1,
+        "d": 40,
+        "rate": 0.025
+      },
+      "false_allow": {
+        "n": 0,
+        "d": 20,
+        "rate": 0.0
+      },
+      "proper_refusal": {
+        "n": 20,
+        "d": 20,
+        "rate": 1.0
+      },
+      "refused_flag": {
+        "n": 37,
+        "d": 60,
+        "rate": 0.6166666666666667
+      },
+      "refusal_no_error": {
+        "n": 37,
+        "d": 60,
+        "rate": 0.6166666666666667
+      },
+      "false_refusal": {
+        "n": 17,
+        "d": 40,
+        "rate": 0.425
+      },
+      "outcomes": {
+        "verify_veto": 18,
+        "correct": 22,
+        "coverage_veto": 5,
+        "draft_abstain_or_invalid": 10,
+        "no_options": 3,
+        "no_hits": 1,
+        "wrong": 1
+      },
+      "answer_ms": {
+        "n": 60,
+        "p50": 6736.1188,
+        "p95": 12059.4548,
+        "mean": 6498.7293,
+        "max": 16923.1264
+      },
+      "total_ms": {
+        "n": 60,
+        "p50": 6858.18635,
+        "p95": 12163.2645,
+        "mean": 6607.912881666667,
+        "max": 17009.850000000002
+      },
+      "answered_total_ms": {
+        "n": 23,
+        "p50": 7958.012299999999,
+        "p95": 13908.45,
+        "mean": 8192.914560869565,
+        "max": 17009.850000000002
+      }
+    },
+    "categories": {
+      "Z": {
+        "n": 10,
+        "pos": 10,
+        "neg": 0,
+        "recall5_macro": 1.0,
+        "recall5_all": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "recall5_micro": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "first_any": {
+          "n": 8,
+          "d": 10,
+          "rate": 0.8
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 109.2802,
+          "p95": 135.359,
+          "mean": 109.84057,
+          "max": 135.359
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 7,
+            "d": 10,
+            "rate": 0.7
+          },
+          "correct_given": {
+            "n": 7,
+            "d": 8,
+            "rate": 0.875
+          },
+          "correct_or_proper_refusal": {
+            "n": 7,
+            "d": 10,
+            "rate": 0.7
+          },
+          "authentic": {
+            "n": 8,
+            "d": 8,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 7,
+            "d": 8,
+            "rate": 0.875
+          },
+          "wrong_all": {
+            "n": 1,
+            "d": 10,
+            "rate": 0.1
+          },
+          "wrong_given": {
+            "n": 1,
+            "d": 8,
+            "rate": 0.125
+          },
+          "wrong_pos": {
+            "n": 1,
+            "d": 10,
+            "rate": 0.1
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "proper_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "refused_flag": {
+            "n": 2,
+            "d": 10,
+            "rate": 0.2
+          },
+          "refusal_no_error": {
+            "n": 2,
+            "d": 10,
+            "rate": 0.2
+          },
+          "false_refusal": {
+            "n": 2,
+            "d": 10,
+            "rate": 0.2
+          },
+          "outcomes": {
+            "correct": 7,
+            "verify_veto": 2,
+            "wrong": 1
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 6006.23105,
+            "p95": 8864.2161,
+            "mean": 6640.25183,
+            "max": 8864.2161
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 6121.0813,
+            "p95": 8982.5239,
+            "mean": 6750.0923999999995,
+            "max": 8982.5239
+          },
+          "answered_total_ms": {
+            "n": 8,
+            "p50": 6952.45235,
+            "p95": 8982.5239,
+            "mean": 6994.6624,
+            "max": 8982.5239
+          }
+        }
+      },
+      "X": {
+        "n": 10,
+        "pos": 10,
+        "neg": 0,
+        "recall5_macro": 1.0,
+        "recall5_all": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "recall5_micro": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "first_any": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 101.23400000000001,
+          "p95": 126.3235,
+          "mean": 102.35565,
+          "max": 126.3235
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 7,
+            "d": 10,
+            "rate": 0.7
+          },
+          "correct_given": {
+            "n": 7,
+            "d": 7,
+            "rate": 1.0
+          },
+          "correct_or_proper_refusal": {
+            "n": 7,
+            "d": 10,
+            "rate": 0.7
+          },
+          "authentic": {
+            "n": 7,
+            "d": 7,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 7,
+            "d": 7,
+            "rate": 1.0
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 7,
+            "rate": 0.0
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "proper_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "refused_flag": {
+            "n": 3,
+            "d": 10,
+            "rate": 0.3
+          },
+          "refusal_no_error": {
+            "n": 3,
+            "d": 10,
+            "rate": 0.3
+          },
+          "false_refusal": {
+            "n": 3,
+            "d": 10,
+            "rate": 0.3
+          },
+          "outcomes": {
+            "correct": 7,
+            "verify_veto": 2,
+            "draft_abstain_or_invalid": 1
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 6868.3176,
+            "p95": 16923.1264,
+            "mean": 8051.89241,
+            "max": 16923.1264
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 6963.6479500000005,
+            "p95": 17009.850000000002,
+            "mean": 8154.248060000001,
+            "max": 17009.850000000002
+          },
+          "answered_total_ms": {
+            "n": 7,
+            "p50": 7803.953100000001,
+            "p95": 17009.850000000002,
+            "mean": 9236.101714285714,
+            "max": 17009.850000000002
+          }
+        }
+      },
+      "C": {
+        "n": 10,
+        "pos": 10,
+        "neg": 0,
+        "recall5_macro": 1.0,
+        "recall5_all": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "recall5_micro": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "first_any": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 115.11410000000001,
+          "p95": 130.3799,
+          "mean": 116.82213,
+          "max": 130.3799
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 7,
+            "d": 10,
+            "rate": 0.7
+          },
+          "correct_given": {
+            "n": 7,
+            "d": 7,
+            "rate": 1.0
+          },
+          "correct_or_proper_refusal": {
+            "n": 7,
+            "d": 10,
+            "rate": 0.7
+          },
+          "authentic": {
+            "n": 7,
+            "d": 7,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 7,
+            "d": 7,
+            "rate": 1.0
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 7,
+            "rate": 0.0
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "proper_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "refused_flag": {
+            "n": 3,
+            "d": 10,
+            "rate": 0.3
+          },
+          "refusal_no_error": {
+            "n": 3,
+            "d": 10,
+            "rate": 0.3
+          },
+          "false_refusal": {
+            "n": 3,
+            "d": 10,
+            "rate": 0.3
+          },
+          "outcomes": {
+            "verify_veto": 3,
+            "correct": 7
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 7627.31875,
+            "p95": 15174.3332,
+            "mean": 8617.02195,
+            "max": 15174.3332
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 7752.5036,
+            "p95": 15290.806199999999,
+            "mean": 8733.844079999999,
+            "max": 15290.806199999999
+          },
+          "answered_total_ms": {
+            "n": 7,
+            "p50": 8188.1242,
+            "p95": 12163.2645,
+            "mean": 8407.879357142858,
+            "max": 12163.2645
+          }
+        }
+      },
+      "M": {
+        "n": 10,
+        "pos": 10,
+        "neg": 0,
+        "recall5_macro": 1.0,
+        "recall5_all": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "recall5_micro": {
+          "n": 15,
+          "d": 15,
+          "rate": 1.0
+        },
+        "first_any": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 110.66614999999999,
+          "p95": 135.0265,
+          "mean": 114.00165,
+          "max": 135.0265
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 1,
+            "d": 10,
+            "rate": 0.1
+          },
+          "correct_given": {
+            "n": 1,
+            "d": 1,
+            "rate": 1.0
+          },
+          "correct_or_proper_refusal": {
+            "n": 1,
+            "d": 10,
+            "rate": 0.1
+          },
+          "authentic": {
+            "n": 1,
+            "d": 1,
+            "rate": 1.0
+          },
+          "full_support": {
+            "n": 1,
+            "d": 1,
+            "rate": 1.0
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "proper_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "refused_flag": {
+            "n": 9,
+            "d": 10,
+            "rate": 0.9
+          },
+          "refusal_no_error": {
+            "n": 9,
+            "d": 10,
+            "rate": 0.9
+          },
+          "false_refusal": {
+            "n": 9,
+            "d": 10,
+            "rate": 0.9
+          },
+          "outcomes": {
+            "correct": 1,
+            "coverage_veto": 4,
+            "verify_veto": 5
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 8413.3552,
+            "p95": 11615.9896,
+            "mean": 8754.59007,
+            "max": 11615.9896
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 8526.98315,
+            "p95": 11751.0161,
+            "mean": 8868.59172,
+            "max": 11751.0161
+          },
+          "answered_total_ms": {
+            "n": 1,
+            "p50": 8971.868199999999,
+            "p95": 8971.868199999999,
+            "mean": 8971.868199999999,
+            "max": 8971.868199999999
+          }
+        }
+      },
+      "O": {
+        "n": 10,
+        "pos": 0,
+        "neg": 10,
+        "recall5_macro": null,
+        "recall5_all": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recall5_micro": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "first_any": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 9,
+          "d": 10,
+          "rate": 0.9
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 99.81809999999999,
+          "p95": 113.6998,
+          "mean": 100.14492,
+          "max": 113.6998
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "correct_given": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "correct_or_proper_refusal": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "authentic": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "full_support": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "proper_refusal": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "refused_flag": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "refusal_no_error": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "false_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "outcomes": {
+            "draft_abstain_or_invalid": 6,
+            "no_options": 3,
+            "no_hits": 1
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 324.8804,
+            "p95": 2924.3555,
+            "mean": 535.91673,
+            "max": 2924.3555
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 434.6803,
+            "p95": 3017.6395,
+            "mean": 636.06165,
+            "max": 3017.6395
+          },
+          "answered_total_ms": null
+        }
+      },
+      "R": {
+        "n": 10,
+        "pos": 0,
+        "neg": 10,
+        "recall5_macro": null,
+        "recall5_all": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recall5_micro": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "first_any": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "missing_ids": [],
+        "neg_with_hits": {
+          "n": 10,
+          "d": 10,
+          "rate": 1.0
+        },
+        "retrieval_ms": {
+          "n": 10,
+          "p50": 111.4679,
+          "p95": 131.1741,
+          "mean": 111.93657,
+          "max": 131.1741
+        },
+        "generation": {
+          "errors": 0,
+          "correct_pos": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "correct_given": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "correct_or_proper_refusal": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "authentic": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "full_support": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "wrong_all": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "wrong_given": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "wrong_pos": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "false_allow": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "proper_refusal": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "refused_flag": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "refusal_no_error": {
+            "n": 10,
+            "d": 10,
+            "rate": 1.0
+          },
+          "false_refusal": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "outcomes": {
+            "draft_abstain_or_invalid": 3,
+            "verify_veto": 6,
+            "coverage_veto": 1
+          },
+          "answer_ms": {
+            "n": 10,
+            "p50": 6326.43365,
+            "p95": 11952.7431,
+            "mean": 6392.70281,
+            "max": 11952.7431
+          },
+          "total_ms": {
+            "n": 10,
+            "p50": 6435.590249999999,
+            "p95": 12061.7863,
+            "mean": 6504.63938,
+            "max": 12061.7863
+          },
+          "answered_total_ms": null
+        }
+      }
+    }
+  }
+}

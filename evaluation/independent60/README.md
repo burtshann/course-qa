@@ -16,7 +16,7 @@ python evaluation/independent60/bench.py check
 python evaluation/independent60/validate.py
 ```
 
-不下载模型。验证器用 Git 读取冻结前的基线文件树核对历史题目，因此完整查重需要本地含 `b97a51f` 的 Git 历史。它还检查全部 60 条 BM25 排名、模型记录与复核哈希、补充接口的顺序和状态，在临时目录复算全部 180 条，并与归档的 audit.csv、summary.json、paired.json 逐字节比较。归档中保留原始 bench.py 和 batch.py 的散列，validate.py 已适配仓库内查重。
+不下载模型。验证器用 Git 读取冻结前的基线文件树核对历史题目，因此完整查重需要本地含 `b97a51f` 的 Git 历史。它还检查全部 60 条 BM25 排名、模型记录与复核哈希、补充接口的顺序和状态，在临时目录分别复算两端各 180 条，并与归档的 audit.csv、summary.json、paired.json 逐字节比较。BM25 候选数量、标识和顺序必须完全一致。仅重算分数可有至多两个相邻浮点步长的舍入差异，非有限值直接失败。归档中保留原始 bench.py 和 batch.py 的散列，validate.py 已适配仓库内查重。
 
 ## Windows 本机复测
 
@@ -26,7 +26,7 @@ python evaluation/independent60/validate.py
 .\.venv\Scripts\python.exe .\evaluation\independent60\rerun.py --home .\models
 ```
 
-脚本依次运行三路检索、最终 DemoReader、生成待复核表。输出为新的 `run-independent60-日期-时间` 目录及同名 ZIP，包含运行环境概要、锁定清单、候选、回答、生成元数据与待填表。ZIP 不含模型、缓存、服务器日志或密钥。尚未做语义评分时，请保留空白评级。脚本不会发送任何文件。若没有模型，可按[项目安装步骤](../../README.md#本机运行)先准备。归档中只有 Linux 实测，尚无原 Windows 主机的独立 60 题结果。
+脚本依次运行三路检索、最终 DemoReader、生成待复核表。输出为新的 `run-independent60-日期-时间` 目录及同名 ZIP，包含运行环境概要、锁定清单、候选、回答、生成元数据与待填表。ZIP 不含模型、缓存、服务器日志或密钥。尚未做语义评分时，请保留空白评级。脚本不会发送任何文件。若没有模型，可按[项目安装步骤](../../README.md#本机运行)先准备。[Windows 原版复测与两端对照](../../docs/evaluation-independent-60.md#windows)已归档在 [windows](windows/)，可与 [Linux 记录](results/) 分开复算。
 
 ## Linux x86-64 重新推理
 

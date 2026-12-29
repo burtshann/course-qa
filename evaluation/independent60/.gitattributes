@@ -1,2 +1,3 @@
 # Keep the archived CSV's UTF-8 BOM and CRLF rows on every platform.
 results/audit.csv -text whitespace=cr-at-eol
+windows/audit.csv -text whitespace=cr-at-eol
