@@ -1,5 +1,7 @@
 # CourseQA · v0.1.0
 
+中文 · [English](#english)
+
 用中文提问，在英文 Python 讲义中查找依据。CourseQA 在本机完成检索、生成和复核，回答时附上可核对的原文、文件名和行号。讲义无法支持完整回答时，系统会尝试拒答。
 
 [启动真实模型](#本机运行) · [轻量模拟演示](#轻量模拟演示) · [评估与复现](docs/evaluation-v0.1.0.md) · [40 道中文题](evaluation/zh40.json) · [独立 60 题评测](docs/evaluation-independent-60.md)
@@ -111,3 +113,119 @@ FastAPI 提供 `GET /health`、`POST /search` 和 `POST /answer`。在运行中�
 ```
 
 核心代码见 [检索与融合](courseqa/pipeline.py)、[向量索引](courseqa/local_vectors.py)、[引文校验](courseqa/grounding.py)、[完整性检查](courseqa/coverage.py) 和 [本地推理服务](courseqa/runtime.py)。
+
+---
+
+## English
+
+Ask in Chinese and find supporting evidence in English Python course notes. CourseQA retrieves, generates and verifies answers locally, returning checkable quotations, file names and line numbers. When the notes cannot support a complete answer, it attempts to abstain.
+
+[Run real models](#running-locally) · [Lightweight simulated demo](#lightweight-simulated-demo) · [Evaluation and reproduction](docs/evaluation-v0.1.0.md) · [40 Chinese questions](evaluation/zh40.json) · [Independent 60-question evaluation](docs/evaluation-independent-60.md)
+
+### A sample Q&A
+
+Select “混合” (Hybrid), click “讲义边界” (Course note boundaries), then “查找答案” (Find answers). This pair demonstrates both citation tracing and abstention.
+
+| Chinese question | Result measured locally | How to verify |
+| --- | --- | --- |
+| 如何创建空集合？ (How do I create an empty set?) | Use `set()` to create an empty set. | [02-collections.md, line 26](course_notes/02-collections.md#L26) says “Use `set()` for an empty set.” |
+| 浅拷贝和深拷贝的区别是什么？ (What is the difference between shallow and deep copying?) | The notes provide insufficient evidence for a complete answer. | [The section on lists and copying](course_notes/02-collections.md#L3-L15) only covers shallow copying. |
+
+Enter one question per line, up to four at a time. “三路对照” (Three-way comparison) displays the answers, timings and candidate passages for BM25, vector and RRF retrieval in sequence. Candidate scores are only for ranking; formal citations are displayed separately.
+
+### Running locally
+
+The real-model entry point has been verified on **Windows x64, Python 3.12, i7-12700F and 16 GB RAM**. It uses the CPU build of llama.cpp with single-stream inference; no GPU or paid API key is required.
+
+#### 1. Create an isolated environment
+
+In PowerShell, run the following. If the repository is already cloned, switch to this version's branch and create the virtual environment in the repository root.
+
+```powershell
+git clone --branch codex/courseqa-v0.1.0 https://github.com/burtshann/course-qa.git
+Set-Location course-qa
+py -3.12 -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r requirements-dev.txt
+```
+
+#### 2. Prepare the models and launch
+
+```powershell
+& $py -m courseqa.prepare_cpu --home .\models
+& $py -m courseqa.cpu_demo --home .\models --open
+```
+
+Initial setup needs an internet connection to download the portable engine and approximately 3.14 GB of GGUF weights from GitHub and Hugging Face, with SHA-256 verification. Subsequent launches can run offline. After reopening PowerShell, run the following from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m courseqa.cpu_demo --home .\models --open
+```
+
+- The upper-right corner of the page should display **本机 CPU · Qwen3-4B** (Local CPU · Qwen3-4B). If it does not open automatically, visit the `127.0.0.1` address printed in the terminal. Press Ctrl+C to stop the service and release the models.
+- The first vector query builds the index. After editing the [course notes](course_notes/), restart the service; it determines whether to rebuild the index based on note content, line numbers, embedding model and configuration.
+- If downloading or file verification fails, check network access and disk space, prepare the models in an empty directory, and launch using that same directory. A model service failure does not automatically fall back to the cloud.
+
+### Lightweight simulated demo
+
+To inspect only the interaction, citation and abstention flows, install the Python dependencies and run the following; no model download is required. On Windows, you can also double-click `start-demo.cmd`.
+
+```powershell
+.\.venv\Scripts\python.exe -m courseqa.demo --port 0 --open
+```
+
+This entry point uses rules and simulated vectors, with limited Chinese vocabulary coverage. The [simulated demo guide](docs/mvp.md) includes reproducible examples. The measured results below come from real models.
+
+### From question to source text
+
+1. **Chunk the notes.** Split four Markdown course notes into 17 passages, preserving headings, relative paths and line ranges.
+2. **Retrieve candidates.** Chinese BM25 uses a domain dictionary, bigram segmentation and Chinese–English terminology expansion. Vector retrieval uses Qwen3-Embedding-0.6B Q8_0. Hybrid mode first filters by the respective thresholds, then selects the top five passages through equally weighted reciprocal rank fusion (RRF).
+3. **Generate and verify.** Qwen3-4B Q4_K_M selects a source line and generates an explanation. The program verifies that the quotation comes from the current candidates, then asks the same model separately to review the supporting evidence. The demo also checks whether comparison subjects and compound questions are fully addressed, translating and re-verifying when necessary.
+4. **Return results question by question.** Each question is handled independently. Timeouts, invalid output, mismatched citations or insufficient evidence trigger abstention. A failed question does not prevent the next question from being processed.
+
+FastAPI provides `GET /health`, `POST /search` and `POST /answer`. Append `/docs` to the running demo address to view the interface definitions. The following request body can be used directly with `POST /answer`.
+
+```json
+{
+  "questions": ["如何创建空集合？", "浅拷贝和深拷贝的区别是什么？"],
+  "mode": "hybrid",
+  "limit": 5
+}
+```
+
+`mode` supports `keyword`, `vector` and `hybrid`. Returned `parts` follow input order; `explanation` contains the explanation, `answer` preserves the English source text, and `evidence` contains the source and line numbers. When the system abstains, `refused` is true and no formal citation is provided.
+
+### Evaluation results and limitations
+
+The initial evaluation used 22 answerable questions, eight questions without supporting evidence, and ten near-match distractors, for 120 real inference runs. This table retains the results before the strengthened completeness checks.
+
+| Initial metric | BM25 | Vector | RRF hybrid |
+| --- | ---: | ---: | ---: |
+| Recall@5 | 22/22 | 22/22 | 22/22 |
+| Answerable questions answered | 18/22 | 19/22 | 20/22 |
+| Citations located verbatim | 20/20 | 21/21 | 22/22 |
+| Answers fully supported by the source | 18/20 | 18/21 | 19/22 |
+| Incorrect answers to questions requiring abstention | 2/18 | 2/18 | 2/18 |
+| Median latency per question | 4.34 s | 4.24 s | 4.55 s |
+
+All 63 initial answers had traceable quotations, but only 55 were fully supported. All three modes sometimes returned answers covering only part of the question. After the fix, replaying the same outputs yielded 0/18 incorrect passes in each mode. This replay verifies only known issues. The current corpus is limited, and generation and verification share model weights; false abstentions, numerical errors and reversed semantic relationships remain possible.
+
+[Evaluation methods and reproduction commands](docs/evaluation-v0.1.0.md) · [Per-question results](evaluation/results/v0.1.0/audit.csv) · [Local HTTP measurements](evaluation/results/v0.1.0/demo-http.json)
+
+#### Independent evaluation · 60 new questions
+
+For 40 answerable questions, mean per-question Recall@5 for BM25, vector and RRF was 87.50%, 98.75% and 100%, respectively. The set also included 20 questions requiring abstention. Of 180 records on a cloud Linux CPU, 80 draft generations timed out and 69 abstained normally. Of 31 formal answers, 27 were fully supported by their citations. Only five answerable questions had error-free results across all three modes, which is insufficient to rank answer quality.
+
+[Independent report and failure cases](docs/evaluation-independent-60.md) · [Recalculation and Windows retest](evaluation/independent60/README.md) · [Per-question audit](evaluation/independent60/results/audit.csv)
+
+### Development checks
+
+Run these commands in the virtual environment. Regression tests and simulated HTTP checks require neither models nor an external API.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m evaluation.smoke
+```
+
+Core code: [retrieval and fusion](courseqa/pipeline.py), [vector index](courseqa/local_vectors.py), [citation verification](courseqa/grounding.py), [completeness checks](courseqa/coverage.py) and [local inference service](courseqa/runtime.py).
