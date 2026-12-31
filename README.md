@@ -23,10 +23,10 @@
 
 ### 1. 创建隔离环境
 
-在 PowerShell 中执行。已有仓库副本时，切换到本版本分支并在仓库根目录创建虚拟环境即可。
+在 PowerShell 中执行。已有仓库副本时，切换到 `main` 分支并更新至最新提交，再在仓库根目录创建虚拟环境。
 
 ```powershell
-git clone --branch codex/courseqa-v0.1.0 https://github.com/burtshann/course-qa.git
+git clone --branch main https://github.com/burtshann/course-qa.git
 Set-Location course-qa
 py -3.12 -m venv .venv
 $py = ".\.venv\Scripts\python.exe"
@@ -139,10 +139,10 @@ The real-model entry point has been verified on **Windows x64, Python 3.12, i7-1
 
 #### 1. Create an isolated environment
 
-In PowerShell, run the following. If the repository is already cloned, switch to this version's branch and create the virtual environment in the repository root.
+In PowerShell, run the following. If the repository is already cloned, switch to the `main` branch, update to its latest commit and create the virtual environment in the repository root.
 
 ```powershell
-git clone --branch codex/courseqa-v0.1.0 https://github.com/burtshann/course-qa.git
+git clone --branch main https://github.com/burtshann/course-qa.git
 Set-Location course-qa
 py -3.12 -m venv .venv
 $py = ".\.venv\Scripts\python.exe"
