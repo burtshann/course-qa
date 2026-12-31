@@ -80,3 +80,32 @@ def test_switching_expressions_allows_the_second_source(monkeypatch):
 ])
 def test_new_subject_does_not_inherit_a_logical_expression(question):
     assert not follows_claim(question, FIRST)
+
+
+@pytest.mark.parametrize("first,rule,condition", [
+    ("当 a 为真值时，a or b 是否对 b 求值？", "a or b evaluates b only if a is falsey.", "a 为真值"),
+    (FIRST, RULE, "items 为假值"),
+    ("当左操作数为假值，items and items[2] 要不要计算第二个操作数？", RULE, "items 为假值"),
+])
+def test_verified_premise_survives_repeated_implicit_questions(monkeypatch, first, rule, condition):
+    again = "这时还会计算右项吗？"
+    third = "那此时要不要对右侧求值？"
+    part, _, messages = ask(monkeypatch, first + again + third, [COPY, rule], ["1", "1", "1"])
+    assert not part.refused
+    assert [c.question for c in part.claims] == [first, again, third]
+    assert all(c.evidence.quote == rule and c.explanation.startswith("不会。") for c in part.claims)
+    assert all(condition in m and COPY not in m for m in messages[1:])
+    target = "items[2]" if "items" in first else "b"
+    assert "右项 " + target in messages[1] and "右侧 " + target in messages[2]
+
+
+@pytest.mark.parametrize("second", ["这时左侧为真值就会计算右项吗？", "此时会访问下标 3 吗？"])
+def test_premise_does_not_override_new_conditions_or_targets(monkeypatch, second):
+    part, _, _ = ask(monkeypatch, FIRST + second, [COPY, RULE], ["1"])
+    assert part.refused and not part.claims
+
+
+def test_a_prerequisite_is_not_a_stated_condition(monkeypatch):
+    q = "items and items[2] 计算右项的必要条件是什么？这时还会计算右项吗？"
+    part, _, _ = ask(monkeypatch, q, [RULE], ["1"])
+    assert part.refused and not part.claims

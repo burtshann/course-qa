@@ -79,7 +79,7 @@ def operation_request(q):
     left, op, right = match.groups()
     prefix = re.fullmatch(
         rf"(?:在|对于|对)?(?:集合\s*)?(?:({NAME})\s*(?:与|和|、)\s*({NAME})\s*)?"
-        r"(?:[，,]\s*)?(?:做|执行|计算|表达式|运算)?\s*", q[:match.start()])
+        r"(?:[，,]\s*)?(?:做|执行|计算|表达式|运算|(?:若|如果|假如)?(?:写成|改成|换成))?\s*", q[:match.start()])
     if not prefix or prefix[1] and prefix.groups() != (left, right):
         return None
     if not re.fullmatch(

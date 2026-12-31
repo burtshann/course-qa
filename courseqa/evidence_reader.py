@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from courseqa.api import AnswerPart, Evidence
 from courseqa.corpus import FENCE
 from courseqa.coverage import DemoReader, complete
-from courseqa.evidence_bindings import missing_operator_evidence
+from courseqa.evidence_bindings import missing_operator_evidence, operator_subject
 from courseqa.evidence_checks import check_claim, subquestions
 from courseqa.evidence_facts import Unresolved, project
 from courseqa.evidence_relations import lacks_direction, logic_expression, relation_supported
@@ -95,9 +95,10 @@ _LOGIC_RESULT = re.compile(
 def follows_claim(question, previous):
     # A reference to the result of the preceding expression inherits its subject.
     # A new expression must be able to select evidence outside the last chunk.
+    subject = operator_subject(question)
+    if logic_expression(question) or (subject and subject != operator_subject(previous)):
+        return False
     if logic_expression(previous):
-        if logic_expression(question):
-            return False
         if when := _LOGIC_TIME.match(question):
             subject = question[when.end():]
             return not re.match(r"(?:集合|函数|方法|列表)?\s*\x60?[a-zA-Z_]", subject)
@@ -245,6 +246,7 @@ def answer_checked(question, chunks, endpoint, trace=None):
     excerpts = tuple(Excerpt(key, chunk.text) for key, chunk in chunks.items())
     claims = []
     previous = ""
+    premise = None
     for sub in parts:
         context = None
         selected = excerpts
@@ -262,6 +264,8 @@ def answer_checked(question, chunks, endpoint, trace=None):
                 selected = (Excerpt(last.chunk_id, f"{fence}\n{context.answer}\n{fence}"),)
             elif (logical := logic_expression(previous)) and not logic_expression(sub):
                 resolved = logical.group() + " " + sub
+                if premise and not re.search(r"[真假]值|若|如果|假如|当", sub):
+                    resolved = f"当 {premise}时，{resolved}"
         reader = CheckedReader(endpoint, context, previous)
         result = grounded_answer(resolved, selected, reader.propose, reader.verify)
         if bound_code and result and result != context:
@@ -277,6 +281,7 @@ def answer_checked(question, chunks, endpoint, trace=None):
         claims.append(Claim(question=sub, explanation=reader.explanation, chunk_id=result.chunk_id,
                             evidence=evidence))
         previous = resolved
+        premise = reader.fact.premise if reader.fact else None
 
     # Preserve the singular evidence field only when it supports every claim.
     unique = {(c.chunk_id, c.evidence.start_line, c.evidence.end_line):c.evidence for c in claims}

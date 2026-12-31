@@ -13,6 +13,7 @@ class Fact:
     source: Proposal
     value: str
     assertion: str | None = None
+    premise: str | None = None
 
     def verification_text(self):
         """State the referent of a short answer for the same independent support check."""
@@ -287,7 +288,7 @@ def asks_about_rhs(suffix, right):
     return re.fullmatch(rf"(?:还|再|需要|继续|去)?{action}[吗呢]?[?？。]?", re.sub(r"\s+", "", suffix))
 
 
-def excluded_evaluation(q, expr, lines):
+def excluded_evaluation(q, expr, lines, *, followup=False):
     """If evaluation requires P, an explicit not-P rules it out.
 
     Do not infer evaluation just because P holds. Only project a single,
@@ -336,17 +337,21 @@ def excluded_evaluation(q, expr, lines):
     src, truth = one(proofs)
     if premise[1] != truth:
         answer = f"不会。只有 {left} 为{truth}值时才会对 {right} 求值。"
+        # Carry the user's stated premise, never the source's required truth.
+        stated = f"{left} 为{premise[1]}值"
+        detail = None
         if second:
             detail = (f"不会。第一个操作数 {left} 为{premise[1]}值，"
                       f"不满足计算第二个操作数 {right} 所需的{truth}值条件。")
-            return Fact(src, answer, detail)
-        if named(premise[0], left):
-            return Fact(src, answer)
-        return Fact(src, answer, f"{answer}题设左操作数 {left} 为{premise[1]}值，因此不会对右侧的 {right} 求值。")
+        elif followup and not named(rest, right) and (rhs := re.search(r"右(?:侧|边|项|操作数)", rest)):
+            detail = f"不会。左操作数 {stated}，不满足计算{rhs[0]} {right} 所需的{truth}值条件。"
+        elif not named(premise[0], left):
+            detail = f"{answer}题设左操作数 {stated}，因此不会对右侧的 {right} 求值。"
+        return Fact(src, answer, detail, premise=stated)
     return None
 
 
-def condition_fact(q, lines):
+def condition_fact(q, lines, *, followup=False):
     """Extract the direction explicitly stated by 'only if', never its converse."""
     expr = logic_expression(q)
     if not expr:
@@ -355,7 +360,7 @@ def condition_fact(q, lines):
         raise Unresolved
     if not re.search(r"必要(?:条件|前提)|necessary (?:condition|requirement)|"
                      r"(?:什么时候|何时|什么条件下|哪种情况下)才|需要什么条件|真值必须怎样", q, re.I):
-        return excluded_evaluation(q, expr, lines)
+        return excluded_evaluation(q, expr, lines, followup=followup)
     if (not re.search(r"求值|计算|检查|索引|下标|求右|evaluat|indexing", q, re.I)
             or re.search(r"左(?:边|侧|操作数)|返回|结果|类型|身份|为什么|是否|同时|以及|吗|否定|不(?:去)?(?:计算|求值|访问)|跳过"
                          r"|报错|异常|安全|成功|副作用|顺序|地址|对象|得到|\b(?:left|return|result|not)\b", q, re.I | re.ASCII)):
@@ -541,7 +546,7 @@ def stated_example(q, lines):
 
 def project(q, code, lines, context=None, previous=""):
     """None leaves the regular reader in control. Ambiguity on a recognized intent fails closed."""
-    condition = condition_fact(q, lines)
+    condition = condition_fact(q, lines, followup=context is not None)
     if condition is not None:
         return condition
     method = method_fact(q, lines, context, previous)

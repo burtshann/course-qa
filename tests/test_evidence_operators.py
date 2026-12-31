@@ -58,6 +58,23 @@ def test_a_new_operator_is_answerable_only_when_cited(monkeypatch, op, meaning):
     assert result.claims[1].explanation.endswith("对称差集。" if op == "^" else "的是差集。")
 
 
+@pytest.mark.parametrize("expr,meaning", [
+    ("red ^ blue", "symmetric difference"), ("red - blue", "difference"),
+    ("red | green", "union"), ("blue | red", "union"),
+])
+def test_conditional_with_changed_expression_searches_all_candidates(monkeypatch, expr, meaning):
+    proof = note(f"~{expr}~ computes their {meaning}.")
+    after = f"如果写成 {expr} 又表示哪种运算？"
+    part, _, prompts = ask(monkeypatch, FIRST + after, [OPS, proof], ["1", "1"])
+    assert not part.refused and [c.evidence.quote for c in part.claims] == [OPS.answer, proof.answer]
+    assert prompts[1].startswith(f"引文：{proof.answer}\n问题：{after}\n")
+
+
+def test_changed_operator_does_not_override_a_veto(monkeypatch):
+    part, _, _ = ask(monkeypatch, FIRST + "若改成 red ^ blue 是什么运算？", [OPS, XOR], ["1", "0"])
+    assert part.refused and not part.claims and not part.citations
+
+
 @pytest.mark.parametrize("text", [
     "~red ^ blue~ does not compute their symmetric difference.",
     "~red ^ blue~ computes their symmetric difference only when enabled.",
