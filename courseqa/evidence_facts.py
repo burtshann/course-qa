@@ -3,7 +3,8 @@ import ast
 import re
 from dataclasses import dataclass
 
-from courseqa.evidence_relations import logic_expression, required_truth
+from courseqa.evidence_bindings import exception_request, exceptions, operation_request, operations
+from courseqa.evidence_relations import POLAR_MODAL, logic_expression, required_truth
 from courseqa.grounding import Proposal
 
 
@@ -11,14 +12,11 @@ from courseqa.grounding import Proposal
 class Fact:
     source: Proposal
     value: str
-    default_binding: tuple[str, str] | None = None
+    assertion: str | None = None
 
     def verification_text(self):
-        """Make a literal default an explicit assertion without changing its display."""
-        if self.default_binding is None:
-            return self.value
-        function, parameter = self.default_binding
-        return f"函数 {function} 的参数 {parameter} 的默认值是 {self.value}。"
+        """State the referent of a short answer for the same independent support check."""
+        return self.assertion or self.value
 
 
 class Unresolved(ValueError):
@@ -47,11 +45,14 @@ def one(values):
 
 def ordinal(text):
     # Only a single explicit position, never implicit arithmetic.
-    indices = re.findall(r"第([一二三四五六七八九1-9])(?:个|位|项|名|条)", text)
+    last = r"(?:最末一?|最后一)(?:个|位|项|名|条)"
+    if text.count("第") + len(re.findall(last, text)) != 1:
+        raise Unresolved
+    indices = re.findall(r"第[^\S\r\n]*([一二三四五六七八九1-9])[^\S\r\n]*(?:个|位|项|名|条)", text)
     if len(indices) == 1:
         n, = indices
         return int(n)-1 if n.isdigit() else "一二三四五六七八九".index(n)
-    if not indices and re.search(r"(?:最末一?|最后一)(?:个|位|项|名|条)", text):
+    if not indices and re.search(last, text):
         return -1
     raise Unresolved
 
@@ -167,16 +168,21 @@ def function_fact(q, code, context, intent):
                 defaults.extend(zip(args.kwonlyargs, args.kw_defaults))
                 for param, value in defaults:
                     if value is not None and named(q, param.arg) and isinstance(value, ast.Constant):
-                        choices.append(Fact(src, simple_value(value), (fn.name, param.arg)))
+                        literal = simple_value(value)
+                        choices.append(Fact(src, literal, f"函数 {fn.name} 的参数 {param.arg} 的默认值是 {literal}。"))
             elif not (args.vararg or args.kwarg or args.kwonlyargs):
                 choices.append(Fact(src, str(len(params))))
     return one(choices)
 
 
-def nested_count(q, code):
+def nested_count(q, code, context=None):
     pos = ordinal(q)
+    if not re.search(r"列表|整数", q) or re.search(r"字符串|小数|布尔|不同|唯一|重复|之后|之前|最初|原先", q):
+        raise Unresolved
     choices = []
     for src in code:
+        if context and src != context:
+            continue
         tree = parse(src.answer)
         for stmt in tree.body if tree else ():
             if not isinstance(stmt, ast.Assert) or not isinstance(stmt.test, ast.Compare):
@@ -185,14 +191,27 @@ def nested_count(q, code):
             if not (len(t.ops) == 1 and isinstance(t.ops[0], ast.Eq)
                     and isinstance(t.left, ast.Name) and named(q, t.left.id)):
                 continue
+            if set(re.findall(_NAME, q)) - {"assert", t.left.id}:
+                raise Unresolved
             outer = t.comparators[0]
-            if not isinstance(outer, ast.List) or not outer.elts or pos >= len(outer.elts):
-                continue
+            if (not isinstance(outer, ast.List) or not outer.elts or pos >= len(outer.elts)
+                    or any(not isinstance(v, ast.List) for v in outer.elts)):
+                raise Unresolved
             inner = outer.elts[pos]
-            if isinstance(inner, ast.List) and all(isinstance(v, ast.Constant) and type(v.value) is int
-                                                  for v in inner.elts):
-                choices.append(Fact(src, str(len(inner.elts))))
-    return one(choices)
+            if not all(isinstance(v, ast.Constant) and type(v.value) is int for v in inner.elts):
+                raise Unresolved
+            # Only a standalone assertion can supply an independent, locatable line.
+            statement = ast.get_source_segment(src.answer, stmt)
+            if (not statement or stmt.lineno != stmt.end_lineno or stmt.msg is not None
+                    or statement != src.answer.splitlines()[stmt.lineno-1]):
+                raise Unresolved
+            n = str(len(inner.elts))
+            index = pos + 1 if pos >= 0 else len(outer.elts)
+            detail = f"{n} 个。{t.left.id} 的第{index}个内层列表为 {ast.unparse(inner)}。"
+            choices.append(Fact(context or Proposal(statement, src.chunk_id), n, detail))
+    if len(choices) != 1:
+        raise Unresolved
+    return choices[0]
 
 
 def inline_facts(q, lines, intent):
@@ -245,11 +264,6 @@ def inline_facts(q, lines, intent):
                 val = parse(match[1], "eval") if match else None
                 if val and isinstance(val.body, ast.Constant) and isinstance(val.body.value, str):
                     yield Fact(src, str(len(val.body.value)))
-            if intent == "members":
-                match = re.fullmatch(r"\s+contains\s+(.+?)[.]?", tail)
-                if match and re.fullmatch(r"\x60-?\d+\x60(?:(?:, |,? and )\x60-?\d+\x60)*", match[1]):
-                    values = re.findall(r"\x60(-?\d+)\x60", match[1])
-                    yield Fact(src, str(len(set(values))))
             if intent in ("items", "position"):
                 match = re.match(r"\s+(?:is|gives|yields)\s+\x60([^\x60]+)\x60", tail)
                 val = parse(match[1], "eval") if match else None
@@ -264,6 +278,15 @@ def inline_facts(q, lines, intent):
                     yield Fact(src, simple_value(elements[pos]))
 
 
+def asks_about_rhs(suffix, right):
+    """Accept one evaluation action, never e.g. '计算 b 的返回值' or '跳过计算'."""
+    target = rf"(?:{re.escape(right)}|右(?:边|侧|操作数|项)|第[二2]个操作数)"
+    action = rf"(?:(?:计算|求值|检查|访问){target}|对{target}求值|求{target}的值)"
+    if index := re.search(r"\[(\d+)\]", right):
+        action = rf"(?:{action}|(?:执行|进行|计算)?(?:索引|下标)(?:操作|访问)?|访问(?:索引|下标){index[1]})"
+    return re.fullmatch(rf"(?:还|再|需要|继续|去)?{action}[吗呢]?[?？。]?", re.sub(r"\s+", "", suffix))
+
+
 def excluded_evaluation(q, expr, lines):
     """If evaluation requires P, an explicit not-P rules it out.
 
@@ -272,23 +295,38 @@ def excluded_evaluation(q, expr, lines):
     """
     left, _, right = expr.groups()
     text = q.replace(chr(96), "")
-    rest = (text[:expr.start()] + " " + text[expr.end():]).replace("会不会", "会")
-    if not re.search(r"会|是否", rest) or not re.search(r"计算|求值|检查|索引|下标|访问", rest):
+    rest = text[:expr.start()] + " " + text[expr.end():]
+    modal = POLAR_MODAL.search(rest)
+    if not (modal or re.search(r"会|是否|还要|需要", rest)):
+        return None
+    if not re.search(r"计算|求值|检查|索引|下标|访问|求.+的值", rest):
         return None
     predicate = (rf"(?<!\w)(?:{re.escape(left)}|左(?:侧|边|操作数))\s*"
-                 r"(?:为|是)\s*([真假])值")
+                 r"(?:已经)?(?:为|是)\s*([真假])值")
     premise = re.search(predicate, rest, re.ASCII)
     if not premise:
         return None
-    target = named(rest, right) or re.search(r"右(?:边|侧|操作数|项)", rest)
+    second = re.search(r"第\s*[二2]\s*个操作数", rest)
+    target = second or named(rest, right) or re.search(r"右(?:边|侧|操作数|项)", rest)
     indexed = "[" in right and re.search(r"索引|下标", rest)
     if not (target or indexed):
         return None
-    if (re.search(r"不|无须|跳过|省略|避免|除了|还是|或是|同时|以及|为何|为什么|返回|结果|身份|类型|必要|充分", rest)
+    # The negative syllable belongs to the question only inside one A-not-A
+    # modal. Keep offsets and the original question for the independent check.
+    if modal:
+        if modal.start() < premise.end() or not asks_about_rhs(rest[modal.end():], right):
+            raise Unresolved
+        rest = rest[:modal.start()] + " " * len(modal[0]) + rest[modal.end():]
+    if (re.search(r"不|无须|无需|没|跳过|省略|避免|除了|还是|或是|同时|以及|为何|为什么|返回|结果|身份|类型|必要|充分"
+                  r"|几个|多少|几次|报错|异常|安全|成功|副作用|顺序|地址|对象|得到", rest)
             or left == right
             or len(re.findall(r"[真假]值", rest)) != 1):
         raise Unresolved
     rest = rest[:premise.start()] + " " + rest[premise.end():]
+    if second:
+        rest = rest.replace(second[0], "", 1)
+        if re.search(r"第|左(?:边|侧|操作数)", rest):
+            raise Unresolved
     names = set(re.findall(r"\b[a-zA-Z_]\w*(?:\[\d+\])?", rest, re.ASCII))
     index = re.search(r"\[(\d+)\]", right)
     numbers = set(re.findall(r"\d+", rest.replace(right, "")))
@@ -297,7 +335,14 @@ def excluded_evaluation(q, expr, lines):
     proofs = [(src, truth) for src in lines if (truth := required_truth(expr, src.answer))]
     src, truth = one(proofs)
     if premise[1] != truth:
-        return Fact(src, f"不会。只有 {left} 为{truth}值时才会对 {right} 求值。")
+        answer = f"不会。只有 {left} 为{truth}值时才会对 {right} 求值。"
+        if second:
+            detail = (f"不会。第一个操作数 {left} 为{premise[1]}值，"
+                      f"不满足计算第二个操作数 {right} 所需的{truth}值条件。")
+            return Fact(src, answer, detail)
+        if named(premise[0], left):
+            return Fact(src, answer)
+        return Fact(src, answer, f"{answer}题设左操作数 {left} 为{premise[1]}值，因此不会对右侧的 {right} 求值。")
     return None
 
 
@@ -308,11 +353,12 @@ def condition_fact(q, lines):
         return None
     if re.search(r"充分|充要|只要|足以|sufficient|if and only if", q, re.I):
         raise Unresolved
-    if not re.search(r"必要(?:条件|前提)|necessary (?:condition|requirement)", q, re.I):
+    if not re.search(r"必要(?:条件|前提)|necessary (?:condition|requirement)|"
+                     r"(?:什么时候|何时|什么条件下|哪种情况下)才|需要什么条件|真值必须怎样", q, re.I):
         return excluded_evaluation(q, expr, lines)
-    if (not re.search(r"求值|计算|检查|索引|下标|evaluat|indexing", q, re.I)
+    if (not re.search(r"求值|计算|检查|索引|下标|求右|evaluat|indexing", q, re.I)
             or re.search(r"左(?:边|侧|操作数)|返回|结果|类型|身份|为什么|是否|同时|以及|吗|否定|不(?:去)?(?:计算|求值|访问)|跳过"
-                         r"|\b(?:left|return|result|not)\b", q, re.I | re.ASCII)):
+                         r"|报错|异常|安全|成功|副作用|顺序|地址|对象|得到|\b(?:left|return|result|not)\b", q, re.I | re.ASCII)):
         raise Unresolved
     left, _, right = expr.groups()
     # Remove the exact expression first. The requested target must be the RHS.
@@ -324,7 +370,10 @@ def condition_fact(q, lines):
         raise Unresolved
     if re.search(r"[\u3400-\u9fff]", q):
         ids = re.findall(r"\b[a-zA-Z_]\w*(?:\[\d+\])?", remaining, re.ASCII)
-        if set(ids) - {right}:
+        allowed = {right}
+        if re.search(rf"(?<!\w){re.escape(left)}\s*的真值必须怎样", remaining, re.ASCII):
+            allowed.add(left)
+        if set(ids) - allowed or re.search(r"如果|若|假如|为[真假]值|是[真假]值|一定|就会|能否", remaining):
             raise Unresolved
     matches = []
     for src in lines:
@@ -378,6 +427,118 @@ def method_fact(q, lines, context, previous):
     return one(facts)
 
 
+_INTEGER = r"-?(?:0|[1-9][0-9]*)"
+_DIVISION = rf"{_INTEGER}\s*//\s*{_INTEGER}"
+_CONVERSION = r"""int\((?:"[0-9.+-]+"|'[0-9.+-]+')\)"""
+_NAME = r"[A-Za-z_][a-zA-Z_0-9]*"
+
+
+def member_count(q, lines):
+    """Count an explicit, exhaustive enumeration for one literal set example."""
+    call = rf"set\(\[{_INTEGER}(?:,{_INTEGER})*\]\)"
+    text = normalized(q)
+    matches = list(re.finditer(call, text))
+    if len(matches) != 1 or re.search(r"\d\s+\d", q):
+        raise Unresolved
+    m, = matches
+    example = m[0]
+    # Allow a framing clause, but never discard a filter or a second request.
+    if not re.fullmatch(r"(?:请)?(?:看|对于|在|把|将)?(?:(?:示例|讲义|例子|笔记)(?:中|里)?的?)?(?:集合)?",
+                        text[:m.start()]):
+        raise Unresolved
+    if not re.fullmatch(
+            r"(?:在?(?:示例|讲义|例子))?(?:(?:当作|当成|看作|作为)集合看?)?[，,]?"
+            r"(?:这个集合|该集合|集合)?(?:中|里面?|内|的)?(?:去重后)?(?:一共|总共|共)?"
+            r"(?:包含|有|含有)?(?:几[个项]|多少个?)(?:不同的?|不重复的?)?(?:成员|元素)[？?]?",
+            text[m.end():]):
+        raise Unresolved
+    literals = set(re.findall(_INTEGER, example))
+    choices = []
+    item = rf"\x60({_INTEGER})\x60"
+    for src in lines:
+        for sentence in re.split(r"(?<=[.!?])\s+", src.answer):
+            m = re.fullmatch(r"\x60([^\x60]+)\x60 contains (.+)\.", sentence)
+            if not m or normalized(m[1]) != example:
+                continue
+            if not re.fullmatch(item + rf"(?:(?:, {item})*,? and {item})?", m[2]):
+                raise Unresolved
+            values = re.findall(item, m[2])
+            if (len(values) != len(set(values)) or "-0" in values
+                    or set(values) != literals or re.search(r"\d\s+\d", m[1])):
+                raise Unresolved
+            n = str(len(values))
+            choices.append(Fact(src, n, f"{m[1]} 的元素是 {'、'.join(values)}，共有 {n} 个元素。"))
+    return one(choices)
+
+
+def stated_example(q, lines):
+    """Read adjacent, explicit predicates only. Never compute a result from a call."""
+    text = q.replace(chr(96), "").strip()
+    division = re.fullmatch(
+        rf"(?:(?:讲义|笔记|例子|示例)(?:中|里)?)?(分子为负的)?(?:整除)?(?:算例|示例)?[，, ]*\s*({_DIVISION})\s*(?:算出来|的结果|的值)?"
+        r"(?:等于|是|为)(?:多少|几)[？?]?", text)
+    if division:
+        label, expr = division.groups()
+        if label and not expr.startswith("-"):
+            raise Unresolved
+        examples = rf"(?:^|\. |, (?:and )?)\x60({_DIVISION})\x60 (?:gives|yields) \x60({_INTEGER})\x60(?=[,.]|$)"
+        return one(Fact(src, result, f"{example} 等于 {result}。") for src in lines
+                   for example, result in re.findall(examples, src.answer)
+                   if normalized(expr) == normalized(example))
+
+    choice = re.fullmatch(
+        rf"(?:(?:笔记|讲义)(?:提到的|中的)?)?(?:两种写法)?\s*({_CONVERSION})\s*(?:和|与|、)\s*({_CONVERSION})"
+        r"\s*[，,中 ]*(?:哪一?[个种项])(?:不能|无法)解析为整数[？?]?", text)
+    if choice:
+        calls = {normalized(c) for c in choice.groups()}
+        if len(calls) != 2:
+            raise Unresolved
+        facts = []
+        for src in lines:
+            sentences = re.split(r"(?<=[.!?])\s+", src.answer)
+            successes, failures = [], []
+            for sentence in sentences:
+                match = re.fullmatch(rf"\x60({_CONVERSION})\x60 (.+)\.", sentence)
+                if match and normalized(match[1]) in calls:
+                    if match[2] == "converts a numeric string to an integer":
+                        successes.append(match[1])
+                    elif re.fullmatch(r"raises \x60ValueError\x60(?: because [a-zA-Z ]+)?", match[2]):
+                        failures.append(match[1])
+            if successes or failures:
+                ok, bad = one(successes), one(failures)
+                if normalized(ok) == normalized(bad):
+                    raise Unresolved
+                facts.append(Fact(src, f"{bad} 不能解析为整数，会引发 ValueError。"))
+        return one(facts)
+
+    arg = re.fullmatch(
+        rf"(?:在)?异常处理(?:段|示例|例子|代码)?(?:中|里)?(?:把|将)哪(?:个|一个)变量"
+        rf"(?:传给|传入)了?\s*({_NAME})[？?]?", text)
+    if arg:
+        # Keep a single bare name in the call wrapped by the exception handler.
+        rule = (rf"(?:For example, )?[Ww]rap \x60{re.escape(arg[1])}\(({_NAME})\)\x60"
+                rf" in \x60try\x60 and catch \x60{_NAME}\x60(?: when [a-zA-Z ]+)?\.")
+        return one(Fact(src, m[1], f"传给 {arg[1]} 的变量是 {m[1]}。") for src in lines
+                   for s in re.split(r"(?<=[.!?])\s+", src.answer) if (m := re.fullmatch(rule, s)))
+
+    block = re.fullmatch(
+        rf"(?:讲义|示例|笔记)?(?:中|里)?(?:把|将)\s*({_NAME}\({_NAME}\))\s*"
+        r"(?:放在|包在)哪(?:个|一个)(?:语句|代码)?块(?:中|里)?(?:尝试解析)?[？?]?", text)
+    if block:
+        rule = (rf"(?:For example, )?[Ww]rap \x60{re.escape(block[1])}\x60 in \x60(try)\x60"
+                rf" and catch \x60{_NAME}\x60(?: when [a-zA-Z ]+)?\.")
+        return one(Fact(src, m[1], f"{block[1]} 放在 {m[1]} 块中。") for src in lines
+                   for s in re.split(r"(?<=[.!?])\s+", src.answer) if (m := re.fullmatch(rule, s)))
+
+    if operands := operation_request(text):
+        expr = " ".join(operands)
+        return one(Fact(src, f"{expr} 计算的是{result}。") for src in lines
+                   for result in operations(src.answer, operands))
+    if call := exception_request(text):
+        return one(Fact(src, name) for src in lines for name in exceptions(src.answer, call))
+    return None
+
+
 def project(q, code, lines, context=None, previous=""):
     """None leaves the regular reader in control. Ambiguity on a recognized intent fails closed."""
     condition = condition_fact(q, lines)
@@ -386,11 +547,15 @@ def project(q, code, lines, context=None, previous=""):
     method = method_fact(q, lines, context, previous)
     if method is not None:
         return method
+    if context is None:
+        example = stated_example(q, lines)
+        if example is not None:
+            return example
     if (_ASSIGNMENT.search(q) and (context or re.search(r"函数|代码|示例", q))
             and re.search(r"\b(?:None|True|False)\b|否则|若|如果|当.+时", q, re.ASCII)
             and not re.search(r"哪(?:一)?条条件|什么条件|用什么判断", q)):
         return branch_assignment(q, code, context, previous)
-    count = bool(re.search(r"几[个项位]|多少[个项位]|数一数|数量", q))
+    count = bool(re.search(r"几[个项位]|多少(?:[个项位]|[^？?]{0,8}(?:元素|成员))|数一数|数量", q))
     intent = None
     if re.search(r"(?:return|返回).{0,12}(?:变量|标识符|名字)", q, re.I) and (
             re.search(r"return|函数体|示例代码", q, re.I) or context):
@@ -409,7 +574,7 @@ def project(q, code, lines, context=None, previous=""):
             intent = "chars"
         elif "方法" in q and "字符串" in q:
             intent = "methods"
-        elif "成员" in q and "set(" in q:
+        elif re.search("成员|元素", q) and "set(" in normalized(q):
             intent = "members"
         elif "位置" in q or "参数" in q:
             intent = "slots"
@@ -417,9 +582,9 @@ def project(q, code, lines, context=None, previous=""):
             intent = "items"
     elif re.search(r"点号|小数点", q) and re.search("格式|f-string", q, re.I):
         intent = "precision"
-    elif re.search(r"第.个实参", q):
+    elif re.search(r"第\s*\S\s*个实参", q):
         intent = "argument"
-    elif re.search(r"(?:最末一?|最后一|第.)项", q) and "列表" in q:
+    elif re.search(r"(?:最末一?|最后一|第\s*\S\s*)项", q) and "列表" in q:
         intent = "position"
     if not intent:
         return None
@@ -435,5 +600,7 @@ def project(q, code, lines, context=None, previous=""):
     if intent in ("return", "default", "parameters"):
         return function_fact(q, code, context, intent)
     if intent == "nested":
-        return nested_count(q, code)
+        return nested_count(q, code, context)
+    if intent == "members":
+        return member_count(q, lines)
     return one(inline_facts(q, lines, intent))

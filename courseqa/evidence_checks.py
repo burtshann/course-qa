@@ -2,6 +2,7 @@
 import re
 import unicodedata
 
+from courseqa.evidence_bindings import bound_claim
 from courseqa.evidence_relations import relation_supported
 
 # These relations need their own evidence. Describing operands alone is insufficient.
@@ -26,7 +27,7 @@ def check_claim(question, answer, quote):
     answer = unicodedata.normalize("NFKC", answer).strip()
     if not answer or _LEAK.search(answer) or "\n" in answer or "\r" in answer:
         return "invalid_format"
-    if not relation_supported(question, answer, quote):
+    if not bound_claim(question, answer, quote) or not relation_supported(question, answer, quote):
         return "missing_relation"
     for need, proof in _RELATIONS:
         if re.search(need, question + "\n" + answer, re.I) and not re.search(proof, quote, re.I):

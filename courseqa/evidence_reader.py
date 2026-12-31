@@ -7,9 +7,10 @@ from pydantic import BaseModel
 from courseqa.api import AnswerPart, Evidence
 from courseqa.corpus import FENCE
 from courseqa.coverage import DemoReader, complete
+from courseqa.evidence_bindings import missing_operator_evidence
 from courseqa.evidence_checks import check_claim, subquestions
 from courseqa.evidence_facts import Unresolved, project
-from courseqa.evidence_relations import logic_expression, relation_supported
+from courseqa.evidence_relations import lacks_direction, logic_expression, relation_supported
 from courseqa.grounding import Excerpt, Proposal, grounded_answer
 from courseqa.local_reader import DRAFT, Reader
 
@@ -85,14 +86,30 @@ def same_example(text):
         r"|(?:in )?(?:this|that|the same) (?:example|snippet)\b", text, re.I))
 
 
-def follows_claim(question, last):
+_LOGIC_TIME = re.compile(r"^(?:那(?:么)?|接着|所以)?\s*(?:这时(?:候)?|此时|这(?:种|个)情况下)[\s，,]*")
+_LOGIC_RESULT = re.compile(
+    r"^(?:那(?:么)?|接着|所以)?[\s，,]*(?:(?:整个|这个|该|原)?表达式|它|其结果|"
+    r"(?:最终|又|还)?(?:会不会|是否会?|会)?(?:返回|得到|结果|复用|是(?:原|同一)))")
+
+
+def follows_claim(question, previous):
+    # A reference to the result of the preceding expression inherits its subject.
+    # A new expression must be able to select evidence outside the last chunk.
+    if logic_expression(previous):
+        if logic_expression(question):
+            return False
+        if when := _LOGIC_TIME.match(question):
+            subject = question[when.end():]
+            return not re.match(r"(?:集合|函数|方法|列表)?\s*\x60?[a-zA-Z_]", subject)
+        if _LOGIC_RESULT.match(question):
+            return True
     if same_example(question) or re.match(r"^(?:那(?:么)?|接着)?(?:它|该参数|此时|这个参数)", question):
         return True
     if not re.match(r"^(?:那(?:么)?)?(?:当|如果|若)", question):
         return False
     # A new conditional question about a different subject must keep its own candidates.
     anchor = re.search(r"[a-zA-Z_]\w*", question, re.ASCII)
-    return bool(anchor and re.search(r"\b" + re.escape(anchor[0]) + r"\b", last.question, re.ASCII))
+    return bool(anchor and re.search(r"\b" + re.escape(anchor[0]) + r"\b", previous, re.ASCII))
 
 
 def focused_source(q, lines):
@@ -124,6 +141,9 @@ class CheckedReader(DemoReader):
 
     def propose(self, question, excerpts):
         lines = tuple(prose(excerpts))
+        if missing_operator_evidence(question, lines):
+            self.decision = "missing_operator_evidence"
+            return None
         try:
             self.fact = project(question, code_blocks(excerpts), lines, self.context, self.previous)
             if self.fact is not None:
@@ -134,6 +154,11 @@ class CheckedReader(DemoReader):
             self.decision = "ambiguous_source"
             return None
         if focus:
+            # The structured reader already handled the supported directions.
+            # A fluent draft cannot turn an "only if" into a guarantee.
+            if lacks_direction(question, focus.answer):
+                self.decision = "insufficient_direction"
+                return None
             return super().propose(question, (Excerpt(focus.chunk_id, focus.answer),))
         choices = code_choices(question, excerpts)
         if choices:
@@ -225,7 +250,7 @@ def answer_checked(question, chunks, endpoint, trace=None):
         selected = excerpts
         bound_code = False
         resolved = sub
-        if claims and follows_claim(sub, claims[-1]):
+        if claims and follows_claim(sub, previous):
             last = claims[-1]
             context = Proposal(last.evidence.quote, last.chunk_id)
             selected = tuple(e for e in excerpts if e.chunk_id == last.chunk_id)

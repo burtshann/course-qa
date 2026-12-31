@@ -4,6 +4,7 @@ import unicodedata
 
 # The unit of support is a sentence, not a word anywhere in the paragraph.
 _LOGIC = re.compile(r"\b([a-z_]\w*)\s+(or|and)\s+([a-z_]\w*(?:\[\d+\])?)(?![\w\[])", re.I | re.ASCII)
+POLAR_MODAL = re.compile(r"需要不需要|需不需要|需不需|要不要|用不用|会不会")
 _RETURN = re.compile(
     r"返回|结果(?:是|为|等于|类型)|得到的是|值是(?:什么|哪)|最终值|求值结果|"
     r"\b(?:returns?|returned|return value|result of|yields?)\b", re.I | re.ASCII)
@@ -12,9 +13,9 @@ _IDENTITY = re.compile(
     r"(?:新(?:的|建)?|不同的)(?:集合|列表|字典)?对象|复用.{0,8}(?:对象|实例|容器|列表|集合)|"
     r"(?:新建|新创建|原来的)(?:一个)?(?:集合|列表|字典)|内存地址|"
     r"\b(?:object identity|same object|new object|same instance|identical object|id\()", re.I | re.ASCII)
+_OBJECT_KIND = r"\b(?:same|new|different|distinct|original) (?:object|list|instance|set|dictionary)\b"
 _ID_PROOF = re.compile(
-    r"\b(?:same|new|different|distinct|original) (?:object|list|instance|set|dictionary)\b|"
-    r"\b(?:share|shares|preserves?) (?:the )?(?:same )?(?:object )?identity\b", re.I)
+    _OBJECT_KIND + r"|\b(?:share|shares|preserves?) (?:the )?(?:same )?(?:object )?identity\b", re.I)
 _MOD = re.compile(r"取余|求余|余数|百分号|%|\b(?:modulo|remainder)\b", re.I)
 _SIGN = re.compile(r"符号|正负|谁决定|由.{0,12}决定|\bsign\b", re.I)
 _NEGATIVE = re.compile(r"-\s*\d+|负数|负的|\bnegative\b", re.I)
@@ -53,6 +54,24 @@ def _states_result(sentences, subject):
     return any(re.search(predicate, s, re.ASCII) for s in sentences)
 
 
+def lacks_direction(question, quote):
+    """A remaining yes/no question cannot use an only-if as a sufficient condition."""
+    expr = logic_expression(question)
+    if not expr:
+        return False
+    text = quote.replace(chr(96), "")
+    sentences = re.split(r"[.!?;](?:\s+|$)|\n", text)
+    subject = " ".join(expr.groups())
+    if _RETURN.search(question) and _states_result(sentences, subject):
+        return False
+    if required_truth(expr, quote):
+        return True
+    # Unknown or contradictory prerequisites must not admit a yes/no guess.
+    yes_no = POLAR_MODAL.search(question) or re.search(
+        r"是否|能否|吗|保证|必定|一定|\b(?:will|does|must)\b", question, re.I | re.ASCII)
+    return bool(yes_no and any(subject in s and "only if" in s for s in sentences))
+
+
 def relation_supported(question, answer, quote):
     question, answer, quote = map(_text, (question, answer, quote))
     sentences = re.split(r"[.!?;](?:\s+|$)|\n", quote)
@@ -70,7 +89,11 @@ def relation_supported(question, answer, quote):
         # The same passage may also talk about an unrelated copy or alias.
         lines = [s for s in sentences if _ID_PROOF.search(s)]
         if logic:
-            lines = [s for s in lines if " ".join(logic.groups()) in s]
+            # Neither a nearby alias nor a separate copy predicate establishes
+            # identity for this expression, even in the very same sentence.
+            subject = r"(?<![\w.])" + re.escape(" ".join(logic.groups()))
+            predicate = r"\s+(?:(?:always|sometimes) )?(?:returns?|yields?) (?:the |a |an )?"
+            lines = [s for s in lines if re.search(subject + predicate + _OBJECT_KIND, s, re.ASCII)]
         if "交集" in question or "&" in question:
             lines = [s for s in lines if "&" in s or "intersection" in s]
         if "并集" in question or "|" in question:
