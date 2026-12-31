@@ -48,6 +48,25 @@ def test_audit_rebuilds_choices():
     assert card_key(p) != card_key(dict(p,claims=p["claims"][::-1]))
 
 
+@pytest.mark.parametrize("module", ["evidence_bindings", "evidence_facts", "evidence_relations"])
+def test_scoring_rejects_reader_helper_drift(tmp_path, monkeypatch, module):
+    from evaluation import evidence_run, evidence_score
+
+    bench = evidence_run.bench
+    source = f"courseqa/{module}.py"
+    run = evidence_run.sources()
+    bench.save(tmp_path / "generation.json", {"sources": run, "lock": bench.LOCK})
+    bench.save(tmp_path / "retrieval.json", {"stats": {"lock": bench.LOCK}})
+
+    # Change one file digest between inference and scoring, leaving the checkout intact.
+    original = bench.digest
+    monkeypatch.setattr(bench, "digest", lambda path: "0" * 64 if path == bench.ROOT / source else original(path))
+    current = evidence_run.sources()
+    assert {p for p in run if current[p] != run[p]} == {source}
+    with pytest.raises(ValueError, match="run origin"):
+        evidence_score.validate(tmp_path)
+
+
 @pytest.mark.parametrize("field,forged",[
     ("start_line",3),("end_line",7),("source","fake.md"),("heading","Wrong"),("quote","unrelated")
 ])

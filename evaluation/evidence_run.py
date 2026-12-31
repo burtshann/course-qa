@@ -10,7 +10,16 @@ from courseqa.evidence_reader import Trace, answer_checked
 
 
 def sources():
-    paths = ("courseqa/evidence_reader.py", "courseqa/evidence_checks.py", "evaluation/evidence_run.py")
+    # bench.check() pins the original runtime. Include the additional modules
+    # that select, extract and verify claims in answer_checked().
+    paths = (
+        "courseqa/evidence_reader.py",
+        "courseqa/evidence_checks.py",
+        "courseqa/evidence_facts.py",
+        "courseqa/evidence_bindings.py",
+        "courseqa/evidence_relations.py",
+        "evaluation/evidence_run.py",
+    )
     return {name: bench.digest(bench.ROOT / name) for name in paths}
 
 
